@@ -133,10 +133,7 @@ export const DETAILS = [
       sub: 'Complete digital marketing solutions that reach the right audience and achieve measurable results.',
       heroStats: [STATS.creatives, STATS.clients, ['5', 'Channels we run']],
       blocks: [
-        ['intro', 'Overview', 'Reach the right audience. <em>Measure</em> real results.',
-          ['We provide complete digital marketing solutions designed to help your business reach the right audience and achieve measurable results.',
-           'Our services include WhatsApp marketing, online review management, email marketing, LinkedIn marketing and strategic marketing consulting.'],
-          ['Content that stops the scroll', 'Paid campaigns built for ROI', 'Monthly reporting you can read']],
+        // overview removed: the particle sphere now rises straight out from behind the banner into the services
         ['svShow', 'What we create', 'Our <em>services</em>.', 'Content and campaigns that convert — scroll to explore each one.', [
           ['Graphics Posts', 'On-brand designs for feeds, stories and carousels.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%'],
           ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%'],

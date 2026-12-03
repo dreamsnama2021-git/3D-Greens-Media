@@ -54,13 +54,24 @@ export function svShowcase(sec, detailEl) {
   const cur = new Float32Array(S.sphere);
   // hand-over (after the reference reel): a particle sphere sits in the section above; as the page scrolls it glides down
   // into the showcase's canvas and morphs into the first service's shape, then the showcase takes over as before
+  // With no overview between them (Social Media), the sphere comes straight out from behind the banner's bottom edge.
   const prev = sec.previousElementSibling, slotHost = prev && prev.querySelector('.p-intro > div');
+  const heroEl = detailEl.querySelector('.p-hero'), afterHero = !slotHost && prev === heroEl;
   let slot = null, ov = null, octx = null;
-  if (slotHost) {
-    slot = document.createElement('div'); slot.className = 'sv-orb-slot'; slot.setAttribute('aria-hidden', 'true'); slotHost.appendChild(slot);
-    ov = document.createElement('canvas'); ov.className = 'sv-orb-ov'; ov.setAttribute('aria-hidden', 'true'); prev.appendChild(ov); octx = ov.getContext('2d');   // inside the overview: above its background, under its text
+  if (slotHost || afterHero) {
+    if (slotHost) { slot = document.createElement('div'); slot.className = 'sv-orb-slot'; slot.setAttribute('aria-hidden', 'true'); slotHost.appendChild(slot); }
+    ov = document.createElement('canvas'); ov.className = 'sv-orb-ov'; ov.setAttribute('aria-hidden', 'true');
+    if (slotHost) prev.appendChild(ov); else sec.prepend(ov);   // above the section's background, under its text
+    octx = ov.getContext('2d');
   }
-  const orb = new Float32Array(N * 3), scat = new Float32Array(N * 3), heroEl = detailEl.querySelector('.p-hero');
+  // the resting spot just under the banner when there is no overview slot
+  const slotRect = () => {
+    if (slot) return slot.getBoundingClientRect();
+    const hb = heroEl.getBoundingClientRect().bottom, s = Math.min(320, Math.max(220, innerHeight * .3)), tc = heroEl.querySelector('.sm-copy');
+    const tr = tc && tc.offsetParent ? tc.getBoundingClientRect() : null, cx = tr ? tr.left + tr.width / 2 : innerWidth / 2;
+    return { left: cx - s / 2, top: hb + innerHeight * .06, width: s, height: s, bottom: hb + innerHeight * .06 + s };
+  };
+  const orb = new Float32Array(N * 3), scat = new Float32Array(N * 3);
   for (let k = 0; k < N; k++) { const q = S.sphere; scat[k * 3] = q[k * 3] * 2.3; scat[k * 3 + 1] = q[k * 3 + 1] * .12 - .55 - Math.random() * .25; scat[k * 3 + 2] = q[k * 3 + 2] * .5; }   // a low, wide drift of dust: where the sphere gathers from
   const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const cols = cards.map((c, k) => hex(SV_PAL[k % SV_PAL.length][4]));
@@ -76,7 +87,7 @@ export function svShowcase(sec, detailEl) {
     if (ov) {
       if (!ov.isConnected) { ov = null; }
       else {
-        const sr = slot.getBoundingClientRect(), handing = r.top > 0 && sr.bottom > -vh && sr.top < vh * 2;
+        const sr = slotRect(), handing = r.top > 0 && sr.bottom > -vh && sr.top < vh * 2;
         const OW = innerWidth, odpr = Math.min(2, devicePixelRatio || 1);
         if (ov.width !== Math.round(OW * odpr) || ov.height !== Math.round(vh * odpr)) { ov.width = Math.round(OW * odpr); ov.height = Math.round(vh * odpr); }
         octx.setTransform(odpr, 0, 0, odpr, 0, 0); octx.clearRect(0, 0, OW, vh);
@@ -99,7 +110,7 @@ export function svShowcase(sec, detailEl) {
             cyy = Math.cos(ay), syy = Math.sin(ay), cxx = Math.cos(ax), sxx = Math.sin(ax);
           const spread = 1 + Math.sin(e * Math.PI) * .18;   // the cloud loosens a little mid-flight, like it's being carried
           octx.save(); if (hb > 0) { octx.beginPath(); octx.rect(0, hb, OW, vh - hb); octx.clip(); }   // it comes out from under the banner, never over it
-          const fade = Math.min(1, ra * 2.2); slot.style.setProperty('--orb', (ea * (1 - e)).toFixed(2));
+          const fade = Math.min(1, ra * 2.2); if (slot) slot.style.setProperty('--orb', (ea * (1 - e)).toFixed(2));
           octx.globalCompositeOperation = 'lighter';
           for (let k = 0; k < N; k++) {
             const x = orb[k * 3] * spread, y = orb[k * 3 + 1] * spread, z = orb[k * 3 + 2] * spread;
