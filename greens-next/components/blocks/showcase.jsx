@@ -62,7 +62,6 @@ export function PdShow({ args: [h, items] }) {
   return (
     <section className="pd" data-pd="" style={{ '--n': items.length }} ref={ref}><div className="pd-pin">
       <Bokeh />
-      <div className="st-switch pd-switch" role="group" aria-label="Section style"><button type="button" data-pdmode="center" className="on">Option 1</button><button type="button" data-pdmode="split">Option 2</button></div>
       <div className="pd-head"><span className="p-tag">Production</span><h2 className="p-h2" dangerouslySetInnerHTML={html(h)} />
         <p className="pd-lede">Photo shoots, video shoots, after movies and video reviews — planned, shot and edited in-house. Scroll to turn the carousel, or pick a service to see the work.</p></div>
       <div className="pd-stage"><div className="pd-ring">

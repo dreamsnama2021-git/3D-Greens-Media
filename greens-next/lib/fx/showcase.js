@@ -172,10 +172,7 @@ export function pdCarousel(sec, detailEl) {
   panels.forEach((el, k) => { el.addEventListener('click', () => openWork(k)); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWork(k); } }); });
   navs.forEach(b => b.addEventListener('click', () => openWork(+b.dataset.pdgo)));
   let ps = 0, last = performance.now(), mx = 0, my = 0, smx = 0, smy = 0, front = -1, beamFit = '';
-  const modeBtns = [...sec.querySelectorAll('[data-pdmode]')];   // Option 1 (centred) / Option 2 (split), remembered per browser
-  const setMode = m => { sec.classList.toggle('split', m === 'split'); modeBtns.forEach(b => b.classList.toggle('on', b.dataset.pdmode === m)); beamFit = ''; try { localStorage.setItem('gm-prod-layout', m); } catch (e) {} };
-  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.pdmode)));
-  { let m = 'center'; try { m = localStorage.getItem('gm-prod-layout') || m; } catch (e) {} setMode(m); }
+  // always the centred layout (the split Option 2 was removed)
   pin.addEventListener('pointermove', e => { const r = pin.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
   const frame = now => {
     if (!sec.isConnected) return;
