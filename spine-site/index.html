@@ -7036,17 +7036,8 @@
   requestAnimationFrame(frame);
 })();
 
-// ---- Homepage switch: Option 1 (glowing spine) / Option 2 (rotating sapphire chess King & Queen), remembered per browser ----
-(() => {
-  const sw = document.createElement('div');
-  sw.className = 'home-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Homepage version');
-  sw.innerHTML = '<span>Home</span><button type="button" data-home="1">Option 1</button><button type="button" data-home="2">Option 2</button>';
-  document.body.appendChild(sw);
-  const set = m => { document.body.classList.toggle('home-v2', m === '2'); sw.querySelectorAll('[data-home]').forEach(b => b.classList.toggle('on', b.dataset.home === m)); try { localStorage.setItem('gm-home', m); } catch (e) {} };
-  sw.addEventListener('click', e => { const b = e.target.closest('[data-home]'); if (b) set(b.dataset.home); });
-  let m = '1'; try { m = localStorage.getItem('gm-home') || '1'; } catch (e) {}
-  set(m);
-})();
+// ---- Homepage: always the rotating sapphire chess King & Queen (the spine option was removed) ----
+document.body.classList.add('home-v2');
 
 // ---- Mouse effect switch: Option 1 (light trail) / Option 2 (real fluid, like the reference reel), remembered per browser ----
 window.GM_FX = (() => { let m = '1'; try { m = localStorage.getItem('gm-cursor-fx') || '1'; } catch (e) {} return { mode: m }; })();
