@@ -278,7 +278,7 @@ export function PageStyle() {
 
 // Social Media banner: an interactive "social universe" — a phone with a live, auto-scrolling feed and a like counter,
 // crystal cards floating around it in 3D, platform icons orbiting, notifications popping in. The scene tilts with the
-// mouse; a click anywhere sends hearts flying and adds a like. Option 2 shows the showreel instead.
+// mouse; a click anywhere sends hearts flying and adds a like.
 const FEED = [['/gallery/g02.jpg', 'Award night with the team ✨', '2.4k'], ['/gallery/g05.jpg', 'Festive celebrations 🎉', '1.8k'], ['/gallery/g12.jpg', 'Team Greens Media 💚', '3.1k'],
   ['/gallery/g07.jpg', 'Weekend offsite 🌊', '980'], ['/gallery/g11.jpg', 'Behind the edit 🎬', '1.2k'], ['/gallery/g03.jpg', 'With our clients 🤝', '2.0k']];
 const EMO = ['❤️', '💖', '🔥', '👍', '😍', '💚', '✨', '🎉'];
@@ -286,29 +286,19 @@ const NOTES = [['❤', 'Riya liked your post'], ['👤', '+128 new followers'], 
 
 export function SmHero({ c, d, title }) {
   const ref = useRef(null);
-  const [mode, setMode] = useState('1');
-  useEffect(() => { setMode(read('gm-sm-banner', '1')); }, []);
   useEffect(() => {
-    const vid = ref.current.querySelector('.sm-media video');
-    if (mode === '2') { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause();
-    save('gm-sm-banner', mode);
-  }, [mode]);
-  useEffect(() => {
-    const hero = ref.current, vid = hero.querySelector('.sm-media video'), media = hero.querySelector('.sm-media');
+    const hero = ref.current;
     const scene = hero.querySelector('.sm-scene'), burst = hero.querySelector('.sm-burst'), countEl = hero.querySelector('[data-smcount]'), toasts = hero.querySelector('.sm-toasts');
-    const v2 = () => hero.classList.contains('v2');
-    vid.addEventListener('canplay', () => { if (v2() && vid.paused) vid.play().catch(() => {}); });
     let likes = 12480;
     const showCount = () => { countEl.textContent = likes.toLocaleString('en-IN'); countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump'); setTimeout(() => countEl.classList.remove('bump'), 260); };
     const move = e => {
       const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
-      if (v2()) { media.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); media.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg'); }
       scene.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); scene.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
       scene.style.setProperty('--mx', x.toFixed(3)); scene.style.setProperty('--my', y.toFixed(3));
     };
-    const leave = () => { media.style.setProperty('--ry', 0); media.style.setProperty('--rx', 0); ['--rx', '--ry', '--mx', '--my'].forEach(v => scene.style.setProperty(v, 0)); };
+    const leave = () => { ['--rx', '--ry', '--mx', '--my'].forEach(v => scene.style.setProperty(v, 0)); };
     const click = e => {
-      if (e.target.closest('a, button') || v2()) return;   // hearts belong to Option 1
+      if (e.target.closest('a, button')) return;
       const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       for (let k = 0; k < 9; k++) {
         const f = document.createElement('span'); f.className = 'sm-fly'; f.textContent = EMO[(Math.random() * EMO.length) | 0];
@@ -335,13 +325,8 @@ export function SmHero({ c, d, title }) {
       <div className="sm-pimg" style={{ backgroundImage: `url('${img}')` }} /><footer><span>&#9825; &#128172; &#10148;</span><b>{likes} likes</b><p>{cap}</p></footer></article>);
   const orb = (cls, label, txt) => <span className={`sm-orb ${cls}`} aria-hidden="true" title={label}>{txt}</span>;
   return (
-    <section className={`p-hero sm-hero${mode === '2' ? ' v2' : ''}`} data-smhero="" ref={ref}>
+    <section className="p-hero sm-hero" data-smhero="" ref={ref}>
       <Bokeh />
-      <div className="st-switch sm-switch" role="group" aria-label="Banner style">
-        {['1', '2'].map(m => <button key={m} type="button" className={mode === m ? 'on' : undefined} onClick={() => setMode(m)}>Option {m}</button>)}
-      </div>
-      <figure className="sm-media"><video muted loop playsInline preload="none" poster="/gallery/g12.jpg" src="/showreel.mp4#t=10" />
-        <figcaption><i>&#9654;</i>Our work, in motion</figcaption></figure>
       <div className="wrap sm-grid">
         <div className="sm-copy">
           <span className="p-eyebrow rise">{d.eyebrow}</span>

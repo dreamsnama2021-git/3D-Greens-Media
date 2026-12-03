@@ -4732,9 +4732,6 @@
       <div class="sm-pimg" style="background-image:url('${img}')"></div><footer><span>&#9825; &#128172; &#10148;</span><b>${likes} likes</b><p>${cap}</p></footer></article>`;
     const orb = (cls, label, txt) => `<span class="sm-orb ${cls}" aria-hidden="true" title="${label}">${txt}</span>`;
     return `<section class="p-hero sm-hero" data-smhero>
-      <div class="st-switch sm-switch" role="group" aria-label="Banner style"><button type="button" data-smmode="1" class="on">Option 1</button><button type="button" data-smmode="2">Option 2</button></div>
-      <figure class="sm-media"><video muted loop playsinline preload="none" poster="gallery/g12.jpg" src="showreel.mp4#t=10"></video>
-          <figcaption><i>&#9654;</i>Our work, in motion</figcaption></figure>
       <div class="wrap sm-grid">
         <div class="sm-copy">
           <span class="p-eyebrow rise">${d.eyebrow}</span>
@@ -5945,18 +5942,6 @@
     }
     // Social Media hero: tilt with the mouse, hearts on click, a live like counter and notifications
     detailEl.querySelectorAll('[data-smhero]').forEach(hero => {
-      const vid = hero.querySelector('.sm-media video'), media = hero.querySelector('.sm-media'), modeBtns = [...hero.querySelectorAll('[data-smmode]')];
-      const setMode = m => {
-        hero.classList.toggle('v2', m === '2'); modeBtns.forEach(b => b.classList.toggle('on', b.dataset.smmode === m));
-        if (m === '2') { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause();
-        try { localStorage.setItem('gm-sm-banner', m); } catch (e) {}
-      };
-      modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.smmode)));
-      vid.addEventListener('canplay', () => { if (hero.classList.contains('v2') && vid.paused) vid.play().catch(() => {}); });   // start as soon as it can
-      { let m = '1'; try { m = localStorage.getItem('gm-sm-banner') || m; } catch (e) {} setMode(m); }
-      hero.addEventListener('pointermove', e => { if (!hero.classList.contains('v2')) return; const r = hero.getBoundingClientRect();
-        media.style.setProperty('--ry', (((e.clientX - r.left) / r.width * 2 - 1) * 6).toFixed(2) + 'deg'); media.style.setProperty('--rx', (-((e.clientY - r.top) / r.height * 2 - 1) * 5).toFixed(2) + 'deg'); });
-      hero.addEventListener('pointerleave', () => { media.style.setProperty('--ry', 0); media.style.setProperty('--rx', 0); });
       const scene = hero.querySelector('.sm-scene'), burst = hero.querySelector('.sm-burst'), countEl = hero.querySelector('[data-smcount]'), toasts = hero.querySelector('.sm-toasts');
       let likes = 12480;
       const showCount = () => { countEl.textContent = likes.toLocaleString('en-IN'); countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump'); setTimeout(() => countEl.classList.remove('bump'), 260); };
@@ -5968,7 +5953,7 @@
       hero.addEventListener('pointerleave', () => ['--rx', '--ry', '--mx', '--my'].forEach(v => scene.style.setProperty(v, 0)));
       const EMO = ['❤️', '💖', '🔥', '👍', '😍', '💚', '✨', '🎉'];
       hero.addEventListener('click', e => {
-        if (e.target.closest('a, button') || hero.classList.contains('v2')) return;   // hearts belong to Option 1
+        if (e.target.closest('a, button')) return;
         const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
         for (let k = 0; k < 9; k++) {
           const f = document.createElement('span'); f.className = 'sm-fly'; f.textContent = EMO[(Math.random() * EMO.length) | 0];
