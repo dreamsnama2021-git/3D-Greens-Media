@@ -3330,12 +3330,11 @@
   .sv-orb-slot::before { content: ""; position: absolute; inset: 15%; opacity: var(--orb, 0); transition: opacity .3s; border-radius: 50%; background: radial-gradient(circle, rgba(180,216,42,.16), transparent 65%); filter: blur(20px); }
   .sv-orb-ov { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }   /* under the overview text (z 2) */
   @media (max-width: 860px) { .sv-orb-slot { height: 200px; } }
-  /* ---- Contact: Option 2 (split hero with quick contacts + three-step enquiry, dark map strip) ---- */
-  .ct-switch { position: fixed; z-index: 6; top: 84px; right: max(24px, calc((100% - 1200px) / 2)); }
-  .ct2 { display: none; }
-  .detail.ct-v2 .p-hero, .detail.ct-v2 .p-contact { display: none; }
-  .detail.ct-v2 .ct2 { display: block; }
-  .detail.ct-v2 .p-sec:has(.ct2) { padding-top: clamp(120px, 16vh, 160px); }
+  /* ---- Contact (the only layout; Options 1 and 3 were removed): split hero with quick contacts + three-step enquiry,
+     dark map strip. It brings its own heading, so the page banner is hidden. ---- */
+  .ct2 { display: block; }
+  .detail:has(.ct2) .p-hero { display: none; }
+  .detail .p-sec:has(.ct2) { padding-top: clamp(120px, 16vh, 160px); }
   /* Contact Option 3: black studio, green glow from the top, giant faded word, circuit lines, contact cards + form */
   .ct3 { display: none; position: relative; --wf: clamp(110px, 15vw, 230px); padding-top: calc(var(--wf) * .5); }
   .detail.ct-v3 .ct3 { display: block; }

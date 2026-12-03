@@ -78,60 +78,7 @@ export function Careers({ alt, args: [oh, op, ph, pp, mods, status] }) {
   );
 }
 
-// ---- Contact page: Option 1 (cards + form + map), Option 2 (three-step enquiry), Option 3 (giant CONTACT, glowing lines)
-const Arrow = () => <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>;
-const Lines = ({ side }) => {
-  const a = `ct3g${side}a`, b = `ct3g${side}b`;
-  return (
-    <svg className={`ct3-lines ${side}`} viewBox="0 0 330 240" aria-hidden="true"><defs>
-      <linearGradient id={a} gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="106" y2="122"><stop offset="0" stopColor="#dff0e8" stopOpacity=".15" /><stop offset=".25" stopColor="#eef8f3" stopOpacity=".8" /><stop offset="1" stopColor="#cfe0d8" stopOpacity=".22" /></linearGradient>
-      <linearGradient id={b} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="0"><stop offset="0" stopColor="#cfe0d8" stopOpacity=".18" /><stop offset=".3" stopColor="#ffffff" stopOpacity=".95" /><stop offset=".5" stopColor="#dff0e8" stopOpacity=".45" /><stop offset="1" stopColor="#cfe0d8" stopOpacity=".22" /></linearGradient></defs>
-      <path className="base" stroke={`url(#${a})`} d="M-10 22 Q10 22 26 38 L101 117" /><path className="base" stroke={`url(#${b})`} d="M-10 98 L70 176 Q84 190 104 190 L273 190" />
-      <path className="run" d="M-10 98 L70 176 Q84 190 104 190 L273 190" /><circle cx="106" cy="122" r="6.5" /><circle cx="280" cy="190" r="6.5" /></svg>
-  );
-};
-
-function Contact3() {
-  const [msg, setMsg] = useState('');
-  const submit = e => {
-    e.preventDefault();
-    const f = e.currentTarget, bad = [...f.querySelectorAll('[required]')].find(x => !x.checkValidity());
-    if (bad) { setMsg('Please add your name, a valid email and a message.'); bad.focus(); return; }
-    const fd = new FormData(f);
-    mailto('Website enquiry – ' + fd.get('name'), `Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\n\n${fd.get('msg')}`);
-    setMsg('Opening your email app — just hit send.');
-  };
-  const card = (d, href, ic, b, small, ext) => (
-    <a className="ct3-card ct3-in" style={{ '--d': d }} href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
-      <span className="ic" aria-hidden="true">{ic}</span><span className="tx"><b>{b}</b><small>{small}</small></span><span className="go" aria-hidden="true"><Arrow /></span></a>);
-  return (
-    <div className="ct3" data-ct3="">
-      <span className="ct3-glow" aria-hidden="true" />
-      <Lines side="l" /><Lines side="r" />
-      <div className="ct3-word" aria-hidden="true">Contact</div>
-      <div className="ct3-grid">
-        <div className="ct3-side">
-          <span className="ct3-pill ct3-in" style={{ '--d': 0 }}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" /></svg></i>Contact</span>
-          <h1 className="ct3-h ct3-in" style={{ '--d': 1 }}>Get in touch</h1>
-          <p className="ct3-sub ct3-in" style={{ '--d': 2 }}>Have questions or ready to grow your brand online? Tell us what you need — we’ll get back with a plan.</p>
-          <div className="ct3-cards">
-            {card(3, `mailto:${CONTACT.email}`, <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5 12 13l8.5-6.5" /></svg>, 'Email us', CONTACT.email)}
-            {card(4, `tel:${tel}`, <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" /></svg>, 'Call us', CONTACT.phone)}
-            {card(5, MAP(CONTACT.address), <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>, 'Our location', CONTACT.address, true)}
-          </div>
-        </div>
-        <form className="ct3-form ct3-in" style={{ '--d': 3 }} noValidate onSubmit={submit}>
-          <input name="name" required autoComplete="name" placeholder="Name" aria-label="Name" />
-          <input name="email" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" />
-          <textarea name="msg" required placeholder="Message" aria-label="Message" />
-          <button type="submit">Submit</button>
-          <p className="ct3-msg" role="status" aria-live="polite">{msg}</p>
-        </form>
-      </div>
-    </div>
-  );
-}
-
+// ---- Contact page: split hero with quick contacts + three-step enquiry, dark map strip (Options 1 and 3 were removed)
 function Contact2({ opts }) {
   const [at, setAt] = useState(0), [msg, setMsg] = useState(''), [time, setTime] = useState('--:--'), [copied, setCopied] = useState('Copy');
   const formRef = useRef(null);
@@ -200,59 +147,8 @@ function Contact2({ opts }) {
   );
 }
 
-function Contact1({ opts }) {
-  const [msg, setMsg] = useState('');
-  const submit = e => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    if (!form.checkValidity()) { setMsg('Please fill in your name, a valid email, a requirement and a short message.'); form.reportValidity(); return; }
-    const f = Object.fromEntries(new FormData(form));
-    mailto('Website enquiry – ' + f.topic, `Name: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || '-'}\nRequirement: ${f.topic}\nBudget: ${f.budget || '-'}\n\n${f.msg}`);
-    setMsg('Opening your email app — just hit send. Or call us on ' + CONTACT.phone + '.');
-  };
-  return (
-    <div className="p-contact">
-      <div className="p-cinfo">
-        <a className="p-ccard rv" href={`mailto:${CONTACT.email}`}><span className="ic">✉</span><span><small>Email</small><b>{CONTACT.email}</b></span></a>
-        <a className="p-ccard rv" style={{ '--d': 1 }} href={`tel:${tel}`}><span className="ic">☏</span><span><small>Phone</small><b>{CONTACT.phone}</b></span></a>
-        <a className="p-ccard rv" style={{ '--d': 2 }} href={MAP(CONTACT.address)} target="_blank" rel="noopener"><span className="ic">⌖</span><span><small>Studio</small><b>{CONTACT.address}</b></span></a>
-        <div className="p-map rv" style={{ '--d': 3 }}><iframe title="Greens Media on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&z=15&output=embed`} /></div>
-      </div>
-      <form className="p-form rv" style={{ '--d': 1 }} noValidate onSubmit={submit}>
-        <h3>Send a message</h3>
-        <label>Name<input name="name" required autoComplete="name" /></label>
-        <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-        <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
-        <label>Requirement<select name="topic" required defaultValue=""><option value="">Select</option>{opts.map(o => <option key={o}>{o}</option>)}</select></label>
-        <label className="wide">Your budget (optional)<input name="budget" /></label>
-        <label className="wide">Message<textarea name="msg" rows={5} required /></label>
-        <button className="p-btn primary" type="submit">Send message &rarr;</button>
-        <p className="p-formmsg" role="status" aria-live="polite">{msg}</p>
-      </form>
-    </div>
-  );
-}
-
-// the layout switch is remembered per browser; Options 2 and 3 restyle the whole page (classes on the page container)
 export function Contact({ alt, args: [opts] }) {
-  const { root } = useDetail();
-  const [mode, setMode] = useState('1');
-  useEffect(() => { setMode(read('gm-contact', '1')); }, []);
-  useEffect(() => {
-    const el = root.current; if (!el) return;
-    el.classList.toggle('ct-v2', mode === '2'); el.classList.toggle('ct-v3', mode === '3'); save('gm-contact', mode);
-  }, [mode]);
-  return (
-    <Sec alt={alt}>
-      <div className="st-switch ct-switch" role="group" aria-label="Contact page style">
-        {['1', '2', '3'].map(m => <button key={m} type="button" className={mode === m ? 'on' : undefined} onClick={() => { setMode(m); root.current.scrollTop = 0; }}>Option {m}</button>)}
-      </div>
-      <Contact3 />
-      <Contact2 opts={opts} />
-      <Contact1 opts={opts} />
-    </Sec>
-  );
+  return <Sec alt={alt}><Contact2 opts={opts} /></Sec>;
 }
 
 // Production: page style switch — Option 1 (plain) / Option 2 (crystal backdrop) / Option 3 (glass)
