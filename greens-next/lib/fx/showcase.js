@@ -72,7 +72,7 @@ export function svShowcase(sec, detailEl) {
     return { left: cx - s / 2, top: hb + innerHeight * .06, width: s, height: s, bottom: hb + innerHeight * .06 + s };
   };
   const orb = new Float32Array(N * 3), scat = new Float32Array(N * 3);
-  for (let k = 0; k < N; k++) { const q = S.sphere; scat[k * 3] = q[k * 3] * 2.3; scat[k * 3 + 1] = q[k * 3 + 1] * .12 - .55 - Math.random() * .25; scat[k * 3 + 2] = q[k * 3 + 2] * .5; }   // a low, wide drift of dust: where the sphere gathers from
+  scat.set(S.sphere);   // it rises as the finished sphere (no flat, spinning dust disc first)
   const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const cols = cards.map((c, k) => hex(SV_PAL[k % SV_PAL.length][4]));
   let p = 0, ps = 0, rot = 0, mx = 0, my = 0, smx = 0, smy = 0, last = performance.now(), W = 0, H = 0, dpr = 1;
@@ -106,7 +106,7 @@ export function svShowcase(sec, detailEl) {
           for (let k = 0; k < N * 3; k++) { const a0 = scat[k] + (A[k] - scat[k]) * ea; orb[k] = a0 + (B[k] - a0) * e; }
           const c0 = [196, 255, 120], c1 = cols[0], col = c0.map((v, k) => Math.round(v + (c1[k] - v) * e));
           if (!(r.bottom > -50 && r.top < vh + 50)) { smx += (mx - smx) * Math.min(1, dt * 3); smy += (my - smy) * Math.min(1, dt * 3); rot += dt * .35; }   // else the showcase block below advances them
-          const ay = Math.sin(rot) * .7 + smx * .5 + (1 - e) * rot * .6, ax = -.18 + Math.sin(rot * .7) * .12 + smy * .3,
+          const ay = Math.sin(rot) * .7 + smx * .5, ax = -.18 + Math.sin(rot * .7) * .12 + smy * .3,
             cyy = Math.cos(ay), syy = Math.sin(ay), cxx = Math.cos(ax), sxx = Math.sin(ax);
           const spread = 1 + Math.sin(e * Math.PI) * .18;   // the cloud loosens a little mid-flight, like it's being carried
           octx.save(); if (hb > 0) { octx.beginPath(); octx.rect(0, hb, OW, vh - hb); octx.clip(); }   // it comes out from under the banner, never over it
