@@ -4063,7 +4063,14 @@
   const GX = 64, GY = 36;                                   // low-res copy of the frame: soft backdrop + dot colours
   const src = document.createElement('canvas');
   src.width = GX; src.height = GY;
-  const rctx = src.getContext('2d', { willReadFrequently: true });
+  // `src` stays on the GPU (never read back), so copying the video into it every frame is cheap. The dot colours come
+  // from a separate CPU copy (`pick`) refreshed twice a second: reading pixels stalls the GPU, and Chrome moves any
+  // canvas that is read from often off the GPU, which made every video copy slow (the homepage lag).
+  const rctx = src.getContext('2d');
+  const pick = document.createElement('canvas');
+  pick.width = GX; pick.height = GY;
+  const pctx = pick.getContext('2d', { willReadFrequently: true });
+  let srcData = new Uint8ClampedArray(GX * GY * 4), srcReadAt = -1e9;
   const vcv = document.getElementById('vidCv');
   const vctx = vcv.getContext('2d');
   let VDPR = 1;
@@ -4149,7 +4156,8 @@
       g.fillStyle = vg; g.fillRect(0, 0, W, H);
 
       // 2) bokeh dots in front, tinted by the reel behind them; near ones scroll faster (depth parallax)
-      const data = rctx.getImageData(0, 0, GX, GY).data;
+      if (now - srcReadAt > 500) { pctx.clearRect(0, 0, GX, GY); pctx.drawImage(src, 0, 0); srcData = pctx.getImageData(0, 0, GX, GY).data; srcReadAt = now; }
+      const data = srcData;
       for (const p of bokeh) {
         const par = .3 + p.z * 1.1;
         const x = W / 2 + p.x * W * .5 * (.85 + p.z * .3) + Math.sin(tt + p.ph) * (2 + p.z * 4) * D;
