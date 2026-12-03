@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href={FONTS} rel="stylesheet" />
       </head>
-      <body>
+      <body className="home-v2">{/* the homepage shows the rotating sapphire chess King & Queen (the glowing-spine option was removed) */}
         <HomeScene />
         {children}
         <Switches />
