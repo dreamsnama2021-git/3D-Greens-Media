@@ -3870,11 +3870,13 @@
     el.className = 'card';
     el.style.cssText = `--tint-a:${c.a};--tint-b:${c.b};--rim:${c.rim};--glow:${c.glow}`;
     const start = CLIP_STARTS[i % CLIP_STARTS.length];   // each card plays its own part of the reel
+    // poster + background: the card shows its frame even before (or if) the video can be decoded
+    const poster = `posters/c${String(i % CLIP_STARTS.length + 1).padStart(2, '0')}.webp`;
     const edges = [6, 14].map(z => `<div class="edge" style="transform:translateZ(-${z}px)"></div>`).join('');
     el.innerHTML = `
       ${edges}
       <div class="face"><div class="shade"></div>
-        <video class="cvid" muted loop playsinline preload="metadata" src="showreel.mp4#t=${start}"></video>
+        <video class="cvid" muted loop playsinline preload="metadata" poster="${poster}" style="background:url(${poster}) center/cover" src="showreel.mp4#t=${start}"></video>
         <div class="tint"></div>
         <div class="code">${CODE.slice(i % 3).concat(CODE.slice(0, i % 3)).join('\n')}</div>
         <span class="streak" style="top:30%;color:${c.streaks[0]};background:${c.streaks[0]};transform:rotate(-14deg)"></span>
