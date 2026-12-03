@@ -137,7 +137,7 @@ function Contact2({ opts }) {
             </div></fieldset>
           <p className="ct2-msg" role="status" aria-live="polite">{msg}</p>
           <div className="ct2-nav"><button type="button" className="p-btn ghost ct2-back" onClick={() => show(Math.max(0, at - 1))}>&larr; Back</button>
-            <button type="button" className="p-btn primary" onClick={() => { if (ok(at)) show(Math.min(2, at + 1)); }}>Next &rarr;</button>
+            <button type="button" className="p-btn primary" data-ctnext="" onClick={() => { if (ok(at)) show(Math.min(2, at + 1)); }}>Next &rarr;</button>
             <button type="submit" className="p-btn primary ct2-send">Send message &rarr;</button></div>
         </form>
       </div>
