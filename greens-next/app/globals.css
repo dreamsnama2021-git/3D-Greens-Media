@@ -97,7 +97,7 @@
   .hero2.on .meta .ln:nth-child(3) { transition-delay: .3s; }
   .hero2 .meta b { color: var(--accent); font-weight: 400; }
   @media (max-width: 760px) {
-    .hero2 { grid-template-columns: 1fr; align-content: center; }
+    .hero2 { grid-template-columns: 1fr; align-content: start; padding-top: max(110px, 16vh); }   /* text up top, the coin sits in the space below it */
     .coin-slot { display: none; }
     .hero2 .meta { align-self: start; font-size: 11px; }
   }
@@ -277,6 +277,18 @@
     background: linear-gradient(90deg, transparent, #fff, transparent);
     box-shadow: 0 0 10px rgba(255,255,255,.6);
   }
+  /* the page covers the homepage: hide the scene layers so the browser stops compositing them underneath */
+  body.scene-off :is(.stage, nav, #side, #hero2, #medalCv, #outro, #hint) { visibility: hidden; }
+  @media (max-width: 480px) {
+    nav { padding: 18px 14px; }
+    .logo { gap: 8px; letter-spacing: .14em; font-size: 11px; }
+    .logo img { height: 32px; }
+    .pill { padding: 8px 12px; gap: 10px; }
+    .pill a { font-size: 12px; letter-spacing: .05em; }
+    .pill i { width: 18px; }
+  }
+  @media (max-width: 380px) { .logo span { display: none; } }
+  @media (max-width: 1024px) and (orientation: portrait), (max-width: 900px) { .side { display: none; } }
   .tostart {
     display: flex; align-items: center; gap: 10px; cursor: pointer;
     font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
@@ -3258,17 +3270,19 @@
   /* ---- Website page intro: no banner; a dark stage with a moving perspective grid (a page being laid out), heading + one paragraph ---- */
   .wx-hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: #06080a; isolation: isolate; }
   .wx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .wx-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: wxOrb 14s ease-in-out infinite alternate; }
-  .wx-orb.o1 { width: 46vw; height: 46vw; left: -10vw; top: -14vw; background: radial-gradient(circle, rgba(180,216,42,.45), transparent 65%); }
-  .wx-orb.o2 { width: 40vw; height: 40vw; right: -12vw; top: 10vh; background: radial-gradient(circle, rgba(60,200,190,.35), transparent 65%); animation-delay: -7s; }
+  .wx-orb { position: absolute; border-radius: 50%; opacity: .55; will-change: transform; animation: wxOrb 14s ease-in-out infinite alternate; }
+  .wx-orb.o1 { width: 46vw; height: 46vw; left: -10vw; top: -14vw; background: radial-gradient(circle, rgba(180,216,42,.4), rgba(180,216,42,.12) 40%, transparent 70%); }
+  .wx-orb.o2 { width: 40vw; height: 40vw; right: -12vw; top: 10vh; background: radial-gradient(circle, rgba(60,200,190,.3), rgba(60,200,190,.1) 40%, transparent 70%); animation-delay: -7s; }
   @keyframes wxOrb { to { transform: translate(6vw, 5vh) scale(1.12); } }
   .wx-floor { position: absolute; left: -50%; right: -50%; bottom: -10%; height: 70%; transform-origin: 50% 0; transform: perspective(600px) rotateX(62deg);
-    background-image: linear-gradient(rgba(180,216,42,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(180,216,42,.22) 1px, transparent 1px);
-    background-size: 64px 64px; animation: wxFloor 3.2s linear infinite;
+    overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); }
-  @keyframes wxFloor { to { background-position: 0 64px; } }
-  .wx-orb.o3 { width: 36vw; height: 36vw; left: 38vw; bottom: -16vw; background: radial-gradient(circle, rgba(120,170,40,.3), transparent 65%); animation-delay: -3s; animation-duration: 18s; }
-  .wx-grain { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay;
+  .wx-floor::before { content: ""; position: absolute; left: 0; right: 0; top: -64px; bottom: 0; will-change: transform;
+    background-image: linear-gradient(rgba(180,216,42,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(180,216,42,.22) 1px, transparent 1px);
+    background-size: 64px 64px; animation: wxFloor 3.2s linear infinite; }
+  @keyframes wxFloor { to { transform: translateY(64px); } }
+  .wx-orb.o3 { width: 36vw; height: 36vw; left: 38vw; bottom: -16vw; background: radial-gradient(circle, rgba(120,170,40,.26), rgba(120,170,40,.08) 40%, transparent 70%); animation-delay: -3s; animation-duration: 18s; }
+  .wx-grain { position: absolute; inset: 0; opacity: .06;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .wx-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, #06080a); }
   .wx-hero .wrap { position: relative; padding-top: 110px; padding-bottom: 120px; }
@@ -3285,7 +3299,7 @@
   .wx-cue { position: absolute; left: 50%; bottom: 34px; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 14px; }
   .wx-cue i { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: wxCue 1.8s ease-in-out infinite; }
   @keyframes wxCue { 0% { opacity: 0; transform: translateY(-4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-  @media (prefers-reduced-motion: reduce) { .wx-w > *, .wx-in { animation: none; transform: none; opacity: 1; } .wx-floor, .wx-orb, .wx-cue i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .wx-w > *, .wx-in { animation: none; transform: none; opacity: 1; } .wx-floor, .wx-floor::before, .wx-orb, .wx-cue i { animation: none; } }
   /* Website page: one page colour, and every section's own backdrop melts into it at the top and bottom (no hard seams) */
   .detail.wx-flow { background: #06080a; }
   .detail.wx-flow > section:not(.wx-hero) { position: relative; border: 0 !important; margin: 0 !important;
@@ -3306,7 +3320,7 @@
       opacity: calc((.1 + .9 * var(--e)) * (1 - .75 * var(--x)));
       transform: perspective(1400px) translateY(calc((1 - var(--e)) * 110px - var(--x) * 70px)) rotateX(calc((1 - var(--e)) * 16deg)) scale(calc((.93 + .07 * var(--e)) * (1 - .06 * var(--x))));
       }
-    .detail.wx-flow .wx-hero > .wrap { transform: translateY(calc(var(--hp, 0) * -120px)) scale(calc(1 - var(--hp, 0) * .08)); opacity: calc(1 - var(--hp, 0) * 1.2); filter: blur(calc(var(--hp, 0) * 6px)); }
+    .detail.wx-flow .wx-hero > .wrap { transform: translateY(calc(var(--hp, 0) * -120px)) scale(calc(1 - var(--hp, 0) * .08)); opacity: calc(1 - var(--hp, 0) * 1.2); will-change: transform, opacity; }   /* no scroll blur: re-blurring the headline every frame stalled the page */
     .detail.wx-flow .wx-hero .wx-bg { opacity: calc(1 - var(--hp, 0) * .7); }
     .detail.wx-flow .wx-hero .wx-cue { opacity: calc(1 - var(--hp, 0) * 4); }
   }
@@ -3484,3 +3498,11 @@
     .ct2-pin { position: relative; left: auto; bottom: auto; max-width: none; border-radius: 0; }
     .ct2-map { height: auto; } .ct2-map iframe { height: 260px; display: block; }
   }
+
+/* Speed: a live blur behind glass panels re-blurs everything under it on every scrolled frame, and inside the pages
+   what sits behind is a near-flat dark background, so the blur barely shows. Pages and phones drop it. */
+.detail *, .detail *::before, .detail *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 760px), (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .pill { background: rgba(8,10,14,.82); }
+}

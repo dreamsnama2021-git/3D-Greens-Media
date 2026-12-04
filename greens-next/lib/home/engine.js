@@ -16,7 +16,7 @@ export function startHome(bus) {
   const sideList = document.getElementById('sideList');
   const hero2 = document.getElementById('hero2');
   const heroTitle = document.getElementById('heroTitle');
-  const coinSlot = document.getElementById('coinSlot');
+  const coinSlot = document.getElementById('coinSlot'), heroMeta = document.getElementById('heroMeta');
   const heroLines = [...heroTitle.querySelectorAll('.ln')];
   heroLines.forEach(l => l.dataset.text = l.textContent);   // scramble() restores this text
   // lock the headline width so the glitch reveal doesn't shift the coin / layout
@@ -425,24 +425,24 @@ export function startHome(bus) {
   const HUES = [325, 300, 270, 200, 190, 45];
   let W, H, DPR, parts = [];
   function size() {
-    DPR = Math.min(devicePixelRatio || 1, 2);
+    DPR = Math.min(devicePixelRatio || 1, 1.5);   // soft round dots: past 1.5x the extra pixels only cost fill time
     W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-    const n = innerWidth < 760 ? 320 : 900;
+    const n = innerWidth < 760 ? 220 : 650;
     parts = Array.from({ length: n }, () => {
       const stream = Math.random() < .4;       // a loose stream round the spine; the rest spread wide through the scene
+      const hue = HUES[Math.random() * HUES.length | 0], l = [58, 67, 76][Math.random() * 3 | 0];
       return {
         th: Math.random() * Math.PI * 2,
         r: stream ? 150 + Math.random() * 260 : 120 + Math.random() * 900,
         y: (Math.random() - .5) * 1600,
         vy: -(.3 + Math.random() * .9),
         s: stream ? 1.5 + Math.random() * 4.5 : .6 + Math.random() * 1.6,
-        hue: HUES[Math.random() * HUES.length | 0],
-        l: 55 + Math.random() * 25,
+        col: `hsl(${hue},90%,${l}%)`,           // fixed colour; the alpha goes through globalAlpha (no colour string per dot per frame)
         seed: Math.random() * 10,
         fx: Math.random(), fy: Math.random(), dx: (Math.random() - .5) * .012, dy: -(.004 + Math.random() * .012), fs: 1.3 + Math.random() * 2.6,
         stream
       };
-    });
+    }).sort((a, b) => (a.col < b.col ? -1 : a.col > b.col ? 1 : 0));   // same colours together: fillStyle changes ~18 times a frame, not 650
   }
   size(); addEventListener('resize', size);
 
@@ -452,17 +452,22 @@ export function startHome(bus) {
     ctx.clearRect(0, 0, W, H);
     const P_ = 1300, cxp = W / 2, cyp = H * .45 + (H * .05);
     const bOn = Math.min(1, Math.max(0, (sc - 3.4) / .5)), ga0 = ctx.globalAlpha;   // cards section: bubbles replace the coloured dots
-    ctx.globalAlpha = ga0 * (1 - bOn);
+    const gaDots = ga0 * (1 - bOn);
     const dt = Math.min(.1, dustLast ? (t - dustLast) / 1000 : 0); dustLast = t;
     const m = Math.min(1, Math.max(0, (sc - .5) / .5)), me = m * m * (3 - 2 * m);       // 0 = scattered field, 1 = helix stream (fully back before the showreel shows)
     const vis = .07 + .23 * Math.min(1, Math.max(0, sc / .5)), show = Math.round(parts.length * (vis + (1 - vis) * me));   // a few at first, more on scroll
-    for (let qi = 0; qi < parts.length; qi++) {
+    let lastCol = '';
+    const paint = (col, a) => { if (col !== lastCol) { ctx.fillStyle = col; lastCol = col; } ctx.globalAlpha = a; };
+    // fully faded out (cards section, or the "Creative Digital Marketing" panel): nothing to draw, skip the 650 dots
+    if (gaDots > .005) for (let qi = 0; qi < parts.length; qi++) {
       const q = parts[qi];
       q.fx += q.dx * dt; q.fy += q.dy * dt + Math.sin(t * .0004 + q.seed) * .0004 * dt * 60;   // slow wander, drifting upward
       if (q.fy < -.05) { q.fy = 1.05; q.fx = Math.random(); } if (q.fx < -.05) q.fx = 1.05; else if (q.fx > 1.05) q.fx = -.05;
       if (qi >= show) { if (me <= 0) continue; }
       if (me <= 0) {   // pure field: spread across the whole screen
-        ctx.fillStyle = `hsla(${q.hue},90%,${q.l}%,${((.55 + (q.seed % 1) * .4) * Math.min(1, Math.max(0, (q.fy - .08) / .45))).toFixed(2)})`;   // rise from below, fade towards the top
+        const a = (.55 + (q.seed % 1) * .4) * Math.min(1, Math.max(0, (q.fy - .08) / .45));   // rise from below, fade towards the top
+        if (a <= .01) continue;
+        paint(q.col, gaDots * a);
         ctx.beginPath(); ctx.arc(q.fx * W, q.fy * H, q.fs * DPR * 1.25, 0, 6.283); ctx.fill();
         continue;
       }
@@ -479,11 +484,12 @@ export function startHome(bus) {
       let sy = cyp + (yy + worldY) * k * DPR;
       if (me < 1) { sx = q.fx * W + (sx - q.fx * W) * me; sy = q.fy * H + (sy - q.fy * H) * me; }   // gathering into the stream
       if (hole && sx > hole.left * DPR && sx < hole.right * DPR && sy > hole.top * DPR && sy < hole.bottom * DPR) continue;   // hidden behind front card
-      const depth = Math.min(1, Math.max(.15, (z3 - camZ + 400) / 800));
-      ctx.fillStyle = `hsla(${q.hue},90%,${q.l}%,${.25 + depth * .6})`;
       const rad = (q.fs + (q.s * k - q.fs) * me) * DPR * 1.25, sl = streak * k * DPR * me;
+      if (sx < -rad - 30 || sx > W + rad + 30 || sy < -rad - 30 || sy > H + rad + 30) continue;   // off screen
+      const depth = Math.min(1, Math.max(.15, (z3 - camZ + 400) / 800));
+      paint(q.col, gaDots * (.25 + depth * .6));
       if (Math.abs(sl) > rad * 1.5) {   // motion streak along the travel direction
-        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = rad * 1.6; ctx.lineCap = "round";
+        ctx.strokeStyle = q.col; ctx.lineWidth = rad * 1.6; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + sl); ctx.stroke();
       } else { ctx.beginPath(); ctx.arc(sx, sy, rad, 0, 6.283); ctx.fill(); }
     }
@@ -667,12 +673,17 @@ export function startHome(bus) {
   read();
 
   // Spring state for the ring (cards + spine rotation)
-  let ringX = -1, ringV = 0;
+  let ringX = -1, ringV = 0, heroY = 0, lastShowRing = 0;
   const STIFF = .05, DAMP = .84;           // lower damping = more bounce
 
   function frame(time) {
     if (lenis) lenis.raf(time);
     if (stopped) return; if (bus.detailFull) { requestAnimationFrame(frame); return; }   // service page covers everything: skip the 3D scene
+    // All layout reads happen here, before this frame writes any styles: reading a rectangle after a style write makes
+    // the browser redo layout on the spot, every frame. Positions are last frame's, corrected below where it matters.
+    const trR = heroTitle.getBoundingClientRect(), slotR = coinSlot.getBoundingClientRect(), metaB = innerWidth < 760 ? heroMeta.getBoundingClientRect().bottom : 0, heroYWas = heroY;
+    cardRects = lastShowRing > .05 ? faces.filter((f, i) => +cardEls[i].style.opacity > .15).map(f => f.getBoundingClientRect()) : [];
+    const hole = active >= 0 && lastShowRing > .9 ? faces[Math.round(clamp(ringX, 0, N - 1))].getBoundingClientRect() : null;
     const now = performance.now();
     smooth += (target - smooth) * (reduce ? 1 : lenis ? .2 : .075);
     cx += (mx - cx) * .05; cy += (my - cy) * .05;
@@ -757,20 +768,23 @@ export function startHome(bus) {
     const aboutY0 = s < 2.1 ? (2.1 - s) * 100 : s > 2.85 ? -(ease(clamp((s - 2.85) / .75, 0, 1)) * 24 + ease(clamp((s - 3.6) / .5, 0, 1)) * 80) : 0;
     const aboutFade = 0;
     const hIn = 1 - clamp(aboutY0 / 100, 0, 1);            // 0 = below the screen, 1 = in place (or leaving)
-    hero2.style.transform = `translateY(${aboutY0 * vh}px)`;
+    heroY = aboutY0 * vh;
+    hero2.style.transform = `translateY(${heroY}px)`;
     hero2.style.opacity = 1 - aboutFade;
     hero2.style.visibility = Math.abs(aboutY0) >= 100 || aboutFade >= 1 ? 'hidden' : 'visible';
     if (hIn > .55 && !heroShown) { heroShown = true; hero2.classList.add('on'); if (!reduce) heroLines.forEach((l, i) => setTimeout(() => scramble(l), i * 120)); }
     if (hIn < .1 && heroShown) { heroShown = false; hero2.classList.remove('on'); }
 
     // coin: from its wire (centre) to the headline (lands over the end of the first words)
-    const tr = heroTitle.getBoundingClientRect();
+    const dY = heroY - heroYWas;   // the title and the coin slot move with hero2: shift last frame's rectangles by its move
+    const tr = { top: trR.top + dY, height: trR.height, bottom: trR.bottom + dY, left: trR.left, right: trR.right };
     const narrow = innerWidth < 760;
-    const slot = coinSlot.getBoundingClientRect();
-    const aboutX = narrow ? innerWidth * .72 : slot.left + slot.width * .3;      // overlaps the last letters, like the reference
-    const aboutY = narrow ? tr.top + tr.height * .45 : tr.top + tr.height * .5;
+    const slot = { top: slotR.top + dY, bottom: slotR.bottom + dY, left: slotR.left, width: slotR.width, height: slotR.height };
+    const below = metaB + dY;   // phones: the coin sits centred in the free space under the text, not over it
+    const aboutX = narrow ? innerWidth / 2 : slot.left + slot.width * .3;      // overlaps the last letters, like the reference
+    const aboutY = narrow ? (below + innerHeight) / 2 : tr.top + tr.height * .5;
     const startU = Math.min(120, 23 * vw) * (1 + b * .35);
-    const aboutU = narrow ? Math.min(28 * vw, 20 * vh) : Math.min(slot.width * .66, tr.height * .52, 20 * vh);
+    const aboutU = narrow ? Math.max(40, Math.min(24 * vw, (innerHeight - below) * .3)) : Math.min(slot.width * .66, tr.height * .52, 20 * vh);
     const drop = ease(clamp((s - 2.85) / .6, 0, 1));          // coin slides down off the text into the card ring
     const coinX = (innerWidth / 2 + (aboutX - innerWidth / 2) * toAbout) * (1 - drop) + innerWidth / 2 * drop;
     const coinY = ((innerHeight / 2 - (1 - b) * 6 * vh) * (1 - toAbout) + aboutY * toAbout) * (1 - drop) + innerHeight * .44 * drop;
@@ -819,8 +833,7 @@ export function startHome(bus) {
     ctx.canvas.style.opacity = (1 - clamp((labT - .4) / .5, 0, 1)) * (1 - outroT);   // no dust/bubbles on the last section
     outro.style.transform = `scale(${.94 + outroT * .06})`;
 
-    cardRects = showRing > .05 ? faces.filter((f, i) => +cardEls[i].style.opacity > .15).map(f => f.getBoundingClientRect()) : [];
-    const hole = active >= 0 && showRing > .9 ? faces[Math.round(clamp(pos, 0, N - 1))].getBoundingClientRect() : null;
+    lastShowRing = showRing;
     drawDust(spinAng * Math.PI / 180, camZ, worldY, now, hole, s, ringX, ringV);
     requestAnimationFrame(frame);
   }
