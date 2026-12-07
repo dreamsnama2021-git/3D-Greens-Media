@@ -333,7 +333,7 @@
   /* Previous / Next picker on the homepage's last section (same crystal buttons as the inner pages) */
   #outro .outro-pn { position: absolute; margin: 0; top: auto; height: auto; align-self: end; justify-self: stretch; left: clamp(16px, 4.5vw, 76px); right: clamp(16px, 4.5vw, 76px); bottom: clamp(70px, 12vh, 120px); text-align: left; z-index: 2; }
   #outro.live .outro-pn { pointer-events: auto; }
-  #outro:not(.live) .outro-pn * { pointer-events: none !important; }
+  #outro:not(.live) * { pointer-events: none !important; }   /* invisible outro: its centred audit button must not catch taps meant for the cards */
   @media (max-width: 760px) { #outro .outro-pn { bottom: 120px; } }
   .btn {
     pointer-events: auto;
