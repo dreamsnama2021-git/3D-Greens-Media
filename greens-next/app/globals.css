@@ -1989,16 +1989,6 @@
   .wp-points span { display: grid; place-items: center; width: 4cqw; height: 4cqw; border-radius: 50%; font-size: 1.8cqw; color: #6f9410; border: .15cqw solid #6f9410; background: #fff; }
   .wp-call { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; font: 800 clamp(16px, 1.6vw, 22px) Manrope, sans-serif; color: #fff; text-decoration: none; }
   .wp-call span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #6f9410; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
-  @media (max-width: 760px) {
-    .wp-stage { aspect-ratio: auto; margin-top: 30px; display: grid; gap: 14px; container-type: normal; }
-    .wp-arrows, .wp-points, .wp-top, .wp-side, .wp-obj { display: none; }
-    .wp-step { position: relative; left: auto; bottom: auto; width: 100%; }
-    .wp-box { height: auto; }
-    .wp-front { position: relative; padding: 18px 60px 18px 20px; border-radius: 12px; }
-    .wp-front::after { right: 18px; width: 10px; }
-    .wp-front b { font-size: 20px; } .wp-front h3 { font-size: 20px; } .wp-front small { font-size: 13px; } .wp-front i { width: 30px; height: 3px; margin-top: 10px; }
-    .wp::before { width: 100%; height: 30%; }
-  }
   /* site theme for the staircase: dark stage, crystal-glass blocks with glowing lime edges (like the homepage cards) */
   .wp { color: #fff; background: radial-gradient(ellipse 50% 45% at 85% 10%, rgba(180,216,42,.14), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(180,216,42,.08), transparent 70%), #06080a; }
   .wp::before { background: linear-gradient(135deg, rgba(180,216,42,.55), rgba(111,148,16,.12) 70%); filter: blur(2px); }
@@ -3530,21 +3520,26 @@
 /* pages never scroll sideways: cards that slide in from the side and decorative pieces past the edge are cut at the
    screen edge instead of widening the page (on phones the whole page used to wobble left and right) */
 .detail { overflow-x: hidden; }
-/* Website process, phones: the staircase becomes a stack of the same crystal blocks. Its desktop sizes scale with the
-   stage width (about 5px text on a phone), so the blocks get fixed, readable sizes here. */
-@media (max-width: 760px) {
-  .wp.crystal .wp-front { border-width: 2px; border-radius: 14px; padding: 18px 56px 18px 20px; min-height: 104px; }
-  .wp.crystal .wp-front::after { width: 4px; right: 22px; box-shadow: 0 0 12px var(--cs); }
-  .wp.crystal .wp-front b { font-size: 22px; text-shadow: 0 0 12px var(--cs); }
-  .wp.crystal .wp-front h3 { font-size: 20px; padding-right: 0; margin-top: 6px; }
-  .wp.crystal .wp-front small { font-size: 13px; padding-right: 0; margin-top: 6px; }
-  .wp.crystal .wp-front i { width: 34px; height: 3px; margin-top: 12px; box-shadow: 0 0 8px var(--cs); }
-  .wp-stage { gap: 16px; }
-}
 /* page hero counters (e.g. Social Media: 19000+ · 170+ · 5) stay on one line on phones */
 @media (max-width: 760px) {
   .p-herostats { flex-wrap: nowrap; gap: 22px; }
   .p-herostats > div { min-width: 0; }
   .p-herostats strong { font-size: 26px; white-space: nowrap; }
   .p-herostats span { font-size: 12px; line-height: 1.35; display: block; }
+}
+
+/* Website process, phones: the same 3D staircase as desktop (front, top and side faces, the object on each block, the
+   same entrance and hover), laid out as a zigzag stair going down the screen. The stage is drawn 2.8x the screen width
+   so every size the desktop sets in stage units comes out about 2.8x larger on a phone (readable text); the steps are
+   placed inside the visible strip (35.7 stage units wide), and the section clips the rest. */
+@media (max-width: 760px) {
+  .wp-stage { width: 280%; aspect-ratio: 100 / 142; margin-top: 30px; }
+  .wp-step { bottom: auto; top: calc(15cqw + var(--k) * 31cqw); left: 1.2cqw; }
+  .wp.crystal .wp-front small { font-size: 1.15cqw; }
+  .wp-step:nth-of-type(even) { left: 11cqw; }
+  .wp-arrows { display: none; }
+  .wp-points { left: 1.2cqw; right: auto; bottom: 1.5cqw; width: 33cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2cqw; }
+  .wp-points li { flex-direction: column; align-items: flex-start; gap: .9cqw; font-size: 1.2cqw; }
+  .wp-points span { width: 3.6cqw; height: 3.6cqw; font-size: 1.6cqw; }
+  .wp::before { width: 100%; height: 30%; }
 }
