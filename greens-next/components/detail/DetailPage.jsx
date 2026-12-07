@@ -54,7 +54,6 @@ function Hero({ c, d }) {
   if (d.hero === 'soon') return (
     <section className="p-hero soon">
       <Bokeh />
-      <video muted loop playsInline preload="auto" src={`/showreel.mp4#t=${from}`} />
       <div className="wrap">
         <span className="p-eyebrow rise">{d.eyebrow}</span>
         <h1 className="p-h1" id="dTitle" aria-label="Coming soon"><Title text="Coming" /> <em><Title text="Soon" /></em></h1>

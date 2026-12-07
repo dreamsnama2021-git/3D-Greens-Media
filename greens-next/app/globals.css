@@ -3629,3 +3629,7 @@
   .p-hero.soon .p-h1 em { display: block; }
   .soon-tags { gap: 8px; margin-top: 20px; } .soon-tags li { padding: 7px 12px; font-size: 12px; }
 }
+/* Offline: no reel behind the Coming Soon banner, just the dark stage with soft colour glows */
+.p-hero.soon { background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(180,216,42,.10), transparent 70%),
+  radial-gradient(ellipse 45% 40% at 15% 20%, rgba(120,90,255,.14), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 85%, rgba(60,200,255,.10), transparent 70%), #05070a; }
+.p-hero.soon::before { display: none; }
