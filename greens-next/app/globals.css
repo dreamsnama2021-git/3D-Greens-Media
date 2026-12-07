@@ -2365,7 +2365,7 @@
     .ws3-contact { grid-template-columns: 1fr; gap: 14px; justify-content: start; }
     .ws3-contact a + a { border-left: 0; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 760px) and (min-width: 99999px) {   /* old stacked phone layout, replaced by the desktop-style one at the end of the file */
     .ws-sec.classic .ws-pillar { display: none; }
     .ws-labels { flex-direction: column; }
     .ws-label.ecom { text-align: left; flex-direction: row-reverse; justify-content: flex-end; }
@@ -3549,4 +3549,25 @@
   .wx-hero { min-height: 0; }
   .wx-hero .wrap { padding-bottom: 96px; }
   .wp { padding-top: 40px; }
+}
+
+/* Website types, phones: the desktop composition, scaled to the phone. The two type buttons sit side by side at the
+   top, the laptop plays in the middle inside the glowing lime ring, and the four site mockups lean in from both sides
+   in 3D and bob, like desktop. The mockups keep their desktop size inside and are scaled down as a whole, so their
+   little pages look the same. */
+@media (max-width: 760px) {
+  .ws-labels { flex-direction: row; gap: 10px; align-items: stretch; }
+  .ws-label { flex: 1 1 0; min-width: 0; padding: 12px; gap: 8px; align-items: flex-start; }
+  .ws-label .ws-dot { width: 9px; height: 9px; margin-top: 4px; }
+  .ws-label b { font-size: 14px; line-height: 1.2; }
+  .ws-label small { font-size: 10.5px; line-height: 1.4; }
+  .ws-stage { height: 470px; perspective: 900px; margin-top: 6px; }
+  .ws-ring { width: 300px; top: 44%; }
+  .ws-laptop { top: 32%; width: 56%; transform: translateX(-50%) translateZ(40px); }
+  .ws-card { --w: 220px; scale: .58; }
+  .ws-card.l1 { left: 0; top: 2%; transform-origin: 0 0; --ry: 16deg; --z: -20px; }
+  .ws-card.l2 { left: -2%; top: 64%; transform-origin: 0 0; --ry: 24deg; --z: -80px; }
+  .ws-card.r1 { right: 0; top: 2%; transform-origin: 100% 0; --ry: -16deg; --z: -20px; }
+  .ws-card.r2 { right: -2%; top: 64%; transform-origin: 100% 0; --ry: -24deg; --z: -80px; }
+  .ws-card figcaption { bottom: -42px; font-size: 16px; padding: 6px 16px; }
 }
