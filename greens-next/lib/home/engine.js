@@ -1,7 +1,7 @@
 // Homepage scene engine: scroll-driven 3D card ring, glass coin, showreel field, dust, spine / chess.
 // It drives the DOM that HomeScene renders (ids + .card elements) and talks to the open page through the bus.
 import Lenis from 'lenis';
-import { CARDS, CLIP_STARTS, CLIP_LEN, N, pad2 } from '@/lib/data';
+import { CARDS, N, pad2 } from '@/lib/data';
 
 export function startHome(bus) {
   let stopped = false;
@@ -43,9 +43,7 @@ export function startHome(bus) {
   const cardRect = i => faces[i].getBoundingClientRect();
   // card videos: each loops its own slice of the reel; only the front card plays (saves CPU)
   const cardVids = cardEls.map((el, i) => {
-    const v = el.querySelector('.cvid'), from = CLIP_STARTS[i % CLIP_STARTS.length];
-    v.addEventListener('loadedmetadata', () => { v.currentTime = from; }, { once: true });
-    v.addEventListener('timeupdate', () => { if (v.currentTime > from + CLIP_LEN || v.currentTime < from - .5) v.currentTime = from; });
+    const v = el.querySelector('.cvid');   // its own short clip (public/clips), looped by the element
     return v;
   });
   const shades = cardEls.map(el => el.querySelector(".shade"));
@@ -407,7 +405,8 @@ export function startHome(bus) {
   let chLoaded = false, chFrame = -1, chDrawn = -1, chW = 0, chH = 0, chD = 1;
   const chessLoad = () => {
     if (chLoaded) return; chLoaded = true;
-    const order = []; for (let step = 16; step >= 1; step >>= 1) for (let i = 0; i < CH_N; i += step) if (!order.includes(i)) order.push(i);   // coarse first, then fill in
+    const fine = innerWidth < 760 ? 2 : 1;   // phones: every other frame is plenty and halves the download
+    const order = []; for (let step = 16; step >= fine; step >>= 1) for (let i = 0; i < CH_N; i += step) if (!order.includes(i)) order.push(i);   // coarse first, then fill in
     let k = 0;
     const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
       im.onload = () => { chOk[i] = 1; chDrawn = -1; next(); }; im.onerror = next; im.src = '/chess/c' + String(i).padStart(3, '0') + '.webp'; chImgs[i] = im; };
@@ -838,7 +837,7 @@ export function startHome(bus) {
     introbg.style.opacity = 1 - clamp((s - 2.1) / .4, 0, 1);
     spineEl.style.opacity = clamp((s - 3.5) / .6, 0, 1) * (1 - clamp((labT - .3) / .4, 0, 1)) * (1 - outroT);   // no spine behind the chamber or the outro
     if (document.body.classList.contains('home-v2')) {
-      chessLoad();
+      if (s > .6 || (reelOn && performance.now() > 4000)) chessLoad();   // after the opening reel has its bandwidth (or once the visitor scrolls)
       const cs = 3.3, ce = labS + .6;                               // the chess turns over the whole cards section
       drawChess(clamp((s - cs) / (ce - cs), 0, 1), +spineEl.style.opacity, labT * labT * innerHeight * 1.25);
     } else if (chessCv.style.opacity !== '0') chessCv.style.opacity = 0;

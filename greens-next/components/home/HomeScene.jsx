@@ -8,7 +8,6 @@ import { bus } from '@/lib/bus';
 import PageNav from '@/components/PageNav';
 
 function Card({ c, i }) {
-  const start = CLIP_STARTS[i % CLIP_STARTS.length];   // each card plays its own part of the reel
   const poster = `/posters/c${pad2(i % CLIP_STARTS.length + 1)}.webp`;
   return (
     <div className="card" style={{ '--tint-a': c.a, '--tint-b': c.b, '--rim': c.rim, '--glow': c.glow }}>
@@ -16,7 +15,7 @@ function Card({ c, i }) {
       <div className="face">
         <div className="shade" />
         {/* poster + background: the card shows its frame even before (or if) the video can be decoded */}
-        <video className="cvid" muted loop playsInline preload="metadata" poster={poster} style={{ background: `url(${poster}) center/cover` }} src={`/showreel.mp4#t=${start}`} />
+        <video className="cvid" muted loop playsInline preload="metadata" poster={poster} style={{ background: `url(${poster}) center/cover` }} src={`/clips/c${pad2(i % CLIP_STARTS.length + 1)}.mp4`} />
         <div className="tint" />
         <div className="code">{CODE.slice(i % 3).concat(CODE.slice(0, i % 3)).join('\n')}</div>
         <span className="streak" style={{ top: '30%', color: c.streaks[0], background: c.streaks[0], transform: 'rotate(-14deg)' }} />

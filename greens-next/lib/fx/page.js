@@ -2,7 +2,7 @@
 // reveal-on-scroll with count-up numbers, card tilt, process line, section flow, and the homepage-style
 // scroll / pointer motion on Clients, Blog, Gallery, Website and About. Returns a cleanup function.
 import Lenis from 'lenis';
-import { CLIP_STARTS, CLIP_LEN, DETAILS } from '@/lib/data';
+import { DETAILS } from '@/lib/data';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const ease = t => 1 - Math.pow(1 - t, 3);
@@ -14,14 +14,9 @@ export function startPageFx(detailEl, i) {
   let alive = true;
   off.push(() => { alive = false; });
 
-  // ---- the banner's background reel loops its own slice of the showreel
-  const from = CLIP_STARTS[i % CLIP_STARTS.length];
+  // ---- the banner's background reel: its own short clip (public/clips), looped by the element
   const dVid = detailEl.querySelector('.p-hero > video');
-  if (dVid) {
-    on(dVid, 'loadedmetadata', () => { dVid.currentTime = from; }, { once: true });
-    on(dVid, 'timeupdate', () => { if (dVid.currentTime > from + CLIP_LEN) dVid.currentTime = from; });
-    dVid.play().catch(() => {});
-  }
+  if (dVid) dVid.play().catch(() => {});
 
   // ---- page modes (CSS hooks on the container)
   if (detailEl.querySelector('[data-o2]')) detailEl.classList.add('ab-o2');

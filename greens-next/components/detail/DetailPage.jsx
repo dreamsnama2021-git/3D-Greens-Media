@@ -1,7 +1,7 @@
 // One inner page: banner, the page's sections (DETAILS[i].blocks), then the closing section (call to action,
 // Previous / Next, footer). Rendered on the server so every page ships its full content; DetailShell adds motion.
 import { Fragment } from 'react';
-import { CARDS, CLIP_STARTS, CONTACT, DETAILS, tel } from '@/lib/data';
+import { CARDS, CLIP_STARTS, CONTACT, DETAILS, pad2, tel } from '@/lib/data';
 import DetailShell from './DetailShell';
 import EndNav from './EndNav';
 import Bokeh from '@/components/blocks/Bokeh';
@@ -23,11 +23,11 @@ const Title = ({ text }) => text.split(' ').map((w, j) => (
   <Fragment key={j}>{j ? ' ' : null}<span style={{ whiteSpace: 'nowrap' }}>{[...w].map((ch, k) => <span key={k} className="ch" style={{ '--i': k }}>{ch}</span>)}</span></Fragment>));
 
 function Hero({ c, d }) {
-  const from = CLIP_STARTS[DETAILS.indexOf(d) % CLIP_STARTS.length], isContact = d.slug === 'contact';
+  const clip = DETAILS.indexOf(d) % CLIP_STARTS.length, isContact = d.slug === 'contact';
   if (d.hero === 'cine') return (
     <section className="p-hero cine">
       <Bokeh />
-      <video muted loop playsInline preload="none" src={`/showreel.mp4#t=${from}`} />
+      <video muted loop playsInline preload="none" src={`/clips/c${pad2(clip + 1)}.mp4`} />
       <div className="wrap">
         <div className="ch-top rise"><span className="p-eyebrow">{d.eyebrow}</span><span className="ch-loc">Dahisar · Mumbai</span></div>
         <p className="ch-tag rise d2">Marketing Minds, <em>Digital Solutions</em></p>
@@ -67,7 +67,7 @@ function Hero({ c, d }) {
   return (
     <section className={`p-hero ${d.hero === 'full' ? '' : 'compact'}`}>
       <Bokeh />
-      <video muted loop playsInline preload="auto" src={`/showreel.mp4#t=${from}`} />
+      <video muted loop playsInline preload="auto" src={`/clips/c${pad2(clip + 1)}.mp4`} />
       <div className="wrap">
         <span className="p-eyebrow rise">{d.eyebrow}</span>
         <h1 className="p-h1" id="dTitle" aria-label={c.title}><Title text={c.title} /></h1>
