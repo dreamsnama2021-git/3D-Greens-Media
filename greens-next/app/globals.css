@@ -3571,3 +3571,9 @@
   .ws-card.r2 { right: -2%; top: 64%; transform-origin: 100% 0; --ry: -24deg; --z: -80px; }
   .ws-card figcaption { bottom: -42px; font-size: 16px; padding: 6px 16px; }
 }
+/* Website page, phones: less empty space between the website-types scene and the Overview that follows */
+@media (max-width: 760px) {
+  .ws-sec { padding-bottom: 10px !important; }
+  .ws-stage { height: 455px; }
+  .ws-sec + .p-sec { padding-top: 36px !important; }
+}
