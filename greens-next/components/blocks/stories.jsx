@@ -109,7 +109,9 @@ export function Stories({ args: [key] }) {
       if (slide && cards.length > 1) {   // keep the selected card in view (slide the row, never past the last card)
         const step = cards[1].offsetLeft - cards[0].offsetLeft, view = st.querySelector('.st-view').clientWidth;
         const max = Math.max(0, track.scrollWidth - view + 24);
-        track.style.transform = `translateX(${-Math.min(max, Math.max(0, sel - 1) * step)}px)`;
+        // wide rows keep one card before the selected one; narrow (phone) rows centre the selected card itself
+        const narrow = view < step * 1.8, want = narrow ? sel * step - (view - cards[0].offsetWidth) / 2 : Math.max(0, sel - 1) * step;
+        track.style.transform = `translateX(${-Math.min(max, Math.max(0, want))}px)`;
       }
     };
     selRef.current = { select: k => select(k), get sel() { return sel; } };
