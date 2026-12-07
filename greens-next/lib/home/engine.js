@@ -51,6 +51,11 @@ export function startHome(bus) {
   const shades = cardEls.map(el => el.querySelector(".shade"));
   const lis = [...sideList.children];
 
+  // A refresh always starts the homepage from the top: the browser would otherwise put it back mid-scene
+  // (e.g. on the last card), where the scene starts half set up and looks stuck
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+
   // Buttery smooth scrolling (Lenis); falls back to native scroll if the CDN is unavailable
   const lenis = !reduce ? new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true }) : null;
   const scrollToY = y => lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
@@ -63,7 +68,7 @@ export function startHome(bus) {
   const mctx = mcv.getContext('2d');
   let MDPR = 1;
   function msize() {
-    MDPR = Math.min(devicePixelRatio || 1, 2);
+    MDPR = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2);
     mcv.width = innerWidth * MDPR; mcv.height = innerHeight * MDPR;
   }
   msize(); addEventListener('resize', msize);
@@ -503,6 +508,7 @@ export function startHome(bus) {
         let yy = p.y - rX * .1 * par - t * .000012 * (.4 + p.z); yy = ((yy + .1) % 1.2 + 1.2) % 1.2 - .1;   // drifts gently up
         const x = W / 2 + xx * W * .5 + Math.sin(tt + p.ph) * (2 + p.z * 4) * DPR, y = yy * H + Math.cos(tt * 1.2 + p.ph) * 3 * DPR;
         const r = p.r * (1 + p.z * 3.2) * DPR;
+        if (x < -r || x > W + r || y < -r || y > H + r) continue;   // off screen
         if (cardRects.some(c => x > c.left * DPR - r && x < c.right * DPR + r && y > c.top * DPR - r && y < c.bottom * DPR + r)) continue;   // always behind the cards, never over them
         ball(ctx, x, y, r, p.c[0], p.c[1], p.c[2], p.a * bOn);
       }
@@ -632,13 +638,13 @@ export function startHome(bus) {
   // soft bubbles like the showreel's: small, see-through, gentle colours, a few loose clusters + scattered singles
   const BUB_COLS = [[214, 204, 140], [196, 160, 214], [168, 128, 200], [214, 140, 176], [150, 186, 222], [200, 204, 212]];
   const bubTint = () => { const c = BUB_COLS[Math.random() * BUB_COLS.length | 0]; return c.map(v => v * (.85 + Math.random() * .2)); };
-  const cardBubbles = [];
-  for (let c = 0; c < 8; c++) {
+  const cardBubbles = [], phone = innerWidth < 760;   // phones: a smaller screen needs fewer bubbles to look as full
+  for (let c = 0; c < (phone ? 5 : 8); c++) {
     const cx = Math.random() * 2.4 - 1.2, cy = Math.random() * 1.1 - .05, cz = Math.random(), col = BUB_COLS[c % BUB_COLS.length];
-    for (let i = 0; i < 26; i++) cardBubbles.push({ x: cx + gauss() * .16, y: cy + gauss() * .1, z: Math.min(1, Math.max(0, cz + gauss() * .2)), ph: Math.random() * 6.28,
+    for (let i = 0; i < (phone ? 16 : 26); i++) cardBubbles.push({ x: cx + gauss() * .16, y: cy + gauss() * .1, z: Math.min(1, Math.max(0, cz + gauss() * .2)), ph: Math.random() * 6.28,
       r: .7 + Math.random() * 1.1, a: .38 + Math.random() * .32, c: col.map(v => v * (.85 + Math.random() * .2)) });
   }
-  for (let i = 0; i < 150; i++) cardBubbles.push({ x: Math.random() * 2.6 - 1.3, y: Math.random() * 1.2 - .1, z: Math.random(), ph: Math.random() * 6.28,
+  for (let i = 0; i < (phone ? 70 : 150); i++) cardBubbles.push({ x: Math.random() * 2.6 - 1.3, y: Math.random() * 1.2 - .1, z: Math.random(), ph: Math.random() * 6.28,
     r: .8 + Math.random() * 1.5, a: .3 + Math.random() * .32, c: bubTint() });
   cardBubbles.sort((p, q) => p.z - q.z);
 

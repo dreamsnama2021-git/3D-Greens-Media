@@ -29,7 +29,7 @@ export default function DetailShell({ index, children }) {
     const el = ref.current; if (!el || bus.detailOpen !== index) return;
     bus.detailOpen = -1; bus.detailFull = false; bus.depth = 0;
     el.scrollTop = 0;
-    clip(bus.cardRect ? bus.cardRect(index) : null);
+    clip(bus.fromCard && bus.cardRect ? bus.cardRect(index) : null);   // back into its card only if it grew out of it
     el.classList.remove('open');
     el.querySelectorAll('video').forEach(v => v.pause());
     setTimeout(() => { document.documentElement.style.overflow = ''; bus.resumeScene(); bus.navigate('/'); }, 900);
@@ -42,7 +42,9 @@ export default function DetailShell({ index, children }) {
   useEffect(() => {
     const el = ref.current;
     const swap = bus.detailOpen >= 0, from = bus.clipFrom; bus.clipFrom = null;
-    if (!from && bus.snapToCard) bus.snapToCard(index);   // the scene underneath lines up with this page's card
+    // opened from a card: it shrinks back into that card on close. Opened any other way (header link, a shared link, another
+    // page): the homepage underneath stays where it was, so closing returns there instead of jumping to this page's card
+    bus.fromCard = !swap && !!from;
     bus.detailOpen = index;
     bus.pauseScene(); document.documentElement.style.overflow = 'hidden';
     let t;

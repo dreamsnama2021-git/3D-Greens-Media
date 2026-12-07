@@ -7,7 +7,8 @@ export const bus = {
   // browser stops compositing a dozen full-screen layers nobody can see under the page
   get detailFull() { return full; },
   set detailFull(v) { full = !!v; if (typeof document !== 'undefined') document.body.classList.toggle('scene-off', full); },
-  clipFrom: null,      // card rectangle the page grows out of (set when a card is clicked)
+  clipFrom: null,
+  fromCard: false,     // the open page grew out of its card on the homepage      // card rectangle the page grows out of (set when a card is clicked)
   depth: 0,            // pages opened inside the app since the homepage (for Back)
   navigate: () => {},
   open: () => {},
