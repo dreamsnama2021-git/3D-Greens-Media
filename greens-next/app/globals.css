@@ -3607,3 +3607,25 @@
   .p-gallery { column-count: 2; column-width: auto; column-gap: 10px; }
   .p-shot { margin-bottom: 10px; border-radius: 14px; box-shadow: 0 12px 26px rgba(0,0,0,.4); }
 }
+/* Offline: full-screen "Coming Soon" banner (same reel, bokeh and letter rise as the other banners) */
+.p-hero.soon { min-height: 100vh; min-height: 100svh; align-items: center; text-align: center; }
+.p-hero.soon::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 52%, rgba(180,216,42,.16), transparent 70%); }
+.p-hero.soon .wrap { display: flex; flex-direction: column; align-items: center; padding: 110px 0 80px; }
+.p-hero.soon .p-h1 { max-width: none; font-size: clamp(54px, min(11vw, 16vh), 168px); letter-spacing: -.03em; margin: 18px 0 20px; }
+.p-hero.soon .p-h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 40px rgba(180,216,42,.35); }
+.p-hero.soon .p-lede { max-width: 620px; margin-left: auto; margin-right: auto; }
+.soon-tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; padding: 0; }
+.soon-tags li { padding: 8px 16px; border-radius: 999px; font: 600 13px Inter, sans-serif; color: rgba(233,236,242,.85);
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+.soon-tags li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; vertical-align: 1px;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: soonPulse 1.8s ease-in-out infinite; }
+.soon-tags li:nth-child(2)::before { animation-delay: .3s; } .soon-tags li:nth-child(3)::before { animation-delay: .6s; } .soon-tags li:nth-child(4)::before { animation-delay: .9s; }
+@keyframes soonPulse { 50% { opacity: .3; transform: scale(.7); } }
+.p-hero.soon .p-ctas { justify-content: center; margin-top: 30px; }
+@media (max-width: 760px) {
+  .p-hero.soon .wrap { padding: 100px 0 70px; }
+  .p-hero.soon .p-h1 { font-size: clamp(50px, 16vw, 72px); line-height: 1; }
+  .p-hero.soon .p-h1 em { display: block; }
+  .soon-tags { gap: 8px; margin-top: 20px; } .soon-tags li { padding: 7px 12px; font-size: 12px; }
+}

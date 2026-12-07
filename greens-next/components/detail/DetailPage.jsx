@@ -51,6 +51,19 @@ function Hero({ c, d }) {
       <span className="wx-cue" aria-hidden="true"><i /></span>
     </section>);
   if (d.hero === 'social') return <SmHero c={c} d={d} title={<Title text={c.title} />} />;
+  if (d.hero === 'soon') return (
+    <section className="p-hero soon">
+      <Bokeh />
+      <video muted loop playsInline preload="auto" src={`/showreel.mp4#t=${from}`} />
+      <div className="wrap">
+        <span className="p-eyebrow rise">{d.eyebrow}</span>
+        <h1 className="p-h1" id="dTitle" aria-label="Coming soon"><Title text="Coming" /> <em><Title text="Soon" /></em></h1>
+        <p className="p-lede rise d2">{d.sub}</p>
+        {d.soon ? <ul className="soon-tags rise d3">{d.soon.map(t => <li key={t}>{t}</li>)}</ul> : null}
+        <div className="p-ctas rise d4"><a className="p-btn primary" href="/contact">Get notified &rarr;</a>
+          <a className="p-btn ghost" href={`tel:${tel}`}>Call {CONTACT.phone}</a></div>
+      </div>
+    </section>);
   if (d.hero === 'none') return <h1 className="sr-only" id="dTitle">{c.title}</h1>;
   return (
     <section className={`p-hero ${d.hero === 'full' ? '' : 'compact'}`}>

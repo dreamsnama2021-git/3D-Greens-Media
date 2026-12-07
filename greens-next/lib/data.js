@@ -160,10 +160,10 @@ export const DETAILS = [
           ['Video', 'Reviews', 'Video reviews and testimonials that build trust.', '/gallery/g03.jpg', [['&#11088;', 'Client testimonials'], ['&#128172;', 'Video reviews'], ['&#129309;', 'Trust content']], ['/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g12.jpg', '/gallery/g10.jpg', '/gallery/g01.jpg']]]],
         ]},   // Behind the scenes gallery, stats band and clients marquee removed
 
-    { slug: 'offline', crumb: 'Services', hero: 'compact', eyebrow: 'Offline',
-      sub: 'Brand experiences on the ground, in the real world — coming soon.',
-      blocks: [['soon', 'Offline services are coming soon', 'We are building out our offline services. Have an offline project in mind — or want to be the first to know when we launch? Get in touch.'],
-               ['marquee']] },
+    { slug: 'offline', crumb: 'Services', hero: 'soon', noCta: true, eyebrow: 'Offline',
+      sub: 'Brand experiences on the ground, in the real world. We are building out our offline services — hoardings, events, print and more.',
+      soon: ['Hoardings', 'Events', 'Print', 'Activations'],
+      blocks: [] },
 
     { slug: 'our-clients', crumb: 'Company', hero: 'compact', noCta: true, noNext: true, eyebrow: 'Our partners & brands',
       sub: 'Real estate, retail, healthcare, education and more — 170+ brands trust us with their growth.',
