@@ -844,7 +844,8 @@ export function startHome(bus) {
     const aboutOn = clamp((s - 1.6) / .4, 0, 1) * (1 - clamp((s - 3.4) / .5, 0, 1));
     ctx.globalAlpha = (.35 + .65 * introT) * (1 - aboutOn);   // no particles behind the "Creative Digital Marketing" section
     hint.style.opacity = 1 - clamp(s * 3, 0, 1);
-    side.style.opacity = showRing * clamp((s - 3.6) / .4, 0, 1) * (1 - clamp(labT / .35, 0, 1));   // menu fades in as the cards settle
+    const sideOp = showRing * clamp((s - 3.6) / .4, 0, 1) * (1 - clamp(labT / .35, 0, 1));   // menu fades in as the cards settle
+    side.style.opacity = sideOp; side.style.pointerEvents = sideOp > .05 ? '' : 'none';   // once faded it must not catch clicks (it sits over the outro's Previous button)
     outro.style.opacity = outroT;
     outro.classList.toggle('live', outroT > .6);
     drawLab(now, labT, dive);
