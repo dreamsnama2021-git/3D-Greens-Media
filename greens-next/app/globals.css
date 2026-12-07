@@ -278,7 +278,7 @@
     box-shadow: 0 0 10px rgba(255,255,255,.6);
   }
   /* the page covers the homepage: hide the scene layers so the browser stops compositing them underneath */
-  body.scene-off :is(.stage, nav, #side, #hero2, #medalCv, #outro, #hint) { visibility: hidden; }
+  body.scene-off > :is(.stage, nav, #side, #hero2, #medalCv, #outro, #hint) { visibility: hidden; }   /* only the homepage's own layers (direct children of body), never a <nav> inside the page */
   @media (max-width: 480px) {
     nav { padding: 18px 14px; }
     .logo { gap: 8px; letter-spacing: .14em; font-size: 11px; }
