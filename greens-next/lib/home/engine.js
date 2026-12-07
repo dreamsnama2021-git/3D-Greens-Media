@@ -37,7 +37,7 @@ export function startHome(bus) {
 
   // cards + side menu are rendered by React (HomeScene); the engine only wires them up
   const cardEls = [...ring.querySelectorAll('.card')];
-  cardEls.forEach((el, i) => el.addEventListener('click', () => (i === active ? openDetail(i, true) : goTo(i))));   // front card opens its page
+  cardEls.forEach((el, i) => el.addEventListener('click', () => (i === active || Math.abs(i - ringX) < .6 ? openDetail(i, true) : goTo(i))));   // the card in front opens its page (also while the ring is still settling)
   [...sideList.children].forEach((li, i) => li.addEventListener('click', () => goTo(i)));
   const faces = cardEls.map(el => el.querySelector('.face'));
   const cardRect = i => faces[i].getBoundingClientRect();
@@ -691,6 +691,9 @@ export function startHome(bus) {
   let ringX = -1, ringV = 0, heroY = 0, lastShowRing = 0;
   const STIFF = .05, DAMP = .84;           // lower damping = more bounce
 
+  // write a style only when its value changed: the frame used to rewrite every card, plane and shine on every frame
+  const setSt = (el, k, v) => { const c = el._st || (el._st = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+  const setVar = (el, k, v) => { const c = el._st || (el._st = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } };
   function frame(time) {
     if (lenis) lenis.raf(time);
     if (stopped) return; if (bus.detailFull) { requestAnimationFrame(frame); return; }   // service page covers everything: skip the 3D scene
@@ -715,10 +718,11 @@ export function startHome(bus) {
     const weights = planes.map((_, k) => Math.pow(Math.abs(Math.cos((k * 180 / P + spinAng) * Math.PI / 180)), 10));
     const wMax = Math.max(...weights);
     planes.forEach((img, k) => {
-      img.style.transform = `translate(-50%, -50%) rotateY(${k * 180 / P + spinAng}deg)`;
       const o = weights[k] / wMax;
-      img.style.opacity = o;
-      img.style.visibility = o < .03 ? 'hidden' : 'visible';   // skip invisible planes (perf)
+      setSt(img, 'visibility', o < .03 ? 'hidden' : 'visible');   // skip invisible planes (perf)
+      if (o < .03) return;
+      setSt(img, 'transform', `translate(-50%, -50%) rotateY(${(k * 180 / P + spinAng).toFixed(2)}deg)`);
+      setSt(img, 'opacity', o.toFixed(3));
     });
 
     const pos = ringX;
@@ -744,12 +748,12 @@ export function startHome(bus) {
       const y = d * 110 + Math.sin(now / 1400 + i) * 6;
       const tilt = -d * 3 - ringV * 40;
       const op = clamp(1.7 - ad * .56, 0, 1) * showRing;      // cards 3+ away (behind the spine) fade out
-      el.style.opacity = op;
-      el.style.visibility = op < .01 ? 'hidden' : 'visible';
-      el.style.transform =
-        `rotateY(${ang}deg) translateZ(${R}px) translateY(${y}px) rotateY(${-ang * .15}deg) rotateZ(${tilt}deg) rotateX(${ringV * -60}deg)`;
-      faces[i].style.setProperty('--sheen', `${clamp(-d * 120, -120, 120)}%`);
-      shades[i].style.opacity = Math.min(ad, 2) * .22;
+      setSt(el, 'visibility', op < .01 ? 'hidden' : 'visible');
+      if (op < .01) { setSt(el, 'opacity', '0'); return; }   // hidden cards: nothing else to update
+      setSt(el, 'opacity', op.toFixed(3));
+      setSt(el, 'transform', `rotateY(${ang.toFixed(2)}deg) translateZ(${R}px) translateY(${y.toFixed(1)}px) rotateY(${(-ang * .15).toFixed(2)}deg) rotateZ(${tilt.toFixed(2)}deg) rotateX(${(ringV * -60).toFixed(2)}deg)`);
+      setVar(faces[i], '--sheen', `${clamp(-d * 120, -120, 120).toFixed(0)}%`);
+      setSt(shades[i], 'opacity', (Math.min(ad, 2) * .22).toFixed(3));
     });
 
     const cur = showRing > .5 ? clamp(Math.round(pos), 0, N - 1) : -1;

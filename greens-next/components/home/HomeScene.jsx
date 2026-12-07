@@ -41,6 +41,10 @@ export default function HomeScene() {
     bus.open = (i, rect) => { bus.clipFrom = rect; bus.depth = 0; bus.navigate('/' + DETAILS[i].slug); };
     let stop = () => {};
     import('@/lib/home/engine').then(m => { stop = m.startHome(bus); });
+    // load every page ahead of time once the homepage has settled, so a tap on a card opens its page at once
+    // instead of waiting to download it first (that wait was over a second on phones)
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+    const pre = idle(() => DETAILS.forEach(d => router.prefetch('/' + d.slug)), { timeout: 4000 });
     return () => stop();
   }, [router]);
 
