@@ -3543,3 +3543,10 @@
   .wp-points span { width: 3.6cqw; height: 3.6cqw; font-size: 1.6cqw; }
   .wp::before { width: 100%; height: 30%; }
 }
+/* Website page, phones: the hero is as tall as its content (not a full screen with empty space under the text), and the
+   process section starts closer, so the gap between them is about a quarter of what it was */
+@media (max-width: 760px) {
+  .wx-hero { min-height: 0; }
+  .wx-hero .wrap { padding-bottom: 96px; }
+  .wp { padding-top: 40px; }
+}
