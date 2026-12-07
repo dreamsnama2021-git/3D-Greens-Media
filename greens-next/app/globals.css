@@ -3581,3 +3581,23 @@
   .ws-stage { height: 455px; }
   .ws-sec + .p-sec { padding-top: 36px !important; }
 }
+/* Production service buttons on phones: a tidy 2 x 2 grid */
+@media (max-width: 760px) {
+  .pd:not(.split) .pd-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-content: stretch; max-width: 360px; margin: 0 auto; }
+  .pd:not(.split) .pd-nav button { justify-content: flex-start; padding: 9px 12px; min-width: 0; }
+  .pd:not(.split) .pd-nav button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Work gallery pop-up on phones: same framed box + tile grid as desktop, sized for the phone */
+@media (max-width: 760px) {
+  .wk-modal { padding: 12px; }
+  .wk-box { max-height: calc(100svh - 24px); padding: 18px 14px 16px; border-radius: 22px; }
+  .wk-close { top: 12px; right: 12px; width: 38px; height: 38px; font-size: 22px; }
+  .wk-head { gap: 12px; padding-right: 46px; margin-bottom: 16px; }
+  .wk-dot { width: 11px; height: 11px; margin-top: 8px; }
+  .wk-head h3 { font-size: 21px; } .wk-head p { font-size: 12.5px; line-height: 1.5; }
+  .pw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sw .pw-grid:has(> .pw-item:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .pw-item { border-radius: 14px; }
+  .pw-zoom { opacity: 1; transform: none; right: 8px; bottom: 8px; width: 30px; height: 30px; font-size: 13px; }
+  .wk-foot { margin-top: 18px; padding-top: 14px; font-size: 13px; } .wk-foot .p-btn { padding: 10px 16px; font-size: 13px; }
+}
