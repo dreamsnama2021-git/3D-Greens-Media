@@ -51,6 +51,14 @@ export function startHome(bus) {
   const shades = cardEls.map(el => el.querySelector(".shade"));
   const lis = [...sideList.children];
 
+  // One "screen" of scroll, measured as CSS 100vh (what the scroll track is built from). On phones this stays put when the
+  // browser bar slides in and out, unlike innerHeight, so the scene no longer jumps back a step when the bar reappears.
+  const vhProbe = document.createElement("div");
+  vhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(vhProbe);
+  let SU = vhProbe.offsetHeight || innerHeight;
+  addEventListener("resize", () => { SU = vhProbe.offsetHeight || innerHeight; });
+
   // A refresh always starts the homepage from the top: the browser would otherwise put it back mid-scene
   // (e.g. on the last card), where the scene starts half set up and looks stuck
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -59,7 +67,7 @@ export function startHome(bus) {
   // Buttery smooth scrolling (Lenis); falls back to native scroll if the CDN is unavailable
   const lenis = !reduce ? new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true }) : null;
   const scrollToY = y => lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
-  function goTo(i) { scrollToY((INTRO + i * PER) * innerHeight); }
+  function goTo(i) { scrollToY((INTRO + i * PER) * SU); }
   document.getElementById('toStart').addEventListener('click', () => scrollToY(0));
   document.getElementById('logoHome').addEventListener('click', e => { e.preventDefault(); scrollToY(0); });
 
@@ -433,6 +441,7 @@ export function startHome(bus) {
     DPR = Math.min(devicePixelRatio || 1, 1.5);   // soft round dots: past 1.5x the extra pixels only cost fill time
     W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
     const n = innerWidth < 760 ? 220 : 650;
+    if (parts.length === n) return;   // same particles after a resize, so nothing pops
     parts = Array.from({ length: n }, () => {
       const stream = Math.random() < .4;       // a loose stream round the spine; the rest spread wide through the scene
       const hue = HUES[Math.random() * HUES.length | 0], l = [58, 67, 76][Math.random() * 3 | 0];
@@ -668,12 +677,12 @@ export function startHome(bus) {
 
   // jump the page underneath straight to card i (no animation) so open/close lines up with it
   function snapToCard(i) {
-    const y = (INTRO + i * PER) * innerHeight;
+    const y = (INTRO + i * PER) * SU;
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
-    target = y / innerHeight; smooth = target; ringX = i; ringV = 0;
+    target = y / SU; smooth = target; ringX = i; ringV = 0;
   }
   addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-  const read = () => { target = scrollY / innerHeight; lastScroll = performance.now(); };
+  const read = () => { target = scrollY / SU; lastScroll = performance.now(); };
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
   read();
@@ -772,7 +781,7 @@ export function startHome(bus) {
     // ABOUT: scrolls in 1:1, holds, then only nudges up and stays on top while the cards rise beneath it
     // then: nudges up while the first card rises beneath it (2.85–3.6), and finally scrolls out the top (3.6–4.1)
     const aboutY0 = s < 2.1 ? (2.1 - s) * 100 : s > 2.85 ? -(ease(clamp((s - 2.85) / .75, 0, 1)) * 24 + ease(clamp((s - 3.6) / .5, 0, 1)) * 80) : 0;
-    const aboutFade = 0;
+    const aboutFade = innerWidth < 760 ? clamp(-aboutY0 / 12, 0, 1) : 0;
     const hIn = 1 - clamp(aboutY0 / 100, 0, 1);            // 0 = below the screen, 1 = in place (or leaving)
     heroY = aboutY0 * vh;
     hero2.style.transform = `translateY(${heroY}px)`;
