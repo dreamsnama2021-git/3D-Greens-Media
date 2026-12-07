@@ -3506,3 +3506,12 @@
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .pill { background: rgba(8,10,14,.82); }
 }
+
+/* About, phones: the opening uses the same 24px side margins as the sections below, and the three counters stay on
+   one line (smaller numbers; a long label may break onto a second line under its number) */
+@media (max-width: 760px) {
+  .o2-sec.o2-hero3 { padding-left: 24px !important; padding-right: 24px !important; }
+  .o2-stats { flex-wrap: nowrap; }
+  .o2-stats span { flex: 0 1 auto; min-width: 0; padding: 0 12px; font-size: 11px; line-height: 1.35; }
+  .o2-stats b { font-size: 26px; white-space: nowrap; margin-bottom: 4px; }
+}
