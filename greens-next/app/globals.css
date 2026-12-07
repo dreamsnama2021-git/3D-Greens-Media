@@ -2753,14 +2753,18 @@
   .sv-prog { position: relative; flex: 0 1 240px; height: 2px; background: rgba(255,255,255,.12); border-radius: 2px; }
   .sv-prog i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--svp, 0)); background: var(--svc, #66ffe0); box-shadow: 0 0 10px var(--svc, #66ffe0); }
   .sv-hint { font: 500 11px Oswald, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(233,236,242,.45); }
-  @media (max-width: 860px) {
-    .sv { height: auto; overflow: visible; }
-    .sv-pin { position: relative; height: auto; grid-template-columns: 1fr; padding: 70px 0 40px; }
-    .sv-cv { height: 300px; }
-    .sv-r { padding: 0 16px; } .sv-head { grid-template-columns: 1fr; }
-    .sv-view { height: auto; } .sv-track { position: relative; flex-direction: column; transform: none !important; }
-    .sv-card { --w: 100%; height: auto; min-height: 220px; --on: 1 !important; --vis: 1 !important; }
-    .sv-card .sv-body { opacity: 1; translate: none; margin-top: 18px; } .sv-name { display: none; } .sv-bar { display: none; }
+  @media (max-width: 760px) {
+    /* phones: same pinned, scroll-driven showcase as desktop — figure on top, sliding cards below */
+    .sv-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100svh; padding-top: 64px; }
+    .sv-cv { grid-row: 1; min-height: 0; }
+    .sv-r { grid-row: 2; justify-content: flex-start; gap: 16px; padding: 0 0 22px 18px; }
+    .sv-head { grid-template-columns: 1fr; gap: 8px; padding-right: 18px; }
+    .sv-head .p-h2 { font-size: 30px; } .sv-head p { font-size: 13px; line-height: 1.5; }
+    .sv-view { height: clamp(270px, 40svh, 340px); }
+    .sv-card { --w: min(74vw, 300px); padding: 18px; border-radius: 18px; }
+    .sv-body h3 { font-size: 21px; } .sv-body p { font-size: 13px; line-height: 1.5; }
+    .sv-body ul { margin-top: 12px; padding-top: 10px; gap: 6px; } .sv-body li { font-size: 12px; }
+    .sv-bar { padding-right: 18px; gap: 12px; } .sv-prog { flex: 1 1 auto; }
   }
   /* ---- "What we offer" hologram carousel (Production) ---- */
   .pd { position: relative; height: calc(var(--n) * 75vh + 100vh); background: #05060a; overflow: clip; --pc: #66ffe0; }

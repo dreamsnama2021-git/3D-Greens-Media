@@ -83,7 +83,7 @@ export function svShowcase(sec, detailEl) {
   const frame = now => {
     if (!sec.isConnected) { if (ov) ov.remove(); return; }
     const dt = Math.min(.25, (now - last) / 1000); last = now;   // real frame time, so slow frames still catch up
-    const r = sec.getBoundingClientRect(), vh = innerHeight, mobile = innerWidth <= 860;
+    const r = sec.getBoundingClientRect(), vh = innerHeight, mobile = false;
     if (ov) {
       if (!ov.isConnected) { ov = null; }
       else {
