@@ -17,20 +17,21 @@ export function CubeWall({ alt }) {
     const face = (cls, l) => `<div class="cb-f ${cls}${l && LOGO_WHITE.has(l[1]) ? ' dk' : ''}">${l ? `<img src="${logoSrc(l[1])}" alt="${l[0]}" loading="lazy" draggable="false">` : ''}</div>`;
     const build = () => {
       const W = wall.clientWidth || innerWidth - 40, n = LOGOS.length;
-      const cols = W < 520 ? 5 : W < 900 ? 8 : 11, rows = Math.ceil(n / cols);
+      const cols = W < 520 ? 4 : W < 900 ? 8 : 11, rows = Math.ceil(n / cols);   // phones: 4 bigger boxes a row so every logo reads
       const G = 1.14;   // spacing per box (box + gap)
-      const s = Math.min(150, Math.max(46, W / (cols * G + 2.4)));   // every column fits inside the wall, nothing cut at the sides
+      const s = Math.min(150, Math.max(46, W / (cols * G + (W < 520 ? 1.3 : 2.4))));   // every column fits inside the wall, nothing cut at the sides
       // seen straight on, bulging gently toward you in the middle, columns slid up / down a little; depth changes
       // only gently from box to box so nearer boxes never cover their neighbours' logos
       const midC = (cols - 1) / 2, midR = (rows - 1) / 2;
       const colY = [...Array(cols)].map((_, c) => [0, .18, .08, -.14, .2, -.06][Math.floor(rnd(c + 70) * 6)] * s);
       wall.style.setProperty('--s', s + 'px'); wall.style.height = (rows * G + 1.9) * s + 'px';
-      const slots = [];
+      const slots = [], focR = Math.min(midR, 1.5);   // the famous brands (top of LOGOS) gather near the top middle, seen first
       for (let k = 0; k < n; k++) {
         const c = k % cols, r = Math.floor(k / cols), nx = (c - midC) / (midC + .5), ny = (r - midR) / (midR + .5);
-        slots.push({ k, x: (c - midC) * s * G, y: (r - midR) * s * G + colY[c], d: nx * nx + ny * ny * .8 });
+        const fy = (r - focR) / (midR + .5);
+        slots.push({ k, x: (c - midC) * s * G, y: (r - midR) * s * G + colY[c], d: nx * nx + ny * ny * .8, p: nx * nx + fy * fy * 1.6 });
       }
-      slots.sort((a, b) => a.d - b.d);   // most central first: the top of LOGOS takes the front boxes
+      slots.sort((a, b) => a.p - b.p);   // nearest the top-middle first: the top of LOGOS takes those boxes, and the first 12 step out
       const FRONT = 12;                  // these step out of the wall
       let out = '';
       slots.forEach(({ k, x, y, d }, i) => {
