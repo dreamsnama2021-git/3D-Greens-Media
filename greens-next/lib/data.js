@@ -56,9 +56,9 @@ export const WORK = [
   ];
 export const LOGOS = [   // client wall: famous brands first (they take the front, centre boxes), then our clients
     ["The Times of India", "/clients/the-times-of-india.webp"], ["Adani Realty", "/clients/adani-realty.webp"], ["Bajaj Allianz", "/clients/bajaj-allianz.webp"], ["Dr Batra's", "/clients/dr-batra-s.webp"],
-    ["PPI Homeware", "/clients/ppi-homeware.webp"], ["Hubtown", "hubtown_.png"], ["Binny's", "/clients/binny-s.webp"], ["Khadi Shuddha", "/clients/khadi-shuddha.webp"],
-    ["WE School", "/clients/we-school.webp"], ["Macloeds", "macloeds.jpeg"], ["OrangeWood", "orangewood.avif"], ["Cotton Culture", "coooo-280x280.jpg"],
-    ["SMS Scientific", "/clients/sms-scientific.webp"], ["Magnum", "magnum.png"], ["Orchids", "Orchids.jpeg"], ["Princecol Adhesives", "/clients/princecol-adhesives.webp"],
+    ["PPI Homeware", "/clients/ppi-homeware.webp"], ["Hubtown", "/clients/hubtown.webp"], ["Binny's", "/clients/binny-s.webp"], ["Khadi Shuddha", "/clients/khadi-shuddha.webp"],
+    ["WE School", "/clients/we-school.webp"], ["Macloeds", "/clients/macloeds.webp"], ["OrangeWood", "/clients/orangewood.webp"], ["Cotton Culture", "/clients/cotton-culture.webp"],
+    ["SMS Scientific", "/clients/sms-scientific.webp"], ["Magnum", "/clients/magnum.webp"], ["Orchids", "/clients/orchids.webp"], ["Princecol Adhesives", "/clients/princecol-adhesives.webp"],
     ["Hairmac Professional", "/clients/hairmac-professional.webp"], ["Raviraj Realty", "/clients/raviraj-realty.webp"], ["Tiranga Autotech", "/clients/tiranga-autotech.webp"], ["Palkhi Jewellers", "/clients/palkhi-jewellers.webp"],
     ["Zero Pollute", "/clients/zero-pollute.webp"], ["Redma Ideas", "/clients/redma-ideas.webp"], ["Auto Institute", "/clients/auto-institute.webp"], ["Medicosmo", "/clients/medicosmo.webp"],
     ["Param Corporation", "/clients/param-corporation.webp"], ["ARC Architects", "/clients/arc-architects.webp"], ["M S More & Co", "/clients/m-s-more-and-co.webp"], ["Axnoy EV", "/clients/axnoy-ev.webp"],
@@ -71,18 +71,18 @@ export const LOGOS = [   // client wall: famous brands first (they take the fron
     ["Herbostra", "/clients/herbostra.webp"], ["Bridal Dreams", "/clients/bridal-dreams.webp"], ["Ace Vanity", "/clients/ace-vanity.webp"], ["GCC International School", "/clients/gcc-international-school.webp"],
     ["Ace Digital Infotech", "/clients/ace-digital-infotech.webp"], ["KnoWerX", "/clients/knowerx.webp"], ["NOI Novity-O-Infinity", "/clients/noi-novity-o-infinity.webp"], ["United Fire", "/clients/united-fire.webp"],
     ["Fun & Flips", "/clients/fun-and-flips.webp"], ["Mandala Organics", "/clients/mandala-organics.webp"], ["Money 2 Me", "/clients/money-2-me.webp"], ["Hygiene On Wheels", "/clients/hygiene-on-wheels.webp"],
-    ["Gourinex Industries", "/clients/gourinex-industries.webp"], ["Sameer Corporation", "/clients/sameer-corporation.webp"], ["Cimton", "cimton.png"], ["ZJM Exports", "zjm logo.png"],
-    ["WinOut", "winout.jpg"], ["Vayana", "vayana.jpeg"], ["Trieye", "trieye.webp"], ["Thordiam", "thordiam.png"],
-    ["Surgilife", "Surgilife.png"], ["Svas", "svaslogo1.jpg"], ["Servicestan", "servicestan logo.png"], ["Posture", "posture.jpg"],
-    ["NumPay", "numpay.png"], ["Mohan Spintex", "mohan spintex.png"], ["Mitras Outfit", "mitras outfit logo.png"], ["Manindi", "manindi.webp"],
-    ["Lowcal", "lowcal.png"], ["Seagull Resort", "logo.png"], ["Keva", "keva logo.jpeg"], ["Kerrato", "kerrato hairs.png"],
-    ["Kashi", "kashi events.webp"], ["JazzyBeats", "jazzybeats.jpeg"], ["Intro Payment", "intro payment.png"], ["Indo Weave", "indoweave.jpeg"],
-    ["ICT", "ict.png"], ["HYQI", "HYQI.jpg"], ["Health Care Nation", "HealthCare Nation.png"], ["Gravity Gym", "gravity gym logo.jpeg"],
-    ["Gr Herbals", "Gr herbals.png"], ["Net AI", "net analytics.png"], ["Faral Box", "faral box.jpg"], ["Excel", "excel logo.png"],
-    ["EkoreBorn", "ekoreborn logo (1).jpg"], ["Dreamsnama QG", "Dreamsnama QG.png"], ["DBB", "dbb.jpg"]];
+    ["Gourinex Industries", "/clients/gourinex-industries.webp"], ["Sameer Corporation", "/clients/sameer-corporation.webp"], ["Cimton", "/clients/cimton.webp"], ["ZJM Exports", "/clients/zjm-exports.webp"],
+    ["WinOut", "/clients/winout.webp"], ["Vayana", "/clients/vayana.webp"], ["Trieye", "/clients/trieye.webp"], ["Thordiam", "/clients/thordiam.webp"],
+    ["Surgilife", "/clients/surgilife.webp"], ["Svas", "/clients/svas.webp"], ["Servicestan", "/clients/servicestan.webp"], ["Posture", "/clients/posture.webp"],
+    ["NumPay", "/clients/numpay.webp"], ["Mohan Spintex", "/clients/mohan-spintex.webp"], ["Mitras Outfit", "/clients/mitras-outfit.webp"], ["Manindi", "/clients/manindi.webp"],
+    ["Lowcal", "/clients/lowcal.webp"], ["Seagull Resort", "/clients/seagull-resort.webp"], ["Keva", "/clients/keva.webp"], ["Kerrato", "/clients/kerrato.webp"],
+    ["Kashi", "/clients/kashi.webp"], ["JazzyBeats", "/clients/jazzybeats.webp"], ["Intro Payment", "/clients/intro-payment.webp"], ["Indo Weave", "/clients/indo-weave.webp"],
+    ["ICT", "/clients/ict.webp"], ["HYQI", "/clients/hyqi.webp"], ["Health Care Nation", "/clients/health-care-nation.webp"], ["Gravity Gym", "/clients/gravity-gym.webp"],
+    ["Gr Herbals", "/clients/gr-herbals.webp"], ["Net AI", "/clients/net-ai.webp"], ["Faral Box", "/clients/faral-box.webp"], ["Excel", "/clients/excel.webp"],
+    ["EkoreBorn", "/clients/ekoreborn.webp"], ["Dreamsnama QG", "/clients/dreamsnama-qg.webp"], ["DBB", "/clients/dbb.webp"]];
 export const LOGO_LOCAL = { 'binnys.png': '/work/logos/binnys.png' };   // trimmed copies (the original is a tiny mark on a huge empty canvas)
 export const logoSrc = file => file[0] === '/' ? file : LOGO_LOCAL[file] || R2 + 'client%20logo/' + encodeURIComponent(file);
-export const LOGO_WHITE = new Set(['binnys.png', 'gcc.png', 'kerrato hairs.png', 'numpay.png', 'trieye.webp', "/clients/zyron-ev-scooters.webp", "/clients/the-times-of-india.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes
+export const LOGO_WHITE = new Set(["/clients/kerrato.webp", "/clients/numpay.webp", "/clients/trieye.webp", "/clients/zyron-ev-scooters.webp", "/clients/the-times-of-india.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes
 export const TV = R2 + 'client%20testimonials/';
 export const WASH = [['#ff6a5b', '#ffb36b'], ['#3a2a8f', '#ff7aa8'], ['#3aa8ff', '#9fe3ff'], ['#2f8f4e', '#b4d82a'], ['#ff8a3d', '#7a2cff'], ['#1f6f78', '#7fe0d0'], ['#b0306a', '#ffb3c8'], ['#3a4fd6', '#8fd0ff']];
 export const STORY_SETS = {
