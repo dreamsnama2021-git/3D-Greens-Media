@@ -6,6 +6,9 @@ import { useDetail } from './DetailShell';
 import SiteCard from '@/components/blocks/SiteCard';
 
 // kind: 'photos' | 'sites'; cls: extra class on the modal; color: accent (--c)
+// a photo that fails to load (a dropped request, or opened mid-deploy) is fetched again once, a moment later
+const retryImg = e => { const i = e.currentTarget; if (i.dataset.retry) return; i.dataset.retry = 1; setTimeout(() => { i.src = i.src.split("?")[0] + "?r=" + Date.now(); }, 800); };
+
 export default function WorkModal({ kind, cls = '', color, title, text, items, foot, cta, onClose }) {
   const { openLightbox } = useDetail();
   const [show, setShow] = useState(false);
@@ -27,7 +30,7 @@ export default function WorkModal({ kind, cls = '', color, title, text, items, f
           {kind === 'photos'
             ? items.map((src, j) => (
               <button key={j} type="button" className="wk-item pw-item" style={{ '--k': j }} aria-label={`Open image ${j + 1}`} onClick={() => openLightbox(items, j)}>
-                <img src={src} alt={`${title} ${j + 1}`} loading="lazy" /><span className="pw-zoom" aria-hidden="true">&#10530;</span></button>))
+                <img src={src} alt={`${title} ${j + 1}`} loading="lazy" onError={retryImg} /><span className="pw-zoom" aria-hidden="true">&#10530;</span></button>))
             : items.map((w, j) => <div key={j} className="wk-item" style={{ '--k': j }}><SiteCard w={w} /></div>)}
         </div>
         <div className="wk-foot"><span>{foot}</span><a className="p-btn primary" href="/contact" onClick={close}>{cta} &rarr;</a></div>
