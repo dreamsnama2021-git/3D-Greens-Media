@@ -147,7 +147,7 @@ export const DETAILS = [
         // overview removed: the particle sphere now rises straight out from behind the banner into the services
         ['svShow', 'What we create', 'Our <em>services</em>.', 'Content and campaigns that convert — scroll to explore each one.', [
           ['Graphics Posts', 'On-brand designs for feeds, stories and carousels.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%', Array.from({ length: 19 }, (_, i) => '/work/graphics/gp' + String(i + 1).padStart(2, '0') + '.webp')],
-          ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%'],
+          ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4')],
           ['Ad Campaigns', 'Meta and Google campaigns that turn reach into leads.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%'],
           ['3D Product Modelling', 'Photo-real 3D models that show off your products.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%'],
           ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%'],

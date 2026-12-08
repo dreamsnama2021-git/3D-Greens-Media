@@ -3690,3 +3690,18 @@ body.scene-off .gc { display: none; }
   100% { transform: translateZ(420px) rotateY(18deg) rotateX(-6deg); opacity: 0; } }
 @media (max-width: 760px) { .gm-wm-r { width: 82vw; } }
 @media (prefers-reduced-motion: reduce) { .gm-wm-r { animation: none; transform: rotateY(-14deg); opacity: .08; } }
+
+/* Reels in the work pop-up: tall 9:16 tiles, poster + play button; tapping plays the reel right in its tile */
+.wk-grid.rl-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .wk-grid.rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .wk-grid.rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pw-item.rl-item { aspect-ratio: 9 / 16; cursor: default; }
+.rl-btn { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+.rl-btn img, .rl-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rl-item video { background: #000; }
+.rl-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: grid; place-items: center;
+  padding-left: 4px; font-size: 20px; color: #0b0e12; background: var(--c, #b5d334); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c, #b5d334) 30%, transparent), 0 10px 30px rgba(0,0,0,.4);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.rl-btn:hover .rl-play, .rl-btn:focus-visible .rl-play { transform: scale(1.12); }
+.rl-btn:hover img { transform: scale(1.05); }
+@media (max-width: 760px) { .rl-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; font-size: 16px; } }
