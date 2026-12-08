@@ -1,12 +1,13 @@
 // Mouse effect Option 2: GPU fluid (stable fluids). Moving the mouse pushes velocity and ink into the fluid; the ink swirls
 // (vorticity), keeps flowing after the mouse stops and slowly dissolves. Bubbles spill off the stroke and ride along.
 export function startFluid() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return () => {};
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  const touch = !matchMedia('(pointer: fine)').matches;   // phones / tablets: the finger that scrolls draws the fluid, at a lighter resolution
   const cv = document.createElement('canvas'); cv.id = 'fluid'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
   const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) { cv.remove(); return () => {}; }
   gl.getExtension('OES_texture_float_linear');
-  const SIM = 128, DYE = 512;
+  const SIM = touch ? 96 : 128, DYE = touch ? 256 : 512;
   const vs = `#version 300 es
     in vec2 aPos; out vec2 vUv, vL, vR, vT, vB; uniform vec2 texel;
     void main(){ vUv = aPos * .5 + .5; vL = vUv - vec2(texel.x, 0.); vR = vUv + vec2(texel.x, 0.); vT = vUv + vec2(0., texel.y); vB = vUv - vec2(0., texel.y); gl_Position = vec4(aPos, 0., 1.); }`;
@@ -66,7 +67,11 @@ export function startFluid() {
     dyeW = Math.round(ar >= 1 ? DYE * ar : DYE); dyeH = Math.round(ar >= 1 ? DYE : DYE / ar);
     vel = dbl(simW, simH); dye = dbl(dyeW, dyeH); div = fbo(simW, simH); curlT = fbo(simW, simH); pres = dbl(simW, simH);
   };
-  const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; init(); };
+  let sw = 0, sh = 0;
+  const size = () => {   // the phone browser bar sliding in / out (a small height change) must not wipe the fluid
+    if (sw && innerWidth === sw && Math.abs(innerHeight - sh) < 160) return;
+    sw = innerWidth; sh = innerHeight;
+    const d = touch ? 1 : Math.min(1.5, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; init(); };
   size(); addEventListener('resize', size);
   const blit = target => {
     if (target) { gl.viewport(0, 0, target.w, target.h); gl.bindFramebuffer(gl.FRAMEBUFFER, target.f); }
@@ -90,7 +95,7 @@ export function startFluid() {
     u = use(P.divergence, vel.r.tx); gl.uniform1i(u.uVelocity, vel.r.bind(0)); blit(div);
     u = use(P.clear, pres.r.tx); gl.uniform1i(u.uTexture, pres.r.bind(0)); gl.uniform1f(u.value, .8); blit(pres.w); pres.swap();
     u = use(P.pressure, pres.r.tx); gl.uniform1i(u.uDivergence, div.bind(0));
-    for (let i = 0; i < 18; i++) { gl.uniform1i(u.uPressure, pres.r.bind(1)); blit(pres.w); pres.swap(); }
+    for (let i = 0, n = touch ? 10 : 18; i < n; i++) { gl.uniform1i(u.uPressure, pres.r.bind(1)); blit(pres.w); pres.swap(); }
     u = use(P.gradient, vel.r.tx); gl.uniform1i(u.uPressure, pres.r.bind(0)); gl.uniform1i(u.uVelocity, vel.r.bind(1)); blit(vel.w); vel.swap();
     u = use(P.advect, vel.r.tx); gl.uniform1i(u.uVelocity, vel.r.bind(0)); gl.uniform1i(u.uSource, vel.r.bind(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, .25); blit(vel.w); vel.swap();
     u = use(P.advect, vel.r.tx); gl.uniform1i(u.uVelocity, vel.r.bind(0)); gl.uniform1i(u.uSource, dye.r.bind(1)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, .9); blit(dye.w); dye.swap();
@@ -103,7 +108,7 @@ export function startFluid() {
   // bubbles ride on top in a small 2D layer
   const bc = document.createElement('canvas'); bc.id = 'fluid-bubbles'; bc.setAttribute('aria-hidden', 'true'); document.body.appendChild(bc);
   const bx = bc.getContext('2d'); let bdpr = 1;
-  const bsize = () => { bdpr = Math.min(2, devicePixelRatio || 1); bc.width = innerWidth * bdpr; bc.height = innerHeight * bdpr; }; bsize(); addEventListener('resize', bsize);
+  const bsize = () => { bdpr = Math.min(touch ? 1.5 : 2, devicePixelRatio || 1); bc.width = innerWidth * bdpr; bc.height = innerHeight * bdpr; }; bsize(); addEventListener('resize', bsize);
   const bubbles = [];
   const frame = now => {
     const dt = Math.min(.033, (now - last) / 1000); last = now;
@@ -121,9 +126,8 @@ export function startFluid() {
     if (idleT < 6 || bubbles.length) requestAnimationFrame(frame);   // keep flowing a while after the mouse stops, then rest
     else { running = false; render(); }
   };
-  addEventListener('pointermove', e => {
-    if (GM_FX.mode !== '2' || e.pointerType !== 'mouse') return;
-    const x = e.clientX, y = e.clientY;
+  const stroke = (x, y) => {
+    if (GM_FX.mode !== '2') return;
     if (px === null) { px = x; py = y; return; }
     const dx = x - px, dy = y - py, d = Math.hypot(dx, dy); px = x; py = y;
     if (d < .5) return;
@@ -138,7 +142,12 @@ export function startFluid() {
     if (bubbles.length > 300) bubbles.splice(0, bubbles.length - 300);
     idleT = 0;
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
-  }, { passive: true });
+  };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') stroke(e.clientX, e.clientY); }, { passive: true });
+  if (touch) {   // a finger scrolling or swiping the page drags the ink along
+    addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { px = t.clientX; py = t.clientY; } }, { passive: true });
+    addEventListener('touchmove', e => { const t = e.touches[0]; if (t) stroke(t.clientX, t.clientY); }, { passive: true });
+  }
   addEventListener('gmfx', e => { if (e.detail !== '2') { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); bx.clearRect(0, 0, bc.width, bc.height); init(); } });
   return () => { cv.remove(); bc.remove(); };
 }
