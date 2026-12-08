@@ -79,7 +79,7 @@ export const LOGOS = [   // client wall: famous brands first (they take the fron
     ["Kashi", "/clients/kashi.webp"], ["JazzyBeats", "/clients/jazzybeats.webp"], ["Intro Payment", "/clients/intro-payment.webp"], ["Indo Weave", "/clients/indo-weave.webp"],
     ["ICT", "/clients/ict.webp"], ["HYQI", "/clients/hyqi.webp"], ["Health Care Nation", "/clients/health-care-nation.webp"], ["Gravity Gym", "/clients/gravity-gym.webp"],
     ["Gr Herbals", "/clients/gr-herbals.webp"], ["Net AI", "/clients/net-ai.webp"], ["Faral Box", "/clients/faral-box.webp"], ["Excel", "/clients/excel.webp"],
-    ["EkoreBorn", "/clients/ekoreborn.webp"], ["Dreamsnama QG", "/clients/dreamsnama-qg.webp"], ["DBB", "/clients/dbb.webp"]];
+    ["EkoreBorn", "/clients/ekoreborn.webp"], ["DBB", "/clients/dbb.webp"]];
 export const LOGO_LOCAL = { 'binnys.png': '/work/logos/binnys.png' };   // trimmed copies (the original is a tiny mark on a huge empty canvas)
 export const logoSrc = file => file[0] === '/' ? file : LOGO_LOCAL[file] || R2 + 'client%20logo/' + encodeURIComponent(file);
 export const LOGO_WHITE = new Set(["/clients/kerrato.webp", "/clients/numpay.webp", "/clients/trieye.webp", "/clients/zyron-ev-scooters.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes

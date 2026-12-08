@@ -20,22 +20,21 @@ export function CubeWall({ alt }) {
       const cols = W < 520 ? 4 : W < 900 ? 8 : 11, rows = Math.ceil(n / cols);   // phones: 4 bigger boxes a row so every logo reads
       const G = 1.14;   // spacing per box (box + gap)
       const s = Math.min(150, Math.max(46, W / (cols * G + (W < 520 ? 1.3 : 2.4))));   // every column fits inside the wall, nothing cut at the sides
-      // seen straight on, bulging gently toward you in the middle, columns slid up / down a little; depth changes
-      // only gently from box to box so nearer boxes never cover their neighbours' logos
+      // a straight, even grid seen face on: same depth for every box, rows and columns in line, the last row centred
       const midC = (cols - 1) / 2, midR = (rows - 1) / 2;
-      const colY = [...Array(cols)].map((_, c) => [0, .18, .08, -.14, .2, -.06][Math.floor(rnd(c + 70) * 6)] * s);
+      const lastN = n - (rows - 1) * cols, lastShift = (cols - lastN) / 2 * s * G;
       wall.style.setProperty('--s', s + 'px'); wall.style.height = (rows * G + 1.9) * s + 'px';
       const slots = [], focR = Math.min(midR, 1.5);   // the famous brands (top of LOGOS) gather near the top middle, seen first
       for (let k = 0; k < n; k++) {
         const c = k % cols, r = Math.floor(k / cols), nx = (c - midC) / (midC + .5), ny = (r - midR) / (midR + .5);
         const fy = (r - focR) / (midR + .5);
-        slots.push({ k, x: (c - midC) * s * G, y: (r - midR) * s * G + colY[c], d: nx * nx + ny * ny * .8, p: nx * nx + fy * fy * 1.6 });
+        slots.push({ k, x: (c - midC) * s * G + (r === rows - 1 ? lastShift : 0), y: (r - midR) * s * G, d: nx * nx + ny * ny * .8, p: nx * nx + fy * fy * 1.6 });
       }
       slots.sort((a, b) => a.p - b.p);   // nearest the top-middle first: the top of LOGOS takes those boxes, and the first 12 step out
-      const FRONT = 12;                  // these step out of the wall
+      const FRONT = 12;                  // the famous brands (larger logos)
       let out = '';
-      slots.forEach(({ k, x, y, d }, i) => {
-        const z = Math.max(0, 1 - d) * s * .28 - s * .12 + (i < FRONT ? .16 : [0, .04, -.04, 0, .05, -.03][Math.floor(rnd(k + 90) * 6)]) * s;
+      slots.forEach(({ k, x, y }, i) => {
+        const z = 0;
         out += `<div class="cb${i < FRONT ? ' top' : ''}" data-x="${x}" data-y="${y}" data-z="${z}" data-k="${k}"><div class="cb-in">
           ${face('fr', LOGOS[i])}${face('rt')}${face('lf')}${face('tp')}${face('bt')}</div></div>`;
       });

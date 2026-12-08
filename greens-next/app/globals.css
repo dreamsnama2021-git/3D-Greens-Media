@@ -3635,3 +3635,5 @@
 .p-hero.soon::before { display: none; }
 /* client wall: the boxes that step out (famous brands) show their logo larger */
 .cb.top .cb-f.fr { padding: 9%; }
+/* client wall: a fixed-size cell so tall logos are fitted by height too (they used to spill out of the box) */
+.cb-f { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
