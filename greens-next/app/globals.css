@@ -3692,8 +3692,7 @@ body.scene-off .gc { display: none; }
 @media (prefers-reduced-motion: reduce) { .gm-wm-r { animation: none; transform: rotateY(-14deg); opacity: .08; } }
 
 /* Reels in the work pop-up: tall 9:16 tiles, poster + play button; tapping plays the reel right in its tile */
-.wk-grid.rl-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-@media (max-width: 1100px) { .wk-grid.rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wk-grid.rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
 @media (max-width: 760px) { .wk-grid.rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pw-item.rl-item { aspect-ratio: 9 / 16; cursor: default; }
 .rl-btn { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
