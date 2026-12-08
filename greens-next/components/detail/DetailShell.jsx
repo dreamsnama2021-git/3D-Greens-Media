@@ -85,6 +85,12 @@ export default function DetailShell({ index, children }) {
             <span className="p-crumb">Greens Media / {d.crumb} / <b>{c.title}</b></span></div>
           {!isContact && <a className="p-talk" href="/contact">Let’s talk</a>}
         </header>
+        {/* the GM mark: a small, slowly turning 3D logo that sits in the corner of every inner page */}
+        <div className="gm-wm" aria-hidden="true">
+          <div className="gm-wm-r">
+            {[0, 1, 2, 3, 4, 5, 6].map(i => <img key={i} src="/logo-light.png" alt="" style={{ '--z': i }} />)}
+          </div>
+        </div>
         {children}
         {lb && <Lightbox {...lb} onClose={() => setLb(null)} />}
         {work && <WorkModal {...work} onClose={() => setWork(null)} />}
