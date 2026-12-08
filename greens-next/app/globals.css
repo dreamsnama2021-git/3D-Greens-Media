@@ -3633,3 +3633,5 @@
 .p-hero.soon { background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(180,216,42,.10), transparent 70%),
   radial-gradient(ellipse 45% 40% at 15% 20%, rgba(120,90,255,.14), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 85%, rgba(60,200,255,.10), transparent 70%), #05070a; }
 .p-hero.soon::before { display: none; }
+/* client wall: the boxes that step out (famous brands) show their logo larger */
+.cb.top .cb-f.fr { padding: 9%; }

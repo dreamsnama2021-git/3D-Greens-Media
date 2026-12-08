@@ -82,7 +82,7 @@ export const LOGOS = [   // client wall: famous brands first (they take the fron
     ["EkoreBorn", "/clients/ekoreborn.webp"], ["Dreamsnama QG", "/clients/dreamsnama-qg.webp"], ["DBB", "/clients/dbb.webp"]];
 export const LOGO_LOCAL = { 'binnys.png': '/work/logos/binnys.png' };   // trimmed copies (the original is a tiny mark on a huge empty canvas)
 export const logoSrc = file => file[0] === '/' ? file : LOGO_LOCAL[file] || R2 + 'client%20logo/' + encodeURIComponent(file);
-export const LOGO_WHITE = new Set(["/clients/kerrato.webp", "/clients/numpay.webp", "/clients/trieye.webp", "/clients/zyron-ev-scooters.webp", "/clients/the-times-of-india.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes
+export const LOGO_WHITE = new Set(["/clients/kerrato.webp", "/clients/numpay.webp", "/clients/trieye.webp", "/clients/zyron-ev-scooters.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes
 export const TV = R2 + 'client%20testimonials/';
 export const WASH = [['#ff6a5b', '#ffb36b'], ['#3a2a8f', '#ff7aa8'], ['#3aa8ff', '#9fe3ff'], ['#2f8f4e', '#b4d82a'], ['#ff8a3d', '#7a2cff'], ['#1f6f78', '#7fe0d0'], ['#b0306a', '#ffb3c8'], ['#3a4fd6', '#8fd0ff']];
 export const STORY_SETS = {
