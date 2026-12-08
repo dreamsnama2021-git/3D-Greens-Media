@@ -3637,3 +3637,38 @@
 .cb.top .cb-f.fr { padding: 9%; }
 /* client wall: a fixed-size cell so tall logos are fitted by height too (they used to spill out of the box) */
 .cb-f { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+/* "Grow with us..." chat (homepage): a small glass chat window above the button; after three answers it opens WhatsApp */
+.gc { position: fixed; z-index: 30; left: clamp(16px, 3vw, 44px); bottom: calc(7vh + 64px); width: min(360px, calc(100vw - 32px)); height: min(480px, 70vh);
+  display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; color: #e9ecf2;
+  background: linear-gradient(170deg, #1e183a, #0c0a18); border: 1px solid rgba(185,169,255,.35);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset;
+  opacity: 0; transform: translateY(16px) scale(.97); transform-origin: 20% 100%; pointer-events: none; visibility: hidden;
+  transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s .35s; }
+.gc.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+body.scene-off .gc { display: none; }
+.gc-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.gc-av { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 700 13px Manrope, sans-serif; color: #142000; background: var(--accent); }
+.gc-head b { display: block; font: 700 15px Manrope, sans-serif; }
+.gc-head small { display: flex; align-items: center; gap: 6px; font: 500 11px Inter, sans-serif; color: rgba(233,236,242,.6); }
+.gc-head small i { width: 7px; height: 7px; border-radius: 50%; background: #25d366; box-shadow: 0 0 8px #25d366; }
+.gc-x { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); cursor: pointer; }
+.gc-x:hover { background: var(--accent); color: #142000; }
+.gc-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; }
+.gc-m { max-width: 82%; margin: 0; padding: 10px 13px; border-radius: 16px 16px 16px 4px; font: 500 13.5px/1.45 Inter, sans-serif; background: rgba(255,255,255,.08); align-self: flex-start; animation: gcIn .3s ease-out; }
+.gc-m.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; color: #142000; background: var(--accent); }
+@keyframes gcIn { from { opacity: 0; transform: translateY(6px); } }
+.gc-typing { display: flex; gap: 4px; padding: 13px 14px; }
+.gc-typing i { width: 6px; height: 6px; border-radius: 50%; background: rgba(233,236,242,.7); animation: gcDot 1s infinite; }
+.gc-typing i:nth-child(2) { animation-delay: .15s; } .gc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes gcDot { 50% { opacity: .25; transform: translateY(-3px); } }
+.gc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gc-chips button { padding: 7px 12px; border-radius: 999px; font: 600 12px Inter, sans-serif; color: #b9a9ff; background: transparent; border: 1px solid rgba(185,169,255,.45); cursor: pointer; }
+.gc-chips button:hover { color: var(--accent); border-color: var(--accent); }
+.gc-wa { align-self: flex-start; margin-top: 4px; padding: 10px 16px; border-radius: 999px; font: 700 13px Inter, sans-serif; color: #06210f; background: #25d366; text-decoration: none; }
+.gc-in { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.gc-in input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; font: 500 14px Inter, sans-serif; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); outline: none; }
+.gc-in input:focus { border-color: rgba(185,169,255,.6); }
+.gc-in button { flex: none; width: 42px; height: 42px; border-radius: 50%; font-size: 16px; color: #142000; background: var(--accent); border: 0; cursor: pointer; }
+.gc-in button:disabled { opacity: .4; cursor: default; }
+.gc-list { scrollbar-width: thin; scrollbar-color: rgba(185,169,255,.35) transparent; }
+.gc-list::-webkit-scrollbar { width: 5px; } .gc-list::-webkit-scrollbar-thumb { border-radius: 5px; background: rgba(185,169,255,.35); } .gc-list::-webkit-scrollbar-track { background: transparent; }

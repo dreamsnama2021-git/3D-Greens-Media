@@ -1,11 +1,12 @@
 'use client';
 // The homepage: a scroll-driven 3D scene that stays mounted under every page (pages open over it and
 // close back into their card). The markup is React; lib/home/engine.js animates it.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CARDS, CLIP_STARTS, CODE, DETAILS, N, pad2 } from '@/lib/data';
 import { bus } from '@/lib/bus';
 import PageNav from '@/components/PageNav';
+import GrowChat from './GrowChat';
 
 function Card({ c, i }) {
   const poster = `/posters/c${pad2(i % CLIP_STARTS.length + 1)}.webp`;
@@ -35,6 +36,7 @@ function Card({ c, i }) {
 
 export default function HomeScene() {
   const router = useRouter();
+  const [chat, setChat] = useState(false);
   useEffect(() => {
     bus.navigate = href => router.push(href, { scroll: false });
     bus.open = (i, rect) => { bus.clipFrom = rect; bus.depth = 0; bus.navigate('/' + DETAILS[i].slug); };
@@ -75,8 +77,9 @@ export default function HomeScene() {
       <aside className="side" id="side">
         <h3>What are you looking for?</h3>
         <ul id="sideList">{CARDS.map((c, i) => <li key={i}>{c.title}</li>)}</ul>
-        <a className="cta" href="/contact" onClick={e => { e.preventDefault(); bus.open(DETAILS.findIndex(d => d.slug === 'contact'), null); }}>Grow with us...</a>
+        <a className="cta" href="/contact" aria-haspopup="dialog" aria-expanded={chat} onClick={e => { e.preventDefault(); setChat(c => !c); }}>Grow with us...</a>
       </aside>
+      <GrowChat open={chat} onClose={() => setChat(false)} />
 
       <section className="hero2" id="hero2">
         <h1 id="heroTitle"><span className="ln">Creative</span><br /><span className="ln">Digital</span><br /><em className="ln">Marketing</em></h1>
