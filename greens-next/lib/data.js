@@ -84,6 +84,26 @@ export const LOGO_LOCAL = { 'binnys.png': '/work/logos/binnys.png' };   // trimm
 export const logoSrc = file => file[0] === '/' ? file : LOGO_LOCAL[file] || R2 + 'client%20logo/' + encodeURIComponent(file);
 export const LOGO_WHITE = new Set(["/clients/kerrato.webp", "/clients/numpay.webp", "/clients/trieye.webp", "/clients/zyron-ev-scooters.webp", "/clients/raviraj-realty.webp", "/clients/binny-s.webp", "/clients/gcc-international-school.webp"]);   // white artwork: needs a dark tile on white boxes
 export const TV = R2 + 'client%20testimonials/';
+// Work from greensmedia.co.in, shown here straight from the same links (R2 storage, YouTube, Instagram, Momento360)
+const r2 = p => R2 + encodeURI(p);
+export const ORIG = {
+  posts: ['PRINCECOL 2025 (3).jpg', 'Prince col creative krish  (15).jpg', 'Step into a world where modern comforts meet timeless serenity. At Raviraj Realty, every home i.webp',
+    'Babybohara creative  (8).jpg', 'Let’s honor our great nation by celebrating the spirit of unity, pride, and progress on this Re.webp', 'PRINCECOL 2025 (1) (1).jpg',
+    'WhatsApp Image 2025-10-30 at 4.38.48 PM (1).jpeg', 'WhatsApp Image 2025-12-18 at 6.01.12 PM.jpeg', 'babybohara static 5 (1).jpg', 'get.webp', 'hair mac static 1 (1).jpg',
+    'hair mac static 3 option (1).jpg', 'hairmac creative 3.jpg', 'instagram New grid layout (5).jpg', 'plakhi 9 static .jpg'].map(f => r2('service/social-media/' + f)),
+  reels: ['DPGqRU1gF0j', 'DKeDNudg7r5', 'DL97AXfAKTu', 'DHsV9dAAsbv', 'DEAEUIfThve', 'DP80duyj4SW', 'DQEx_oOj0hX', 'DQrUxgUgfdN', 'DQZNN_-DfZE', 'DPY_W9Ej3_p'].map(id => 'ig:' + id),
+  ads: ['Carry heavy loads with zero worries! 💪The Tiranga Vajra Electric Loader delivers unmatched pow.webp', 'PRINCECOL 2025 (1).jpg'].map(f => r2('service/Ad-campaign/' + f)),
+  models: ['2', '4', '5', '7', '8'].map(n => r2(`service/3d/${n}.png`)),
+  vr: ['u/8436ade8816c462682dc057c3096a0b0', 'u/9094e90e751d46208280e01c3e68b909', 'u/9135eab1fab5426e916202bfdc8aa47e', 'u/7515bcaff19e4099ba5b5f9d81f13e0a',
+    'u/9081d2e9583e486d930d602bac7f45fc', 'u/87f7f93871234b3db0923f627a383247', 'u/166df2d8187944ea933e01a1885fefe9', 'uc/0f4981834f1b404991725922623b2bb8']
+    .map(p => `vr:https://momento360.com/e/${p}?utm_campaign=embed&utm_source=other&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true`),
+  photos: ['_D0A1504.JPG', '123 (1).jpeg', 'ADDY1400.JPG', 'SAM_1359 (1).JPG', 'WhatsApp Image 2025-08-05 at 4.33.29 PM (1).jpeg', '_DDY5236.JPG', '_DDY5333.JPG', '_DDY7857.JPG',
+    '_MG_0788.JPG', '_MG_4115.JPG', '_MG_4374.JPG', '_MG_9432.JPG', 'cutting-5.jpg', '💍✨ Celebrate tradition with a modern twist at Palkhi Jewellers! Explore our beautiful collecti.webp'].map(f => r2('service/production/photo shoot/' + f)),
+  videos: ['IqWyGi7mB20', 'NsxnPrj4g2U', 'HmAxk9H5c74', '0YqNUABxu8g', 'PxPIS5BnGiw', 'Qo3mqPdSyHo', '2TAoh2CQcMA', '15PyRpv9Hhc', 'tHexPcjNE0s', 'XyvAMC4mfoo'].map(id => 'yt:' + id),
+  afterMovies: ['BPpChNKbTxw', 'J8B1c8hzOKQ', '2OsMLzRUj-w', 'QaK8uhB00ds', '3SMm4Rp41vg', 'LxYMIEy2O4Y', 'pAaGcIyk088', 'SOnybDBLse4', 'msiJyz7ckJU'].map(id => 'yt:' + id),
+  reviews: ['6hc26q6VHds', 'YzPHokm343A', 'eFKPjKtLEng', 'JeZoG4Gp8mA', 'eEbpJN6f2Sw', '3cp-4ZkfBGw', 'XJcYjR8V2MU', 'f8Mhsb5RuyM', 'XzFqEgmIzXI', 'hg8Segd0tTE', '3y-WmvrbPsY',
+    '9XFsgHfq-4E', 'BM3X3OMzy4E', '7RSNDjhwdps', 'NDMQUsKOcJE'].map(id => 'yt:' + id),
+};
 export const WASH = [['#ff6a5b', '#ffb36b'], ['#3a2a8f', '#ff7aa8'], ['#3aa8ff', '#9fe3ff'], ['#2f8f4e', '#b4d82a'], ['#ff8a3d', '#7a2cff'], ['#1f6f78', '#7fe0d0'], ['#b0306a', '#ffb3c8'], ['#3a4fd6', '#8fd0ff']];
 export const STORY_SETS = {
     written: { title: 'Testimonial', tagline: 'Trusted by clients', counter: 'Reviews', items: [
@@ -146,11 +166,11 @@ export const DETAILS = [
       blocks: [
         // overview removed: the particle sphere now rises straight out from behind the banner into the services
         ['svShow', 'What we create', 'Our <em>services</em>.', 'Content and campaigns that convert — scroll to explore each one.', [
-          ['Graphics Posts', 'On-brand designs for feeds, stories and carousels.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%', Array.from({ length: 19 }, (_, i) => '/work/graphics/gp' + String(i + 1).padStart(2, '0') + '.webp')],
-          ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4')],
-          ['Ad Campaigns', 'Meta and Google campaigns that turn reach into leads.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%'],
-          ['3D Product Modelling', 'Photo-real 3D models that show off your products.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%'],
-          ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%'],
+          ['Graphics Posts', 'On-brand designs for feeds, stories and carousels.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%', Array.from({ length: 19 }, (_, i) => '/work/graphics/gp' + String(i + 1).padStart(2, '0') + '.webp').concat(ORIG.posts)],
+          ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4').concat(ORIG.reels)],
+          ['Ad Campaigns', 'Meta and Google campaigns that turn reach into leads.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%', ['/work/services/ads-raviraj.webp', ...ORIG.ads]],
+          ['3D Product Modelling', 'Photo-real 3D models that show off your products.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%', ['/work/services/3d-arnaa.webp', ...ORIG.models]],
+          ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%', ORIG.vr],
           ['Review Management', 'Build trust with a steady stream of genuine reviews.', ['Google reviews', 'Review replies', 'Reputation reports'], 'star', '/work/services/reviews-pajtoni.webp|50% 35%']]],
         ['tags', [['More ways we help', ['WhatsApp marketing', 'Online review management', 'Email marketing', 'LinkedIn marketing', 'Strategic marketing consulting']],
                   ['Where we distribute', ['Instagram', 'Facebook', 'Google', 'LinkedIn', 'YouTube']]]],
@@ -165,10 +185,10 @@ export const DETAILS = [
            'Content that helps your business reach the right audience and achieve measurable results.'],
           ['Concept, shoot & edit in-house', 'Built for reels, ads and websites', 'Event after movies, delivered fast'], 'center'],
         ['pdShow', 'What we <em>offer</em>.', [
-          ['Photo', 'Shoots', 'Product, brand and team photography.', `${R2}home/production.png`, [['&#128247;', 'Product photos'], ['&#10024;', 'Brand &amp; lifestyle'], ['&#128101;', 'Team portraits']], [`${R2}home/production.png`, '/gallery/g12.jpg', '/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g10.jpg', '/gallery/g05.jpg']],
-          ['Video', 'Shoots', 'Reels, ad films and brand videos.', '/gallery/g11.jpg', [['&#127916;', 'Reels'], ['&#128226;', 'Ad films'], ['&#127909;', 'Brand videos']], ['/gallery/g11.jpg', '/gallery/g05.jpg', '/gallery/g06.jpg', '/gallery/g04.jpg', '/gallery/g10.jpg', '/gallery/g09.jpg']],
-          ['After', 'Movie', 'Event highlight films that keep the moment alive.', '/gallery/g01.jpg', [['&#127881;', 'Event coverage'], ['&#9986;&#65039;', 'Highlight edits'], ['&#9889;', 'Fast delivery']], ['/gallery/g01.jpg', '/gallery/g07.jpg', '/gallery/g08.jpg', '/gallery/g09.jpg', '/gallery/g04.jpg', '/gallery/g06.jpg']],
-          ['Video', 'Reviews', 'Video reviews and testimonials that build trust.', '/gallery/g03.jpg', [['&#11088;', 'Client testimonials'], ['&#128172;', 'Video reviews'], ['&#129309;', 'Trust content']], ['/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g12.jpg', '/gallery/g10.jpg', '/gallery/g01.jpg']]]],
+          ['Photo', 'Shoots', 'Product, brand and team photography.', `${R2}home/production.png`, [['&#128247;', 'Product photos'], ['&#10024;', 'Brand &amp; lifestyle'], ['&#128101;', 'Team portraits']], [`${R2}home/production.png`, '/gallery/g12.jpg', '/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g10.jpg', '/gallery/g05.jpg', ...ORIG.photos]],
+          ['Video', 'Shoots', 'Reels, ad films and brand videos.', '/gallery/g11.jpg', [['&#127916;', 'Reels'], ['&#128226;', 'Ad films'], ['&#127909;', 'Brand videos']], ORIG.videos],
+          ['After', 'Movie', 'Event highlight films that keep the moment alive.', '/gallery/g01.jpg', [['&#127881;', 'Event coverage'], ['&#9986;&#65039;', 'Highlight edits'], ['&#9889;', 'Fast delivery']], ORIG.afterMovies],
+          ['Video', 'Reviews', 'Video reviews and testimonials that build trust.', '/gallery/g03.jpg', [['&#11088;', 'Client testimonials'], ['&#128172;', 'Video reviews'], ['&#129309;', 'Trust content']], ORIG.reviews]]],
         ]},   // Behind the scenes gallery, stats band and clients marquee removed
 
     { slug: 'offline', crumb: 'Services', hero: 'soon', noCta: true, eyebrow: 'Offline',

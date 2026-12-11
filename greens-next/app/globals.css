@@ -3704,3 +3704,19 @@ body.scene-off .gc { display: none; }
 .rl-btn:hover .rl-play, .rl-btn:focus-visible .rl-play { transform: scale(1.12); }
 .rl-btn:hover img { transform: scale(1.05); }
 @media (max-width: 760px) { .rl-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; font-size: 16px; } }
+
+/* Work pop-up: YouTube videos and 360° tours (wide tiles), Instagram reels (tall), all loading only when tapped */
+.wk-grid.vd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .wk-grid.vd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wk-grid.vd-grid { grid-template-columns: minmax(0, 1fr); } }
+.pw-item.rl-item.is-yt, .pw-item.rl-item.is-vr { aspect-ratio: 16 / 9; }
+.pw-item.rl-item.is-ig:has(iframe) { aspect-ratio: 9 / 19; }
+.rl-item iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.rl-ph { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; text-align: center; color: #fff; padding-bottom: 90px; }
+.rl-ig .rl-ph { background: radial-gradient(120% 90% at 20% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 72%, #4f5bd5 100%); }
+.rl-vr .rl-ph { background: radial-gradient(90% 90% at 50% 40%, #1d5c63, #0b1a22 70%); padding-bottom: 0; }
+.rl-ph b { font: 800 clamp(22px, 2.4vw, 34px)/1 var(--font-display, inherit); letter-spacing: .02em; }
+.rl-ph small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.rl-vr .rl-ph { padding-top: 70px; }
+.rl-vr .rl-play { font-size: 24px; padding-left: 0; }
+.rl-yt .rl-play { width: 64px; height: 46px; margin: -23px 0 0 -32px; border-radius: 14px; background: #ff0033; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
