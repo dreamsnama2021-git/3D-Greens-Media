@@ -1,6 +1,5 @@
 import './globals.css';
 import HomeScene from '@/components/home/HomeScene';
-import Switches from '@/components/Switches';
 import SceneSync from '@/components/SceneSync';
 import { SITE } from '@/lib/data';
 
@@ -25,7 +24,6 @@ export default function RootLayout({ children }) {
       <body className="home-v2">{/* the homepage shows the rotating sapphire chess King & Queen (the glowing-spine option was removed) */}
         <HomeScene />
         {children}
-        <Switches />
         <SceneSync />
       </body>
     </html>
