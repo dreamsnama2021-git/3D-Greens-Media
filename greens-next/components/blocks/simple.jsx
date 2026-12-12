@@ -95,7 +95,7 @@ export function Soon({ alt, args: [h, p] }) {
 // Posts without a url are upcoming topics: shown, but not linked.
 export function Posts({ alt, args: [posts] }) {
   const Link = ({ url, ex, cls, children }) => url
-    ? <a className={cls} href={url} target="_blank" rel="noopener" title={ex}>{children}</a>
+    ? <a className={cls} href={url} title={ex} {...(url[0] === '/' ? {} : { target: '_blank', rel: 'noopener' })}>{children}</a>
     : <div className={`${cls} soon`}>{children}</div>;
   const tile = ([tag, h, meta, img, ex, url], cls, key) => (
     <Link key={key} url={url} ex={ex} cls={`bn-card ${cls}`}>

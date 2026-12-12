@@ -80,7 +80,7 @@ function Hero({ c, d }) {
     </section>);
 }
 
-function Footer() {
+export function Footer() {
   return (
     <footer className="p-foot">
       <div className="cols">

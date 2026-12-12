@@ -213,9 +213,9 @@ export const DETAILS = [
       blocks: [
         ['posts', [['Case study', 'The Stunning Transformation of Thordiam Jewellery: From B2B to B2C', 'November 10, 2025 · 6 min read', R2 + 'home/IMG_9746.JPG',
             'How Greens Media helped Thordiam Jewellery shift from low-margin B2B (3%) to high-impact B2C (~30%), using trust-first content, WhatsApp-led nurturing, and conversion-focused creative.',
-            'https://www.greensmedia.co.in/blog/thordiam-b2b-to-b2c-transformation'],
+            '/blog/thordiam-b2b-to-b2c-transformation'],
           ['Agency', 'Greens Media — Digital Marketing Agency in Mumbai', 'November 10, 2025', R2 + 'home/marketing-ideas-share-research-planning-concept.jpg',
-            'At Greens Media (formerly DreamsNama), green means growth—and that’s what we deliver. We’re a Mumbai-based partner for brands that want strategy-led, ROI-first digital marketing.', 'https://www.greensmedia.co.in/blog/greens-media-digital-marketing-agency-mumbai'],
+            'At Greens Media (formerly DreamsNama), green means growth—and that’s what we deliver. We’re a Mumbai-based partner for brands that want strategy-led, ROI-first digital marketing.', '/blog/greens-media-digital-marketing-agency-mumbai'],
           ['Social media', 'Reels That Sell: Short-Form Video for Local Brands', 'Coming soon', '/gallery/g04.jpg', '', ''],
           ['SEO', 'Ranking in Mumbai: A Local SEO Playbook', 'Coming soon', '/gallery/g10.jpg', '', ''],
           ['Production', 'Behind the Shoot: Planning a Brand Film', 'Coming soon', '/gallery/g06.jpg', '', ''],

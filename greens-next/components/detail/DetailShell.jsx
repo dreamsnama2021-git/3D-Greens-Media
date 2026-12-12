@@ -35,7 +35,7 @@ export default function DetailShell({ index, children }) {
     setTimeout(() => { document.documentElement.style.overflow = ''; bus.resumeScene(); bus.navigate('/'); }, 900);
   }, [index]);
   // open another page in place of this one
-  const go = useCallback(k => { if (k === index) return; bus.depth++; bus.navigate('/' + DETAILS[k].slug); }, [index]);
+  const go = useCallback(k => { if (k === index && location.pathname.replace(/\/$/, '') === '/' + DETAILS[k].slug) return; bus.depth++; bus.navigate('/' + DETAILS[k].slug); }, [index]);
   const back = useCallback(() => { if (bus.depth > 0) { bus.depth--; history.back(); } else close(); }, [close]);
 
   // open: grow out of the card (or the middle of the screen); swapping from another page shows at once
@@ -65,7 +65,8 @@ export default function DetailShell({ index, children }) {
     const onClick = e => {
       const a = e.target.closest('a[href^="/"]');
       if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey) return;
-      const k = slugIndex(a.getAttribute('href').slice(1));
+      const href = a.getAttribute('href'), k = slugIndex(href.slice(1));
+      if (/^\/blog\/[\w-]+\/?$/.test(href)) { e.preventDefault(); setWork(null); setLb(null); bus.depth++; bus.navigate(href); return; }   // a blog article opens in place
       if (k < 0) return;
       e.preventDefault(); setWork(null); setLb(null); go(k);
     };
