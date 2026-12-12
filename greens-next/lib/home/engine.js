@@ -70,11 +70,19 @@ export function startHome(bus) {
   // A refresh always starts the homepage from the top: the browser would otherwise put it back mid-scene
   // (e.g. on the last card), where the scene starts half set up and looks stuck
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  scrollTo(0, 0);
+  // Phones and tablets: the page scrolls inside <body> instead of the window. The browser bar then stays put (it only
+  // slides away when the window itself scrolls), so the screen never shifts up or changes height on the first scroll.
+  // Touch scrolling there is the device's own native scroll; desktop keeps the window + Lenis smooth scroll.
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (touch) document.documentElement.classList.add("tscroll");
+  const sc = touch ? document.body : null;
+  const getY = () => (sc ? sc.scrollTop : scrollY);
+  const setY = (y, smooth) => (sc || window).scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" });
+  setY(0);
 
   // Buttery smooth scrolling (Lenis); falls back to native scroll if the CDN is unavailable
-  const lenis = !reduce ? new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true }) : null;
-  const scrollToY = y => lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
+  const lenis = !reduce && !touch ? new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true }) : null;
+  const scrollToY = y => lenis ? lenis.scrollTo(y, { duration: 1.6 }) : setY(y, true);
   function goTo(i) { scrollToY((INTRO + i * PER) * SU); }
   document.getElementById('toStart').addEventListener('click', () => scrollToY(0));
   document.getElementById('logoHome').addEventListener('click', e => { e.preventDefault(); scrollToY(0); });
@@ -687,12 +695,12 @@ export function startHome(bus) {
   // jump the page underneath straight to card i (no animation) so open/close lines up with it
   function snapToCard(i) {
     const y = (INTRO + i * PER) * SU;
-    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else setY(y);
     target = y / SU; smooth = target; ringX = i; ringV = 0;
   }
   addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / IH - .5; });
-  const read = () => { target = scrollY / SU; lastScroll = performance.now(); };
-  addEventListener('scroll', read, { passive: true });
+  const read = () => { target = getY() / SU; lastScroll = performance.now(); };
+  (sc || window).addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
   read();
 
@@ -872,6 +880,6 @@ export function startHome(bus) {
   bus.snapToCard = snapToCard;
   bus.pauseScene = () => { if (lenis) lenis.stop(); cardVids.forEach(v => v.pause()); if (reelOn) reel.pause(); };
   bus.resumeScene = () => { if (lenis) lenis.start(); if (cardStyle === 'video' && active >= 0) cardVids[active].play().catch(() => {}); };
-  bus.scrollToEnd = () => scrollToY(document.documentElement.scrollHeight);
+  bus.scrollToEnd = () => scrollToY((sc || document.documentElement).scrollHeight);
   return () => { stopped = true; if (lenis) lenis.destroy(); };
 }
