@@ -173,8 +173,7 @@ export const DETAILS = [
           ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4').concat(ORIG.reels)],
           ['Ad Campaigns', 'Meta and Google campaigns that turn reach into leads.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%', ['/work/services/ads-raviraj.webp', ...ORIG.ads]],
           ['3D Product Modelling', 'Photo-real 3D models that show off your products.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%', ['/work/services/3d-arnaa.webp', ...ORIG.models]],
-          ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%', ORIG.vr],
-          ['Review Management', 'Build trust with a steady stream of genuine reviews.', ['Google reviews', 'Review replies', 'Reputation reports'], 'star', '/work/services/reviews-pajtoni.webp|50% 35%']]],
+          ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%', ORIG.vr]]],
         ['tags', [['More ways we help', ['WhatsApp marketing', 'Online review management', 'Email marketing', 'LinkedIn marketing', 'Strategic marketing consulting']],
                   ['Where we distribute', ['Instagram', 'Facebook', 'Google', 'LinkedIn', 'YouTube']]]],
         ['process']] },   // clients marquee and FAQ removed from Social Media
