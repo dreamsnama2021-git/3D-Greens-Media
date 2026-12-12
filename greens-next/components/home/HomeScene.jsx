@@ -9,14 +9,17 @@ import PageNav from '@/components/PageNav';
 import GrowChat from './GrowChat';
 
 function Card({ c, i }) {
-  const poster = `/posters/c${pad2(i % CLIP_STARTS.length + 1)}.webp`;
+  // the card's own photo or short clip (lib/data.js CARDS media); a photo card keeps a <video> without a source, so it
+  // just shows the photo and the engine's play/pause calls do nothing
+  const m = c.media || {}, poster = m.poster || m.img || `/posters/c${pad2(i % CLIP_STARTS.length + 1)}.webp`;
+  const clip = m.img ? undefined : m.clip || `/clips/c${pad2(i % CLIP_STARTS.length + 1)}.mp4`;
   return (
     <div className="card" style={{ '--tint-a': c.a, '--tint-b': c.b, '--rim': c.rim, '--glow': c.glow }}>
       {[6, 14].map(z => <div key={z} className="edge" style={{ transform: `translateZ(-${z}px)` }} />)}
       <div className="face">
         <div className="shade" />
         {/* poster + background: the card shows its frame even before (or if) the video can be decoded */}
-        <video className="cvid" muted loop playsInline preload="metadata" poster={poster} style={{ background: `url(${poster}) center/cover` }} src={`/clips/c${pad2(i % CLIP_STARTS.length + 1)}.mp4`} />
+        <video className="cvid" muted loop playsInline preload="metadata" poster={poster} style={{ background: `url("${poster}") center/cover` }} src={clip} />
         <div className="tint" />
         <div className="code">{CODE.slice(i % 3).concat(CODE.slice(0, i % 3)).join('\n')}</div>
         <span className="streak" style={{ top: '30%', color: c.streaks[0], background: c.streaks[0], transform: 'rotate(-14deg)' }} />
