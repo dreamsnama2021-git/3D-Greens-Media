@@ -7,9 +7,6 @@
     --card-h: calc(var(--card-w) * .6);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  /* phones & tablets (set by the homepage engine): scroll inside body, so the browser bar never slides away and shifts the screen */
-  html.tscroll { height: 100%; overflow: hidden; }
-  html.tscroll body { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: none; }
   body {
     background: var(--bg);
     color: var(--text);
