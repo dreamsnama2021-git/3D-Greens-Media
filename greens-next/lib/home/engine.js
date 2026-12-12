@@ -56,7 +56,14 @@ export function startHome(bus) {
   document.body.appendChild(vhProbe);
   let SU = vhProbe.offsetHeight || innerHeight;
   // the real window height for the scene canvases (the stage itself is as tall as the largest screen, see .stage)
-  const setIH = () => document.documentElement.style.setProperty('--ih', innerHeight + 'px');
+  // the scene's height: the screen's full height with the phone's browser bar hidden (100lvh). It stays the same while the
+  // bar slides in and out, so the coin, cards and bubbles no longer jump up and down while scrolling; it only changes on a
+  // real resize (window resized, phone turned). On desktop it equals the window height.
+  const ihProbe = document.createElement('div');
+  ihProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(ihProbe);
+  let IH = ihProbe.offsetHeight || innerHeight;
+  const setIH = () => { IH = ihProbe.offsetHeight || innerHeight; document.documentElement.style.setProperty('--ih', IH + 'px'); };
   setIH(); addEventListener('resize', setIH);
   addEventListener("resize", () => { SU = vhProbe.offsetHeight || innerHeight; });
 
@@ -78,7 +85,7 @@ export function startHome(bus) {
   let MDPR = 1;
   function msize() {
     MDPR = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2);
-    mcv.width = innerWidth * MDPR; mcv.height = innerHeight * MDPR;
+    mcv.width = innerWidth * MDPR; mcv.height = IH * MDPR;
   }
   msize(); addEventListener('resize', msize);
 
@@ -231,7 +238,7 @@ export function startHome(bus) {
   const vcv = document.getElementById('vidCv');
   const vctx = vcv.getContext('2d');
   let VDPR = 1;
-  function vsize() { VDPR = Math.min(devicePixelRatio || 1, 1.5); vcv.width = innerWidth * VDPR; vcv.height = innerHeight * VDPR; }
+  function vsize() { VDPR = Math.min(devicePixelRatio || 1, 1.5); vcv.width = innerWidth * VDPR; vcv.height = IH * VDPR; }
   vsize(); addEventListener('resize', vsize);
 
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -415,7 +422,7 @@ export function startHome(bus) {
       im.onload = () => { chOk[i] = 1; chDrawn = -1; next(); }; im.onerror = next; im.src = '/chess/c' + String(i).padStart(3, '0') + '.webp'; chImgs[i] = im; };
     for (let c = 0; c < 4; c++) next();
   };
-  const chessSize = () => { chD = Math.min(devicePixelRatio || 1, 2); chW = chessCv.width = Math.round(innerWidth * chD); chH = chessCv.height = Math.round(innerHeight * chD); chDrawn = -1; };
+  const chessSize = () => { chD = Math.min(devicePixelRatio || 1, 2); chW = chessCv.width = Math.round(innerWidth * chD); chH = chessCv.height = Math.round(IH * chD); chDrawn = -1; };
   chessSize(); addEventListener('resize', chessSize);
   let chLift = 0;
   function drawChess(prog, op, lift) {
@@ -427,10 +434,10 @@ export function startHome(bus) {
     if (use < 0 || (use === chDrawn && Math.abs(lift - chLift) < .5)) return;
     chDrawn = use; chLift = lift;
     const im = chImgs[use], ar = 360 / 560;
-    let h = innerHeight * (innerWidth < 760 ? .78 : 1.02), w = h * ar;   // large and centred; contain inside the screen
+    let h = IH * (innerWidth < 760 ? .78 : 1.02), w = h * ar;   // large and centred; contain inside the screen
     if (w > innerWidth * .95) { w = innerWidth * .95; h = w / ar; }
-    const x = (innerWidth - w) / 2, y = (innerHeight - h) / 2 + innerHeight * .03 - lift;
-    chx.setTransform(chD, 0, 0, chD, 0, 0); chx.clearRect(0, 0, innerWidth, innerHeight);
+    const x = (innerWidth - w) / 2, y = (IH - h) / 2 + IH * .03 - lift;
+    chx.setTransform(chD, 0, 0, chD, 0, 0); chx.clearRect(0, 0, innerWidth, IH);
     chx.drawImage(im, x, y, w, h);
   }
 
@@ -441,7 +448,7 @@ export function startHome(bus) {
   let W, H, DPR, parts = [];
   function size() {
     DPR = Math.min(devicePixelRatio || 1, 1.5);   // soft round dots: past 1.5x the extra pixels only cost fill time
-    W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
+    W = cv.width = innerWidth * DPR; H = cv.height = IH * DPR;
     const n = innerWidth < 760 ? 220 : 650;
     if (parts.length === n) return;   // same particles after a resize, so nothing pops
     parts = Array.from({ length: n }, () => {
@@ -532,7 +539,7 @@ export function startHome(bus) {
   //      camera sinks until the water line climbs past the top of the screen and the outro rises out of it. ----
   const lab = document.getElementById('labCv'), lctx = lab.getContext('2d'), labOff = document.createElement('canvas'), loc = labOff.getContext('2d');
   let LW = 0, LH = 0, LD = 1, labWas = false;
-  const labSize = () => { LD = Math.min(devicePixelRatio || 1, 1.5); LW = lab.width = labOff.width = Math.round(innerWidth * LD); LH = lab.height = labOff.height = Math.round(innerHeight * LD); };
+  const labSize = () => { LD = Math.min(devicePixelRatio || 1, 1.5); LW = lab.width = labOff.width = Math.round(innerWidth * LD); LH = lab.height = labOff.height = Math.round(IH * LD); };
   labSize(); addEventListener('resize', labSize);
   const RINGP = Array.from({ length: innerWidth < 760 ? 700 : 1300 }, () => {
     const u = Math.random() * 6.283, v = Math.random() * 6.283, w = Math.random();
@@ -683,7 +690,7 @@ export function startHome(bus) {
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
     target = y / SU; smooth = target; ringX = i; ringV = 0;
   }
-  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / IH - .5; });
   const read = () => { target = scrollY / SU; lastScroll = performance.now(); };
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
@@ -737,7 +744,7 @@ export function startHome(bus) {
     // Whole world: camera pulls in after intro, tilts with mouse
     const textOn = 1 - clamp((s - 3.6) / .5, 0, 1);          // ABOUT headline still on screen (cards stay small + low until it leaves)
     const camZ = -600 - (1 - introT) * 250 - outroT * 250 - textOn * 330;   // smaller, lower cards while the headline is parked above
-    const worldY = ((1 - introT) * 65 + introT * textOn * 27) * innerHeight / 100 + outroT * -40 - labT * labT * innerHeight * 1.25;   // cards + spine lift away into the chamber's roof   // ring rises from below; sits a little lower under the parked headline
+    const worldY = ((1 - introT) * 65 + introT * textOn * 27) * IH / 100 + outroT * -40 - labT * labT * IH * 1.25;   // cards + spine lift away into the chamber's roof   // ring rises from below; sits a little lower under the parked headline
     world.style.transform =
       `translate3d(0, ${worldY}px, ${camZ}px) rotateX(${cy * -5}deg) rotateY(${cx * 8}deg)`;
 
@@ -778,7 +785,7 @@ export function startHome(bus) {
     //          coin leaves its wire, turns edge-on and lands big over the headline
     // 2.1–3    about section holds (coin keeps turning slowly)
     // 3–3.5    about slides out, coin flies past camera, spine + cards take over
-    const vh = innerHeight / 100, vw = innerWidth / 100;
+    const vh = IH / 100, vw = innerWidth / 100;
     const ease = t => t * t * (3 - 2 * t);
     const b = clamp(s - 1, 0, 1);
     const toAbout = ease(clamp((s - 1.3) / .8, 0, 1));                 // coin lands exactly when the text stops
@@ -803,12 +810,12 @@ export function startHome(bus) {
     const slot = { top: slotR.top + dY, bottom: slotR.bottom + dY, left: slotR.left, width: slotR.width, height: slotR.height };
     const below = metaB + dY;   // phones: the coin sits centred in the free space under the text, not over it
     const aboutX = narrow ? innerWidth / 2 : slot.left + slot.width * .3;      // overlaps the last letters, like the reference
-    const aboutY = narrow ? (below + innerHeight) / 2 : tr.top + tr.height * .5;
+    const aboutY = narrow ? (below + IH) / 2 : tr.top + tr.height * .5;
     const startU = Math.min(120, 23 * vw) * (1 + b * .35);
-    const aboutU = narrow ? Math.max(40, Math.min(24 * vw, (innerHeight - below) * .3)) : Math.min(slot.width * .66, tr.height * .52, 20 * vh);
+    const aboutU = narrow ? Math.max(40, Math.min(24 * vw, (IH - below) * .3)) : Math.min(slot.width * .66, tr.height * .52, 20 * vh);
     const drop = ease(clamp((s - 2.85) / .6, 0, 1));          // coin slides down off the text into the card ring
     const coinX = (innerWidth / 2 + (aboutX - innerWidth / 2) * toAbout) * (1 - drop) + innerWidth / 2 * drop;
-    const coinY = ((innerHeight / 2 - (1 - b) * 6 * vh) * (1 - toAbout) + aboutY * toAbout) * (1 - drop) + innerHeight * .44 * drop;
+    const coinY = ((IH / 2 - (1 - b) * 6 * vh) * (1 - toAbout) + aboutY * toAbout) * (1 - drop) + IH * .44 * drop;
     // lands edge-on, then turns to face you while the section holds
     const turn = s <= .7 ? ease(clamp(s / .7, 0, 1)) * .5 * Math.PI : s <= 2.1 ? (.5 + (s - .7) / 1.4) * Math.PI : 1.5 * Math.PI + ease(clamp((s - 2.1) / .55, 0, 1)) * .5 * Math.PI + Math.max(0, s - 2.85) * .4 * Math.PI;
     const grow = 1 + .22 * ease(clamp((s - 2.1) / .55, 0, 1));
@@ -842,7 +849,7 @@ export function startHome(bus) {
     if (document.body.classList.contains('home-v2')) {
       if (s > .6 || (reelOn && performance.now() > 4000)) chessLoad();   // after the opening reel has its bandwidth (or once the visitor scrolls)
       const cs = 3.3, ce = labS + .6;                               // the chess turns over the whole cards section
-      drawChess(clamp((s - cs) / (ce - cs), 0, 1), +spineEl.style.opacity, labT * labT * innerHeight * 1.25);
+      drawChess(clamp((s - cs) / (ce - cs), 0, 1), +spineEl.style.opacity, labT * labT * IH * 1.25);
     } else if (chessCv.style.opacity !== '0') chessCv.style.opacity = 0;
     const aboutOn = clamp((s - 1.6) / .4, 0, 1) * (1 - clamp((s - 3.4) / .5, 0, 1));
     ctx.globalAlpha = (.35 + .65 * introT) * (1 - aboutOn);   // no particles behind the "Creative Digital Marketing" section

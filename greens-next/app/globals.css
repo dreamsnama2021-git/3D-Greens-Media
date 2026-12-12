@@ -75,7 +75,7 @@
   .medalcv { position: fixed; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; z-index: 16; }  /* glass coin sits in front of the about text */
 
   .hero2 {
-    position: fixed; inset: 0; z-index: 15; pointer-events: none;
+    position: fixed; inset: 0; bottom: auto; height: var(--ih, 100vh); z-index: 15;   /* same steady height as the scene (no jump when the phone bar moves) */ pointer-events: none;
     display: grid; grid-template-columns: auto clamp(130px, 15vw, 260px) minmax(0, 330px); align-content: center; justify-content: center;
     gap: clamp(10px, 1.5vw, 28px); padding: 0 clamp(16px, 6vw, 110px);
     opacity: 0;
@@ -320,7 +320,7 @@
   .side .cta:hover { border-color: var(--accent); color: var(--accent); }
 
   .overlay {
-    position: fixed; inset: 0; z-index: 15; pointer-events: none;
+    position: fixed; inset: 0; bottom: auto; height: var(--ih, 100vh); z-index: 15; pointer-events: none;
     display: grid; place-items: center; text-align: center; padding: 0 16px;
   }
   .overlay h1, .overlay h2 {
