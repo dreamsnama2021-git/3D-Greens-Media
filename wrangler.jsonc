@@ -1,4 +1,4 @@
-// Cloudflare Workers deploy for the live site (3d-greens-media.dreamsnama2021.workers.dev).
+// Cloudflare Workers deploy for the live site: greensmedia.info (also 3d-greens-media.dreamsnama2021.workers.dev).
 // `wrangler deploy` first builds the Next.js site (greens-next) into a static folder, then uploads that folder.
 // Pages get clean URLs: /social-media serves social-media.html.
 {
@@ -7,6 +7,11 @@
   "build": {
     "command": "cd greens-next && npm ci && npm run build"
   },
+  // our own domain (greensmedia.info, DNS on Cloudflare): both the bare domain and www serve the site
+  "routes": [
+    { "pattern": "greensmedia.info", "custom_domain": true },
+    { "pattern": "www.greensmedia.info", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./greens-next/out",
     "html_handling": "auto-trailing-slash",

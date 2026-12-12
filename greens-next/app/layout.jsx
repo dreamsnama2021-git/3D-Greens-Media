@@ -4,7 +4,7 @@ import SceneSync from '@/components/SceneSync';
 import { SITE } from '@/lib/data';
 
 export const metadata = {
-  metadataBase: new URL('https://www.greensmedia.co.in'),
+  metadataBase: new URL('https://greensmedia.info'),
   title: SITE.title,
   description: SITE.desc,
 };
