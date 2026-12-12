@@ -7,6 +7,8 @@
   "build": {
     "command": "cd greens-next && npm ci && npm run build"
   },
+  // keep the free workers.dev address working too (Cloudflare turns it off by default once routes are set)
+  "workers_dev": true,
   // our own domain (greensmedia.info, DNS on Cloudflare): both the bare domain and www serve the site
   "routes": [
     { "pattern": "greensmedia.info", "custom_domain": true },
