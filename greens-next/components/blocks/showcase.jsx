@@ -150,7 +150,7 @@ export function WebShow({ alt }) {
         </div>
         <div className="ws-labels">
           <div className="ws-label static" {...label('static')}><span className="ws-dot" /><div><b>Static / Business Websites</b><small>Brand sites · portfolios · lead forms · B2B, real estate, manufacturers</small><em className="ws-view">View our websites &rarr;</em></div></div>
-          <div className="ws-label ecom" {...label('ecom')}><div><b>E-commerce Websites</b><small>Catalogue · cart &amp; checkout · payments · B2C, fashion, jewellery, FMCG</small><em className="ws-view">View our stores &rarr;</em></div><span className="ws-dot" /></div>
+          <div className="ws-label ecom" {...label('ecom')}><div><b>E-commerce Websites</b><small>Catalogue · cart &amp; checkout · payments · B2C, fashion, jewellery, FMCG</small><em className="ws-view">View our Website &rarr;</em></div><span className="ws-dot" /></div>
         </div>
         <div className="ws-stage">
           <span className="ws-pillar l" aria-hidden="true" /><span className="ws-pillar r" aria-hidden="true" /><span className="ws-floor" aria-hidden="true" />
