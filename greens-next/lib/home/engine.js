@@ -55,6 +55,9 @@ export function startHome(bus) {
   vhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none";
   document.body.appendChild(vhProbe);
   let SU = vhProbe.offsetHeight || innerHeight;
+  // the real window height for the scene canvases (the stage itself is as tall as the largest screen, see .stage)
+  const setIH = () => document.documentElement.style.setProperty('--ih', innerHeight + 'px');
+  setIH(); addEventListener('resize', setIH);
   addEventListener("resize", () => { SU = vhProbe.offsetHeight || innerHeight; });
 
   // A refresh always starts the homepage from the top: the browser would otherwise put it back mid-scene

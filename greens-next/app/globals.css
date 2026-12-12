@@ -15,18 +15,20 @@
   }
 
   /* ---------- Fixed 3D stage ---------- */
+  /* phones: as large as the screen gets once the browser bar slides away (100lvh), so no black band shows at the bottom
+     while scrolling; the canvases inside keep the real window height (--ih, set by the engine) so nothing stretches */
   .stage {
-    position: fixed; inset: 0; overflow: hidden;
+    position: fixed; inset: 0; bottom: auto; height: 100vh; height: 100lvh; overflow: hidden;
     perspective: 1300px;
-    perspective-origin: 50% 45%;
+    perspective-origin: 50% calc(var(--ih, 100vh) * .45);
     background:
       radial-gradient(ellipse 55% 60% at 0% 100%, rgba(112, 44, 178, .42), transparent 70%),
       radial-gradient(ellipse 40% 40% at 100% 0%, rgba(40, 90, 80, .22), transparent 70%),
       radial-gradient(ellipse 30% 50% at 50% 45%, rgba(30, 40, 70, .35), transparent 70%),
       var(--bg);
   }
-  #dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  #chessCv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; display: none; }
+  #dust { position: absolute; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; }
+  #chessCv { position: absolute; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; opacity: 0; display: none; }
   body.home-v2 #chessCv { display: block; }
   body.home-v2 .spine { display: none; }
   .home-switch { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
@@ -35,7 +37,7 @@
   .home-switch span { padding: 0 8px 0 10px; font: 500 10px Oswald, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(233,236,242,.6); }
   .home-switch button { padding: 7px 12px; border-radius: 999px; cursor: pointer; font: 600 11px Inter, sans-serif; color: rgba(233,236,242,.75); background: none; border: 0; white-space: nowrap; transition: background .3s, color .3s; }
   .home-switch button.on { color: #142000; background: var(--accent); }
-  #labCv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  #labCv { position: absolute; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; opacity: 0; }
 
   /* ---------- Intro scene: foggy room, spotlight, glass logo medallion ---------- */
   .introbg {
@@ -63,14 +65,14 @@
   @keyframes drift { from { transform: translate3d(-4%, 1%, 0); } to { transform: translate3d(4%, -2%, 0); } }
 
 
-  .vidcv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .vidcv { position: absolute; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; }
   .fogtop { /* haze in front of the screen, behind the logo */
     position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(45,62,60,.25), rgba(30,42,41,.55) 100%);
   }
   .fogtop .fog { opacity: 1.2; }
 
-  .medalcv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 16; }  /* glass coin sits in front of the about text */
+  .medalcv { position: fixed; inset: 0; bottom: auto; width: 100%; height: var(--ih, 100%); pointer-events: none; z-index: 16; }  /* glass coin sits in front of the about text */
 
   .hero2 {
     position: fixed; inset: 0; z-index: 15; pointer-events: none;
@@ -102,7 +104,7 @@
     .hero2 .meta { align-self: start; font-size: 11px; }
   }
   .world {
-    position: absolute; left: 50%; top: 50%;
+    position: absolute; left: 50%; top: calc(var(--ih, 100vh) / 2);   /* middle of the visible window, not of the taller stage */
     width: 0; height: 0;
     transform-style: preserve-3d;
     will-change: transform;
