@@ -1,25 +1,27 @@
 // Site content: pages, services, clients, team, testimonials. Ported from the original single-file site.
-// media: what each homepage card shows — its own photo (img) or a short clip (clip + poster); photos from greensmedia.co.in stay on their links
+// media: what each homepage card shows — its own photo (img) or a short clip (clip + poster).
+// For now: free Unsplash photos as placeholders (to be replaced with our own later)
+const un = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`;
 export const CARDS = [
-    { label: 'Who we are', title: 'About', media: {'img':'/about/hero-visual.webp'}, text: 'Full-suite digital marketing agency · Mumbai',
+    { label: 'Who we are', title: 'About', media: { img: un('1572021335469-31706a17aaef') }, text: 'Full-suite digital marketing agency · Mumbai',
       a: 'rgba(20,70,72,.55)', b: 'rgba(8,30,34,.72)', rim: '#3f8f86', glow: 'rgba(80,220,200,.25)', streaks: ['#66ffe0', '#3fa9ff'] },
-    { label: 'Websites & Landing Pages', title: 'Website Development', media: {'img':'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/home/Website%20development%20(15).jpg'}, text: 'Static & e-commerce · 135+ sites delivered',
+    { label: 'Websites & Landing Pages', title: 'Website Development', media: { img: un('1498050108023-c5249f4df085') }, text: 'Static & e-commerce · 135+ sites delivered',
       a: 'rgba(70,30,100,.55)', b: 'rgba(28,10,44,.72)', rim: '#7a4bb0', glow: 'rgba(200,110,255,.25)', streaks: ['#ff7ad9', '#7f8cff'] },
-    { label: 'Creatives · Performance · 3D', title: 'Social Media', media: {'clip':'/work/reels/r01.mp4','poster':'/work/reels/r01.jpg'}, text: '19000+ creatives delivered',
+    { label: 'Creatives · Performance · 3D', title: 'Social Media', media: { img: un('1784729554026-29b8857f85c7') }, text: '19000+ creatives delivered',
       a: 'rgba(110,52,24,.55)', b: 'rgba(46,18,8,.72)', rim: '#9a5a32', glow: 'rgba(255,110,60,.22)', streaks: ['#ffb36b', '#ff4fa3'] },
-    { label: 'Shoots · After Movies · Reviews', title: 'Production', media: {'img':'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/home/production.png'}, text: '500+ professional shoots',
+    { label: 'Shoots · After Movies · Reviews', title: 'Production', media: { img: un('1625690303837-654c9666d2d0') }, text: '500+ professional shoots',
       a: 'rgba(100,24,40,.55)', b: 'rgba(40,8,16,.72)', rim: '#a83a52', glow: 'rgba(255,80,110,.22)', streaks: ['#ff5c7a', '#ffb36b'] },
-    { label: 'On-ground experiences', title: 'Offline', media: {'img':'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/home/Greens%20Media%20Visiting%20Card%202025%20(5).png'}, text: 'Coming soon',
+    { label: 'On-ground experiences', title: 'Offline', media: { img: un('1557858310-9052820906f7') }, text: 'Coming soon',
       a: 'rgba(96,74,18,.55)', b: 'rgba(40,30,6,.72)', rim: '#b08a2a', glow: 'rgba(255,200,70,.22)', streaks: ['#ffd36b', '#ff7a3d'] },
-    { label: 'Partners & brands', title: 'Our Clients', media: {'img':'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/gallery/WhatsApp%20Image%202025-11-10%20at%206.53.41%20PM.jpeg'}, text: '170+ happy clients',
+    { label: 'Partners & brands', title: 'Our Clients', media: { img: un('1521791136064-7986c2920216') }, text: '170+ happy clients',
       a: 'rgba(22,48,92,.55)', b: 'rgba(8,18,40,.72)', rim: '#3f6aa8', glow: 'rgba(80,150,255,.22)', streaks: ['#7fd0ff', '#b46bff'] },
-    { label: 'Case studies & insights', title: 'Blog', media: {'img':'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/home/Website%20development.png'}, text: 'Stories, ideas & FAQs',
+    { label: 'Case studies & insights', title: 'Blog', media: { img: un('1499750310107-5fef28a66643') }, text: 'Stories, ideas & FAQs',
       a: 'rgba(92,62,18,.55)', b: 'rgba(40,26,8,.72)', rim: '#8a6a2a', glow: 'rgba(255,170,60,.22)', streaks: ['#f5e663', '#ff3b3b'] },
-    { label: 'Behind the scenes', title: 'Gallery', media: {'img':'/gallery/g01.jpg'}, text: 'Our most beautiful memories',
+    { label: 'Behind the scenes', title: 'Gallery', media: { img: un('1768508951262-42931f7ad924') }, text: 'Our most beautiful memories',
       a: 'rgba(96,28,84,.55)', b: 'rgba(38,8,34,.72)', rim: '#a8449a', glow: 'rgba(255,100,220,.22)', streaks: ['#ff7ad9', '#ffd36b'] },
-    { label: 'Careers & programs', title: 'Career', media: {'img':'/gallery/g12.jpg'}, text: 'Jobs & certificate program',
+    { label: 'Careers & programs', title: 'Career', media: { img: un('1635350736475-c8cef4b21906') }, text: 'Jobs & certificate program',
       a: 'rgba(24,72,44,.55)', b: 'rgba(8,30,18,.72)', rim: '#3f8a5a', glow: 'rgba(90,255,150,.2)', streaks: ['#b6ff6b', '#3fffc0'] },
-    { label: "Let's talk", title: 'Contact Us', media: {'img':'/about/vm-globe.webp'}, text: 'Dahisar East, Mumbai · +91 9324844215',
+    { label: "Let's talk", title: 'Contact Us', media: { img: un('1553775282-20af80779df7') }, text: 'Dahisar East, Mumbai · +91 9324844215',
       a: 'rgba(18,60,96,.55)', b: 'rgba(6,24,40,.72)', rim: '#3a7ab0', glow: 'rgba(70,170,255,.22)', streaks: ['#5fd0ff', '#6bffb8'] },
   ];
   // where each card's clip starts in showreel.mp4 (seconds); each card loops ~7s from there
