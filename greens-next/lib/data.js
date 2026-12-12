@@ -27,11 +27,11 @@ export const CARDS = [
   // where each card's clip starts in showreel.mp4 (seconds); each card loops ~7s from there
 export const CLIP_STARTS = [2, 10, 18, 26, 34, 42, 50, 58, 65, 72], CLIP_LEN = 7;
 export const R2 = 'https://pub-ea0842920fce44c882e75d83c435cffb.r2.dev/';
-export const STATS = { clients: ['170+', 'Happy clients'], sites: ['135+', 'Websites delivered'], creatives: ['19000+', 'Creatives delivered'], shoots: ['500+', 'Professional shoots'] };
-export const PROCESS = [['Strategy', 'Business analysis, market research and a personalised digital strategy to drive measurable growth.'],
-                   ['Creation', 'Eye-catching content, high-performing campaigns and engaging visuals designed to convert.'],
-                   ['Analysis', 'Continuous monitoring, optimisation and ROI measurement for sustainable growth.'],
-                   ['Distribution', 'Strategic distribution across Instagram, Facebook, Google, LinkedIn and YouTube.']];
+export const STATS = { clients: ['170+', 'Happy Clients'], sites: ['135+', 'Websites Delivered'], creatives: ['19000+', 'Creatives Delivered'], shoots: ['500+', 'Professional Shoots'] };
+export const PROCESS = [['Strategy', 'Comprehensive business analysis, market research, and personalized digital strategies to drive measurable growth.'],
+                   ['Optimization & Creation', 'Eye-catching content, high-performing campaigns, and engaging visuals designed to convert viewers into customers.'],
+                   ['Analysis', 'Continuous monitoring, optimization, and ROI measurement to ensure sustainable business growth.'],
+                   ['Distribution', 'Strategic content distribution across Instagram, Facebook, Google, LinkedIn, and YouTube for maximum visibility.']];
 export const CONTACT = { email: 'info@greensmedia.co.in', phone: '+91 9324844215',
     address: '415, Diamond Industrial Estate, Ketki Pada, Dahisar East, Mumbai - 400068, Maharashtra' };
   // team from greensmedia.co.in/about: [name, role, photo number in the site's team/ storage]; first three = "Our experts"
@@ -127,18 +127,23 @@ export const STORY_SETS = {
       ['Ideal Group', 'of Companies', 'Sanpras Furtado', 'sanpras furtado (2).mp4', 'Screenshot 2026-04-01 143231.png'],
     ].map(([t1, t2, sub, v, p], k) => ({ t1, t2, sub, video: TV + encodeURIComponent(v), poster: TV + encodeURIComponent(p), g1: WASH[k][0], g2: WASH[k][1] })) },
   };
-export const FAQS = [
-    ['How long does it take to see results from digital marketing?', 'Results from digital marketing typically take 3–6 months, depending on strategy, goals and consistency. Patience and ongoing optimisation are key for success.'],
-    ['What is performance marketing?', 'Performance marketing is a results-oriented advertising model where advertisers pay for tangible actions like clicks, leads or sales. It focuses on measurable outcomes, maximising ROI through data-driven strategies.'],
-    ['Difference between Google Ads and Meta Ads?', 'Google Ads place your brand in front of users actively searching for related terms, tapping into strong intent. Meta Ads (Facebook & Instagram) connect you with audiences through their interests and behaviours. Both expand reach, attract quality traffic and improve conversions.'],
-    ['Is social media marketing really helpful?', 'Yes. It boosts brand awareness, drives targeted traffic, increases engagement and builds customer trust. With the right strategy and content it can significantly grow your online presence and conversions.'],
-    ['Difference between SEO and SEM?', 'SEO improves your website’s organic ranking on Google through targeted keywords and quality content. SEM uses paid ads so your site appears at the top of search results instantly. Both increase traffic and generate leads.'],
-    ['Benefits of hiring a digital marketing agency?', 'A one-stop solution for online growth — from SEO and content to ad management and analytics — with tailored strategies that boost visibility, attract quality leads and accelerate growth with measurable results.']];
+export const FAQS = [   // word for word from greensmedia.co.in/blog
+    ["How long does it take to see results from digital marketing?", "Results from digital marketing typically take 3-6 months, depending on strategy, goals, and consistency. Patience and ongoing optimization are key for success."],
+    ["What is performance marketing?", "Performance marketing is a results-oriented advertising model where advertisers pay for tangible actions like clicks, leads, or sales. It focuses on measurable outcomes, maximizing return on investment (ROI) through data-driven strategies and targeted SEO for optimized campaign success."],
+    ["Difference between Google Ads or Meta Ads?", "Google Ads and Meta Ads (Facebook & Instagram) offer smart ways to grow your business online. Google Ads place your brand in front of users actively searching for related terms, tapping into strong intent. Meta Ads connect you with audiences through their interests and behaviors across social platforms. Both help expand reach, attract quality traffic, and improve conversion potential."],
+    ["Is social media marketing really helpful?", "Yes, social media marketing is highly effective. It boosts brand awareness, drives targeted traffic, increases engagement, and helps build customer trust. With the right strategy and SEO-friendly content, it can significantly grow your online presence and conversions."],
+    ["Difference between SEO and SEM?", "SEO (Search Engine Optimization) enhances your website's organic ranking on Google through the use of targeted keywords and high-quality content. In contrast, SEM (Search Engine Marketing) involves paid advertisements that allow your site to instantly appear at the top of search engine results. Both strategies are effective in increasing website traffic and generating leads."],
+    ["Benefits of hiring a digital marketing agency?", "Hiring a digital marketing agency gives you a one-stop solution for all your online growth needs. From expert SEO and content creation to ad management and data analytics, they offer tailored strategies that boost your visibility, attract quality leads, and accelerate brand growth with measurable results."],
+    ["Can digital marketing actually generate leads and sales?", "Yes, digital marketing can effectively generate quality leads and drive sales through targeted SEO, paid ads, social media campaigns, and content marketing. With the right strategy, it attracts the right audience and converts them into loyal customers."],
+    ["How to measure ROI in marketing campaigns?", "To measure ROI in marketing campaigns, track key metrics such as website traffic, conversions, lead quality, and sales through tools like Google Analytics. Compare the revenue generated to the costs of the campaign to assess its performance and make data-driven improvements."],
+    ["What's the difference between a landing page and a full website?", "A landing page captures leads and boosts sales by driving instant action from visitors. In contrast, a full website offers multiple pages that build trust, elevate the user experience, and let customers explore and shop anytime—24/7."],
+    ["What kind of content works best for engagement — reels, carousels, or stories?", "Reels stand out among formats like carousels and stories for achieving the highest reach and engagement. Their short-form video format grabs audience attention and is favored by algorithms. While carousels are ideal for detailed content and stories create real-time connection."],
+    ["Do I need a photoshoot if I'm just launching my brand online?", "In the early stages of launching your brand online, a photoshoot may not be essential. However, as your brand progresses, investing in professional photos becomes crucial for boosting sales and enhancing user experience. High-quality visuals not only improve your brand's credibility but also help attract and engage customers, making a significant impact on your website's appeal and overall performance."]];
 export const DETAILS = [
     { slug: 'about', crumb: 'Company', hero: 'cine', noCta: true, noNext: true, pickNav: true,
       seo: { title: 'About Greens Media | Digital Marketing Agency in Dahisar, Mumbai',
         desc: 'Greens Media (formerly Dreamsnama) is a full-service digital marketing agency in Dahisar, Mumbai. 170+ brands trust our SEO, social media marketing, website development and video production team.' }, eyebrow: 'About Greens Media',
-      sub: 'A full-suite digital marketing agency in Dahisar, Mumbai — strategically optimising brands with creative solutions.',
+      sub: 'We are a full-suite digital marketing agency based in Dahisar, Mumbai. Focused on strategically optimizing brands with creative solutions.',
       heroStats: [STATS.clients, STATS.sites, STATS.creatives],
       blocks: [['abO2']] },
 
@@ -153,10 +158,10 @@ export const DETAILS = [
            'From B2B brand sites to full online stores, every build is designed to increase traffic, convert visitors into buyers and grow your business online.'],
           ['Fast, secure & SEO-ready', 'Mobile-friendly on every screen', 'Built to convert visitors into enquiries']],
         ['solutions', 'Solutions', 'Two ways to take your brand <em>online</em>.', [
-          ['Static Websites', 'Professional websites that showcase your brand with clarity and impact. Ideal for B2B companies, real estate firms, jewellery brands and manufacturers.',
-            ['B2B', 'Real Estate', 'Jewellery', 'Manufacturers', 'Architects & Interiors']],
-          ['E-commerce Websites', 'Custom online stores that let your customers shop anytime, anywhere — perfect for B2C brands, health & beauty, fashion & apparel stores and more.',
-            ['B2C', 'Health & Beauty', 'Fashion & Apparel', 'Jewellery', 'FMCG']]]],
+          ['Static Websites', 'We design professional static websites that showcase your brand with clarity and impact. Our static website design services are ideal for B2B companies, real estate firms, jewellery brands, and manufacturers—built to be fast, secure, and SEO-ready.',
+            ['B2B', 'Real Estate', 'Architechs & Interiors']],
+          ['E-commerce Websites', 'We design custom eCommerce websites that let your customers shop anytime, anywhere. Perfect for B2C brands, health & beauty, fashion & apparel stores, and more. Your online store will be fast, secure, mobile-friendly, and SEO-optimized, helping you increase traffic, convert visitors into buyers, and grow your business online.',
+            ['Health & Beauty', 'Jewellery', 'FMCG']]]],
         ['services', 'What’s included', 'Everything your website <em>needs</em>.', '', [
           ['UI / UX Design', 'Layouts and journeys designed around how your customers browse and buy.'],
           ['Development', 'Fast, secure, responsive builds on a modern stack.'],
@@ -164,22 +169,22 @@ export const DETAILS = [
         ]},   // creative process, clients marquee, quote and FAQ removed from this page
 
     { slug: 'social-media', crumb: 'Services', hero: 'social', noCta: true, eyebrow: 'Social Media Marketing',
-      sub: 'Complete digital marketing solutions that reach the right audience and achieve measurable results.',
+      sub: 'We provide complete digital marketing solutions designed to help your business reach the right audience and achieve measurable results.',
       heroStats: [STATS.creatives, STATS.clients, ['5', 'Channels we run']],
       blocks: [
         // overview removed: the particle sphere now rises straight out from behind the banner into the services
         ['svShow', 'What we create', 'Our <em>services</em>.', 'Content and campaigns that convert — scroll to explore each one.', [
-          ['Graphics Posts', 'On-brand designs for feeds, stories and carousels.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%', Array.from({ length: 19 }, (_, i) => '/work/graphics/gp' + String(i + 1).padStart(2, '0') + '.webp').concat(ORIG.posts)],
-          ['Creatives Reels', 'Scroll-stopping short videos built for engagement.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4').concat(ORIG.reels)],
-          ['Ad Campaigns', 'Meta and Google campaigns that turn reach into leads.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%', ['/work/services/ads-raviraj.webp', ...ORIG.ads]],
-          ['3D Product Modelling', 'Photo-real 3D models that show off your products.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%', ['/work/services/3d-arnaa.webp', ...ORIG.models]],
-          ['Virtual Reality', 'Immersive VR experiences for your brand.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%', ORIG.vr]]],
+          ['Graphics Posts', 'We create compelling graphic creatives that make your brand stand out and engage your audience.', ['Feed &amp; story posts', 'Carousels', 'Festive creatives'], 'grid', '/work/services/graphics-golden-grace.webp|50% 30%', Array.from({ length: 19 }, (_, i) => '/work/graphics/gp' + String(i + 1).padStart(2, '0') + '.webp').concat(ORIG.posts), 'We create compelling graphic creatives that make your brand stand out and engage your audience. Our work spans industries such as B2B, automobiles, beauty, jewellery, fashion, and more. Each design is tailored to your brand, visually striking, and optimized for digital platforms.'],
+          ['Creatives Reels', 'We create engaging social media reels that capture attention and tell your brand story effectively.', ['Concept &amp; script', 'Shoot &amp; edit', 'Trend-led reels'], 'play', '/work/services/reels-princecol.webp|40% 40%', Array.from({ length: 6 }, (_, i) => '/work/reels/r0' + (i + 1) + '.mp4').concat(ORIG.reels), 'We create engaging social media reels that capture attention and tell your brand story effectively. Our work spans industries such as B2B, beauty, automobiles, jewellery, real estate, education, and more. Each reel is visually captivating, shareable, and optimized for Instagram, Facebook, and other platforms.'],
+          ['Ad Campaigns', 'We create and execute optimized digital ad campaigns that deliver measurable results and maximize ROI.', ['Meta ads', 'Google ads', 'Lead generation'], 'chart', '/work/services/ads-raviraj.webp|45% 50%', ['/work/services/ads-raviraj.webp', ...ORIG.ads], 'We create and execute optimized digital ad campaigns that deliver measurable results and maximize ROI. Our campaigns have driven excellent outcomes for industries such as B2B, automobiles, beauty, fashion, and more.'],
+          ['3D Product Modelling', 'We provide professional 3D product modelling services that allow you to visualize your products before they are manufactured.', ['Product renders', '360° views', '3D animation'], 'cube', '/work/services/3d-arnaa.webp|50% 30%', ['/work/services/3d-arnaa.webp', ...ORIG.models], 'We provide professional 3D product modelling services that allow you to visualize your products before they are manufactured. Our expertise spans industries such as beauty, Jewellery, real estate, and more, delivering highly detailed, photorealistic 3D models.'],
+          ['Virtual Reality', 'We create cutting-edge augmented reality (AR) and virtual reality (VR) solutions for real estate, allowing users to explore and interact with properties like never before.', ['VR walkthroughs', '360° tours', 'Interactive demos'], 'vr', '/work/services/vr-bathroom.webp|50% 50%', ORIG.vr, 'We create cutting-edge augmented reality (AR) and virtual reality (VR) solutions for real estate, allowing users to explore and interact with properties like never before. Our expertise includes immersive virtual tours, interactive 3D walkthroughs, and detailed 3D visualizations.']]],
         ['tags', [['More ways we help', ['WhatsApp marketing', 'Online review management', 'Email marketing', 'LinkedIn marketing', 'Strategic marketing consulting']],
                   ['Where we distribute', ['Instagram', 'Facebook', 'Google', 'LinkedIn', 'YouTube']]]],
         ['process']] },   // clients marquee and FAQ removed from Social Media
 
     { slug: 'production', crumb: 'Services', hero: 'none', noCta: true, pageStyle: true, eyebrow: 'Production',
-      sub: 'Photo shoots, video shoots and after movies — planned, shot and edited in-house.',
+      sub: 'We provide complete digital marketing solutions designed to help your business reach the right audience and achieve measurable results.',
       heroStats: [STATS.shoots, STATS.creatives, ['In-house', 'Shoot to final edit']],
       blocks: [
         ['intro', 'Overview', 'Every frame <em>tells</em> your story.',
@@ -187,14 +192,14 @@ export const DETAILS = [
            'Content that helps your business reach the right audience and achieve measurable results.'],
           ['Concept, shoot & edit in-house', 'Built for reels, ads and websites', 'Event after movies, delivered fast'], 'center'],
         ['pdShow', 'What we <em>offer</em>.', [
-          ['Photo', 'Shoots', 'Product, brand and team photography.', `${R2}home/production.png`, [['&#128247;', 'Product photos'], ['&#10024;', 'Brand &amp; lifestyle'], ['&#128101;', 'Team portraits']], [`${R2}home/production.png`, '/gallery/g12.jpg', '/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g10.jpg', '/gallery/g05.jpg', ...ORIG.photos]],
-          ['Video', 'Shoots', 'Reels, ad films and brand videos.', '/gallery/g11.jpg', [['&#127916;', 'Reels'], ['&#128226;', 'Ad films'], ['&#127909;', 'Brand videos']], ORIG.videos],
-          ['After', 'Movie', 'Event highlight films that keep the moment alive.', '/gallery/g01.jpg', [['&#127881;', 'Event coverage'], ['&#9986;&#65039;', 'Highlight edits'], ['&#9889;', 'Fast delivery']], ORIG.afterMovies],
-          ['Video', 'Reviews', 'Video reviews and testimonials that build trust.', '/gallery/g03.jpg', [['&#11088;', 'Client testimonials'], ['&#128172;', 'Video reviews'], ['&#129309;', 'Trust content']], ORIG.reviews]]],
+          ['Photo', 'Shoots', 'We offer professional photoshoots for B2B, automobile, real estate, beauty, and fashion brands', `${R2}home/production.png`, [['&#128247;', 'Product photos'], ['&#10024;', 'Brand &amp; lifestyle'], ['&#128101;', 'Team portraits']], [`${R2}home/production.png`, '/gallery/g12.jpg', '/gallery/g03.jpg', '/gallery/g02.jpg', '/gallery/g10.jpg', '/gallery/g05.jpg', ...ORIG.photos], 'We offer professional photoshoots for B2B, automobile, real estate, beauty, and fashion brands—boosting brand identity, digital presence, and engagement across all online platforms.'],
+          ['Video', 'Shoots', 'We create impactful video content for B2B, automobile, real estate, beauty, and fashion brands', '/gallery/g11.jpg', [['&#127916;', 'Reels'], ['&#128226;', 'Ad films'], ['&#127909;', 'Brand videos']], ORIG.videos, 'We create impactful video content for B2B, automobile, real estate, beauty, and fashion brands—boosting visibility, engagement, and conversions across digital platforms.'],
+          ['After', 'Movie', 'We craft cinematic aftermovies and event highlights for leading brands across media, automobiles, FMCG, jewellery, and more', '/gallery/g01.jpg', [['&#127881;', 'Event coverage'], ['&#9986;&#65039;', 'Highlight edits'], ['&#9889;', 'Fast delivery']], ORIG.afterMovies, 'We craft cinematic aftermovies and event highlights for leading brands across media, automobiles, FMCG, jewellery, and more—maximizing digital reach, brand storytelling, and audience engagement.'],
+          ['Video', 'Reviews', 'We produce high-impact review management videos that feature authentic customer testimonials', '/gallery/g03.jpg', [['&#11088;', 'Client testimonials'], ['&#128172;', 'Video reviews'], ['&#129309;', 'Trust content']], ORIG.reviews, 'We produce high-impact review management videos that feature authentic customer testimonials—enhancing trust, boosting brand authority, and driving conversions for automobile, pharmaceutical, beauty, jewellery, healthcare, and many more.']]],
         ]},   // Behind the scenes gallery, stats band and clients marquee removed
 
     { slug: 'offline', crumb: 'Services', hero: 'soon', noCta: true, eyebrow: 'Offline',
-      sub: 'Brand experiences on the ground, in the real world. We are building out our offline services — hoardings, events, print and more.',
+      sub: 'We provide complete digital marketing solutions designed to help your business reach the right audience and achieve measurable results. Our services include WhatsApp marketing, online review management, email marketing, LinkedIn marketing, and strategic marketing consulting. Each solution is crafted to increase engagement, generate leads, enhance online reputation, and strengthen your brand presence across digital platforms.',
       soon: ['Hoardings', 'Events', 'Print', 'Activations'],
       blocks: [] },
 
@@ -204,13 +209,13 @@ export const DETAILS = [
         ['logos'], ['stories', 'video'], ['stories', 'written']] },
 
     { slug: 'blog', crumb: 'Resources', hero: 'compact', noCta: true, eyebrow: 'Our blogs',
-      sub: 'Case studies, ideas and answers from the Greens Media team.',
+      sub: 'Explore our digital marketing case studies showcasing client success, creative campaigns, and proven strategies that drive real business growth',
       blocks: [
-        ['posts', [['Case study', 'The Stunning Transformation of Thordiam Jewellery: From B2B to B2C', 'Nov 10, 2025 · 6 min read', R2 + 'home/IMG_9746.JPG',
-            'How Greens Media helped Thordiam shift from low-margin B2B (3%) to high-impact B2C (~30%), using trust-first content and WhatsApp-led nurturing.',
+        ['posts', [['Case study', 'The Stunning Transformation of Thordiam Jewellery: From B2B to B2C', 'November 10, 2025 · 6 min read', R2 + 'home/IMG_9746.JPG',
+            'How Greens Media helped Thordiam Jewellery shift from low-margin B2B (3%) to high-impact B2C (~30%), using trust-first content, WhatsApp-led nurturing, and conversion-focused creative.',
             'https://www.greensmedia.co.in/blog/thordiam-b2b-to-b2c-transformation'],
-          ['Agency', 'Greens Media — Digital Marketing Agency in Mumbai', 'Nov 10, 2025', R2 + 'home/marketing-ideas-share-research-planning-concept.jpg',
-            'Who we are, what we do and how we help brands grow online.', 'https://www.greensmedia.co.in/blog/greens-media-digital-marketing-agency-mumbai'],
+          ['Agency', 'Greens Media — Digital Marketing Agency in Mumbai', 'November 10, 2025', R2 + 'home/marketing-ideas-share-research-planning-concept.jpg',
+            'At Greens Media (formerly DreamsNama), green means growth—and that’s what we deliver. We’re a Mumbai-based partner for brands that want strategy-led, ROI-first digital marketing.', 'https://www.greensmedia.co.in/blog/greens-media-digital-marketing-agency-mumbai'],
           ['Social media', 'Reels That Sell: Short-Form Video for Local Brands', 'Coming soon', '/gallery/g04.jpg', '', ''],
           ['SEO', 'Ranking in Mumbai: A Local SEO Playbook', 'Coming soon', '/gallery/g10.jpg', '', ''],
           ['Production', 'Behind the Shoot: Planning a Brand Film', 'Coming soon', '/gallery/g06.jpg', '', ''],
@@ -234,7 +239,7 @@ export const DETAILS = [
     { slug: 'career', crumb: 'Company', hero: 'none', noCta: true, eyebrow: 'Careers & programs',
       sub: 'Explore career opportunities and professional certificate programs at Greens Media.',
       blocks: [
-        ['careers', 'Currently there are no openings', 'We’re not hiring for any roles right now. You can still send us your resume — we’ll reach out when a matching role opens up.',
+        ['careers', 'Currently there are no openings', 'We\'re not hiring for any roles right now. You can still send us your resume—we\'ll reach out when a matching role opens up.',
           'Digital Marketing Certificate',
           'Join our hands-on Digital Marketing Certification Program, designed for students and professionals. Master social media, content strategy and real-time marketing through live projects and expert mentorship — and add industry-recognised certification to your CV.',
           ['Digital Marketing Strategy & Fundamentals', 'Social Media Marketing & Content Creation', 'Hands-on Project & Portfolio Building'], 'Coming soon']] },

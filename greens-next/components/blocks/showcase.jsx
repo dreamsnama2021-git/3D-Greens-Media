@@ -16,7 +16,7 @@ export function SvShow({ args: [tag, h, p, items] }) {
     const sec = ref.current;
     svShowcase(sec, root.current);
     const onWork = e => {
-      const k = e.detail, [t, d, , , img, work] = items[k], list = work || (img ? [img.split('|')[0]] : []);
+      const k = e.detail, [t, d0, , , img, work, full] = items[k], d = full || d0, list = work || (img ? [img.split('|')[0]] : []);
       if (!list.length) return;
       const plays = list.some(s => /^(yt|ig|vr):|\.mp4$/i.test(s));
       openWork({ kind: 'photos', cls: 'pw sw', color: SV_PAL[k % SV_PAL.length][4], title: t, text: `${d} ${plays ? 'Tap one to play it.' : 'A few pieces we made for our clients.'}`,
@@ -53,7 +53,7 @@ export function PdShow({ args: [h, items] }) {
     const sec = ref.current;
     pdCarousel(sec, root.current);
     const onWork = e => {
-      const k = e.detail, [a, b, d, , , work] = items[k];
+      const k = e.detail, [a, b, d0, , , work, full] = items[k], d = full || d0;
       openWork({ kind: 'photos', cls: 'pw', color: SV_PAL[k % SV_PAL.length][4], title: `${a} ${b}`, text: `${d} ${work.some(s => /^(yt|ig|vr):|\.mp4$/i.test(s)) ? 'Tap a video to play it.' : 'A few moments from our shoots.'}`,
         items: work, foot: 'Planning a shoot?', cta: 'Book a shoot' });
     };

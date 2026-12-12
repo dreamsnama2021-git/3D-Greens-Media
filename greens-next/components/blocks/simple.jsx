@@ -74,7 +74,7 @@ export function Process({ alt }) {
 export function Marquee({ alt }) {
   return (
     <Sec alt={alt}>
-      <Head tag="Our clients" h="Trusted by <em>170+</em> brands across industries." />
+      <Head tag="Our clients" h="Global Success <em>Stories</em>" />
       <div className="p-marquee rv"><div className="p-track" style={{ animationDuration: `${LOGOS.length * 2.6}s` }}>
         {LOGOS.concat(LOGOS).map(([nm, file], k) => <div key={k} className="p-logo" title={nm}><img src={logoSrc(file)} alt={nm} loading="lazy" /></div>)}
       </div></div>
@@ -167,7 +167,7 @@ export function AboutO2() {
         <Bokeh />
         <div className="hs-side"><p className="hs-atag">Digital Marketing Agency in <em>Mumbai</em></p>
           <h1 className="hs-abt"><span className="sr-only">About Greens Media — digital marketing agency in Dahisar, Mumbai</span>{'ABOUT'.split('').map((ch, i) => <span key={i} style={{ '--i': i }} aria-hidden="true">{ch}</span>)}</h1>
-          <p className="hs-sub">Greens Media is a full-service digital marketing agency in Dahisar, Mumbai — helping brands grow with SEO, social media marketing, website development and performance advertising.</p></div>
+          <p className="hs-sub">We are a full-suite digital marketing agency based in Dahisar, Mumbai. Focused on strategically optimizing brands with creative solutions.</p></div>
         <div className="o2-scene" data-scene="">
           <span className="hs-glow" aria-hidden="true" /><span className="hs-streak a" aria-hidden="true" /><span className="hs-streak b" aria-hidden="true" /><span className="hs-grid" aria-hidden="true" />
           <div className="hs-layer" style={{ '--z': .25 }} aria-hidden="true"><span className="hs-desk" /></div>
@@ -193,9 +193,9 @@ export function AboutO2() {
       </section>
 
       <section className="o2-sec light" id="o2-who">{wave(false)}<div className="wrap o2-2col">
-        <div className="o2-copy o2r"><span className="o2-kick">Who we are</span><h2>Ideas With Purpose.<br />Creativity <em>With Impact.</em></h2>
-          <p>Greens Media (formerly Dreamsnama) is a full-service <strong>digital marketing agency in Mumbai</strong>, based in Dahisar East. We deliver 360° digital marketing — from <strong>website design &amp; development</strong> and <strong>SEO services</strong> to <strong>social media marketing</strong>, video production and high-converting Meta &amp; Google ad campaigns.</p>
-          <p>Every project starts with research into your business, audience and competitors. We pair creative storytelling with data-driven strategy, so your brand earns attention, generates quality leads and grows measurably — whether you are a startup, a local business or an established B2B or B2C brand.</p>
+        <div className="o2-copy o2r"><span className="o2-kick">About us</span><h2>Full suite<br /><em>digital marketing agency</em></h2>
+          <p>Greens Media (formerly Dreamsnama) is a full-service digital marketing agency in Mumbai, offering 360° marketing solutions — from website design to high-converting campaigns. We create powerful online experiences that connect, engage, and convert.</p>
+          <p>Driven by creativity and data-driven strategy, we help brands grow, scale, and stand out in today's digital world.</p>
           <div className="o2-stats">{[STATS.clients, STATS.sites, STATS.creatives].map(([v, l]) => <span key={l}><b>{v}</b>{l}</span>)}</div>
         </div>
         <div className="o2-photo xt o2r" style={{ '--d': 2, '--ca': 'rgba(62,82,10,.58)', '--cb': 'rgba(12,16,4,.8)', '--rim': '#b4d82a', '--cg': 'rgba(180,216,42,.3)', '--cs': '#c6ea3c' }}><img src={`${R2}home/online-strategy-media-marketing-icons.jpg`} alt="Greens Media team planning a digital marketing strategy in Mumbai" loading="lazy" /></div>
@@ -205,7 +205,7 @@ export function AboutO2() {
         <div className="o2-vmleft">
           <div className="o2r"><span className="o2-kick">Our direction</span><h2>Vision &amp; <em>Mission</em></h2><p className="o2-vmsub">The purpose behind every campaign, website and creative we deliver.</p></div>
           <article className="o2-glass xt o2r" style={{ '--d': 2, ...cxs(0) }}><span className="o2-ic"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3.2" /></svg></span>
-            <h3>Our Vision</h3><p>To be Mumbai’s most trusted digital marketing partner — helping every brand we work with build a strong, recognisable and profitable presence online.</p></article></div>
+            <h3>Vision</h3><p>To be a trusted digital marketing agency in Mumbai, empowering brands online.</p></article></div>
         <figure className="o2-vmimg o2r o2-sharp" style={{ '--d': 1 }}><img src="/about/vm-globe.webp" alt="A glowing globe on a pedestal surrounded by social media and growth icons" loading="lazy" />
           <svg className="o2-orbits" viewBox="0 0 1402 1122" preserveAspectRatio="none" aria-hidden="true"><defs>
             <ellipse id="o2r1" cx="755" cy="515" rx="500" ry="125" transform="rotate(5 755 515)" pathLength="1000" />
@@ -219,14 +219,14 @@ export function AboutO2() {
                 <g clipPath="url(#o2front)"><g clipPath="url(#o2globe)"><use href={`#o2r${k}`} className="tail" /><use href={`#o2r${k}`} className="head" /></g></g></g>))}
           </svg></figure>
         <article className="o2-glass xt o2-vmright o2r" style={{ '--d': 3, ...cxs(1) }}><span className="o2-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /><path d="M12 12l8-8M17 4h3v3" /></svg></span>
-          <h3>Our Mission</h3><p>To grow businesses with creative, results-driven digital marketing — combining SEO, social media, websites and paid ads into strategies that deliver measurable ROI.</p></article>
+          <h3>Mission</h3><p>Helping businesses grow with creative, results-driven digital marketing solutions that connect.</p></article>
       </div>{dim}</section>
 
       <section className="o2-sec light o2-arc">{wave(false)}
         <span className="o2-deco star s1" aria-hidden="true">&#9733;</span><span className="o2-deco star s2" aria-hidden="true">&#9733;</span>
         <span className="o2-deco heart h1" aria-hidden="true">&#10084;</span><span className="o2-deco heart h2" aria-hidden="true">&#10084;</span>
         <div className="wrap">
-          <div className="o2-arcHead o2r"><span className="o2-kick">Our digital marketing services</span><h2>Take Your Business<br /><em>Forward Online</em></h2><i />
+          <div className="o2-arcHead o2r"><span className="o2-kick">Our digital marketing services</span><h2>Practical Strategies to<br /><em>Take Your Business Forward</em></h2><i />
             <p>From <b>search engine optimisation</b> and <b>social media management</b> to <b>website development</b>, branding and content production — integrated digital marketing services built to increase visibility, traffic and conversions.</p></div>
           <div className="o2-arcStage" data-arc="">
             <svg className="o2-arcBeam" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="o2beam" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".3" stopColor="#e9ffb0" /><stop offset=".7" stopColor="#ffffff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient></defs>
@@ -239,7 +239,7 @@ export function AboutO2() {
         </div>{dim}</section>
 
       <section className="o2-sec dark o2-people"><Bokeh />{wave(true)}<div className="wrap">
-        <div className="o2-phead o2r"><div><span className="o2-kick">Experts &amp; team</span><h2>Expert Minds.<br /><em>One Team, One Vision.</em></h2></div>
+        <div className="o2-phead o2r"><div><span className="o2-kick">Our experts</span><h2>The Team Behind Every Idea,<br /><em>Strategy, and Innovation</em></h2></div>
           <div><p>A dedicated in-house team of digital strategists, designers, video editors and social media specialists — trusted by 170+ brands to plan, create and manage their digital marketing.</p>
             <a className="o2-btn lime" href="/career">Join our team <b>&rarr;</b></a></div></div>
         <div className="o2-bento">
