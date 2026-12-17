@@ -180,7 +180,7 @@ export const DETAILS = [
                   ['Where we distribute', ['Instagram', 'Facebook', 'Google', 'LinkedIn', 'YouTube']]]],
         ['process']] },   // clients marquee and FAQ removed from Social Media
 
-    { slug: 'production', crumb: 'Services', hero: 'none', noCta: true, pageStyle: true, eyebrow: 'Production',
+    { slug: 'production', crumb: 'Services', hero: 'none', noCta: true, eyebrow: 'Production',
       sub: 'We provide complete digital marketing solutions designed to help your business reach the right audience and achieve measurable results.',
       heroStats: [STATS.shoots, STATS.creatives, ['In-house', 'Shoot to final edit']],
       blocks: [

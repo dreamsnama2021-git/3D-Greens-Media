@@ -8,7 +8,7 @@ import Bokeh from '@/components/blocks/Bokeh';
 import { Intro, Services, Solutions, Tags, Process, Marquee, Soon, Posts, WebProcess, AboutO2 } from '@/components/blocks/simple';
 import { SvShow, PdShow, WebShow } from '@/components/blocks/showcase';
 import { CubeWall, Stories } from '@/components/blocks/stories';
-import { Faq, Gallery, Careers, Contact, PageStyle, SmHero } from '@/components/blocks/interactive';
+import { Faq, Gallery, Careers, Contact, SmHero } from '@/components/blocks/interactive';
 
 // block type → component; `flip` = takes part in the alternating section backgrounds
 const BLOCKS = {
@@ -105,7 +105,6 @@ export default function DetailPage({ index }) {
   return (
     <DetailShell index={index}>
       <Hero c={c} d={d} />
-      {d.pageStyle ? <PageStyle /> : null}
       {body}
       <section className="p-sec">
         <Bokeh />

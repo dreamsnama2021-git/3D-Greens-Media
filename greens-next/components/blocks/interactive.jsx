@@ -151,27 +151,6 @@ export function Contact({ alt, args: [opts] }) {
   return <Sec alt={alt}><Contact2 opts={opts} /></Sec>;
 }
 
-// Production: page style switch — Option 1 (plain) / Option 2 (crystal backdrop) / Option 3 (glass)
-export function PageStyle() {
-  const { root } = useDetail();
-  const [m, setM] = useState(null);
-  useEffect(() => { setM(read('gm-prod-page', 'base')); }, []);
-  useEffect(() => {
-    if (!m) return;
-    const el = root.current;
-    el.classList.toggle('pg-crystal', m === 'crystal'); el.classList.toggle('pg-glass', m === 'glass'); el.classList.remove('pg-base');
-    save('gm-prod-page', m);
-  }, [m]);
-  return (
-    <>
-      <div className="pg-cry" aria-hidden="true"><i className="au a1" /><i className="au a2" /><i className="au a3" /><i className="sh s1" /><i className="sh s2" /><i className="sh s3" /><i className="ln" /><i className="gl" /><b className="cr c1"><u /></b><b className="cr c2"><u /></b><b className="cr c3"><u /></b></div>
-      <div className="ab-switch pg-switch" role="group" aria-label="Page style"><span>Page</span>
-        {[['base', 1], ['crystal', 2], ['glass', 3]].map(([k, n]) => <button key={k} type="button" className={m === k ? 'on' : undefined} onClick={() => setM(k)}>Option {n}</button>)}
-      </div>
-    </>
-  );
-}
-
 // Social Media banner: an interactive "social universe" — a phone with a live, auto-scrolling feed and a like counter,
 // crystal cards floating around it in 3D, platform icons orbiting, notifications popping in. The scene tilts with the
 // mouse; a click anywhere sends hearts flying and adds a like.
