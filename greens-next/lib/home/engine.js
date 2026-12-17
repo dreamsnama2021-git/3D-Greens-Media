@@ -422,7 +422,7 @@ export function startHome(bus) {
       im.onload = () => { chOk[i] = 1; chDrawn = -1; next(); }; im.onerror = next; im.src = '/chess/c' + String(i).padStart(3, '0') + '.webp'; chImgs[i] = im; };
     for (let c = 0; c < 4; c++) next();
   };
-  const chessSize = () => { chD = Math.min(devicePixelRatio || 1, 2); chW = chessCv.width = Math.round(innerWidth * chD); chH = chessCv.height = Math.round(IH * chD); chDrawn = -1; };
+  const chessSize = () => { chD = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2);   /* phones: frames are 360px wide, more canvas pixels add nothing */ chW = chessCv.width = Math.round(innerWidth * chD); chH = chessCv.height = Math.round(IH * chD); chDrawn = -1; };
   chessSize(); addEventListener('resize', chessSize);
   let chLift = 0;
   function drawChess(prog, op, lift) {
@@ -771,6 +771,7 @@ export function startHome(bus) {
       cardEls.forEach((el, i) => el.classList.toggle('active', i === active));
       lis.forEach((li, i) => li.classList.toggle('on', i === active));
       cardVids.forEach((v, i) => { if (i === active && cardStyle === 'video') v.play().catch(() => {}); else v.pause(); });
+      if (active >= 0 && cardVids[active + 1]) cardVids[active + 1].preload = 'auto';   // clips load one ahead of the visitor, not all at once
       if (active >= 0 && !reduce) {
         const el = cardEls[active];
         el.classList.remove('glitch'); void el.offsetWidth; el.classList.add('glitch');   // RGB-split title glitch
@@ -847,7 +848,7 @@ export function startHome(bus) {
     introbg.style.opacity = 1 - clamp((s - 2.1) / .4, 0, 1);
     spineEl.style.opacity = clamp((s - 3.5) / .6, 0, 1) * (1 - clamp((labT - .3) / .4, 0, 1)) * (1 - outroT);   // no spine behind the chamber or the outro
     if (document.body.classList.contains('home-v2')) {
-      if (s > .6 || (reelOn && performance.now() > 4000)) chessLoad();   // after the opening reel has its bandwidth (or once the visitor scrolls)
+      if (s > (innerWidth < 760 ? 1.6 : .6) || (innerWidth >= 760 && reelOn && performance.now() > 4000)) chessLoad();   // phones: only once the visitor heads towards it, so the opening loads first   // after the opening reel has its bandwidth (or once the visitor scrolls)
       const cs = 3.3, ce = labS + .6;                               // the chess turns over the whole cards section
       drawChess(clamp((s - cs) / (ce - cs), 0, 1), +spineEl.style.opacity, labT * labT * IH * 1.25);
     } else if (chessCv.style.opacity !== '0') chessCv.style.opacity = 0;

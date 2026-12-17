@@ -19,7 +19,7 @@ function Card({ c, i }) {
       <div className="face">
         <div className="shade" />
         {/* poster + background: the card shows its frame even before (or if) the video can be decoded */}
-        <video className="cvid" muted loop playsInline preload="metadata" poster={poster} style={{ background: `url("${poster}") center/cover` }} src={clip} />
+        <video className="cvid" muted loop playsInline preload={i === 0 ? 'auto' : 'none'} poster={poster} style={{ background: `url("${poster}") center/cover` }} src={clip} />
         <div className="tint" />
         <div className="code">{CODE.slice(i % 3).concat(CODE.slice(0, i % 3)).join('\n')}</div>
         <span className="streak" style={{ top: '30%', color: c.streaks[0], background: c.streaks[0], transform: 'rotate(-14deg)' }} />
