@@ -9,14 +9,17 @@ const rnd = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x 
 
 // Every client logo on a white 3D cube. When the wall comes into view the cubes tumble in scattered and spinning,
 // then settle into one block; the best-known brands take the boxes nearest you. The block turns toward the pointer.
+const PHONE_N = 20;   // logos shown on phones before "See more"
 export function CubeWall({ alt }) {
   const wallRef = useRef(null), { root } = useDetail();
+  // phones show the first PHONE_N logos; "See more" opens the whole wall (and "See less" folds it back)
+  const allRef = useRef(false), rebuildRef = useRef(null), [all, setAll] = useState(false);
   useEffect(() => {
     const wall = wallRef.current, sec = wall.closest('section');
     let built = 0, shown = false;
     const face = (cls, l) => `<div class="cb-f ${cls}${l && LOGO_WHITE.has(l[1]) ? ' dk' : ''}">${l ? `<img src="${logoSrc(l[1])}" alt="${l[0]}" loading="lazy" draggable="false">` : ''}</div>`;
     const build = () => {
-      const W = wall.clientWidth || innerWidth - 40, n = LOGOS.length;
+      const W = wall.clientWidth || innerWidth - 40, n = innerWidth < 520 && !allRef.current ? Math.min(PHONE_N, LOGOS.length) : LOGOS.length;
       const cols = W < 520 ? 4 : W < 900 ? 8 : 11, rows = Math.ceil(n / cols);   // phones: 4 bigger boxes a row so every logo reads
       const G = 1.14;   // spacing per box (box + gap)
       const s = Math.min(150, Math.max(46, W / (cols * G + (W < 520 ? 1.3 : 2.4))));   // every column fits inside the wall, nothing cut at the sides
@@ -57,6 +60,7 @@ export function CubeWall({ alt }) {
         }
       });
     };
+    rebuildRef.current = () => { build(); place(false); void wall.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => place(true))); };
     const play = () => { place(false); void wall.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => place(true))); };
     build(); place(false);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !shown) { shown = true; play(); } }), { root: root.current, threshold: .15 });
@@ -71,7 +75,13 @@ export function CubeWall({ alt }) {
     addEventListener('resize', onResize); sec.addEventListener('pointermove', onMove);
     return () => { io.disconnect(); removeEventListener('resize', onResize); sec.removeEventListener('pointermove', onMove); };
   }, []);
-  return <Sec alt={alt} cls="p-wallsec cubes" bokeh={false}><div className="cb-wall" aria-label="Our clients" ref={wallRef} /></Sec>;
+  const toggle = () => {
+    allRef.current = !allRef.current; setAll(allRef.current); rebuildRef.current?.();
+    if (!allRef.current) wallRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });   // folding back: return to the top of the wall
+  };
+  return <Sec alt={alt} cls="p-wallsec cubes" bokeh={false}><div className="cb-wall" aria-label="Our clients" ref={wallRef} />
+    {LOGOS.length > PHONE_N ? <div className="cb-more"><button type="button" className="p-btn primary" onClick={toggle} aria-expanded={all}>
+      {all ? <>See less &uarr;</> : <>See more ({LOGOS.length - PHONE_N}) &darr;</>}</button></div> : null}</Sec>;
 }
 
 const Spark = ({ d }) => <svg viewBox="0 0 120 40" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;

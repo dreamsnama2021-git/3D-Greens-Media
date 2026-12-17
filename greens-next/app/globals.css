@@ -3772,3 +3772,7 @@ body.scene-off .gc { display: none; }
   .ar-mcard { grid-template-columns: 100px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ax.lean { transform: none; } }
+
+/* Our Clients logo wall: phones show 20 logos and a "See more" button (desktop and tablet show every logo, no button) */
+.cb-more { display: none; justify-content: center; margin-top: 22px; }
+@media (max-width: 519px) { .p-wallsec.cubes .cb-more { display: flex; } }
