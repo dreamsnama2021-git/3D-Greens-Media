@@ -85,6 +85,11 @@ export default function HomeScene() {
       </aside>
       <Intro />
       <GrowChat open={chat} onClose={() => setChat(false)} />
+      {/* phones and portrait tablets hide the side panel (and its "Grow with us..." button): a floating button opens the same chat */}
+      <button type="button" className={`gc-fab${chat ? ' on' : ''}`} aria-label={chat ? 'Close chat' : 'Grow with us: chat with Greens Media'} aria-haspopup="dialog" aria-expanded={chat} onClick={() => setChat(c => !c)}>
+        <svg className="gc-fab-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" /><circle cx="8.5" cy="9.5" r="1.1" /><circle cx="12" cy="9.5" r="1.1" /><circle cx="15.5" cy="9.5" r="1.1" /></svg>
+        <svg className="gc-fab-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
 
       <section className="hero2" id="hero2">
         <h1 id="heroTitle"><span className="ln">Creative</span><br /><span className="ln">Digital</span><br /><em className="ln">Marketing</em></h1>
