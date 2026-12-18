@@ -7,6 +7,7 @@ import { CARDS, CLIP_STARTS, CODE, DETAILS, N, pad2 } from '@/lib/data';
 import { bus } from '@/lib/bus';
 import PageNav from '@/components/PageNav';
 import GrowChat from './GrowChat';
+import Intro from './Intro';
 
 function Card({ c, i }) {
   // the card's own photo or short clip (lib/data.js CARDS media); a photo card keeps a <video> without a source, so it
@@ -82,6 +83,7 @@ export default function HomeScene() {
         <ul id="sideList">{CARDS.map((c, i) => <li key={i}>{c.title}</li>)}</ul>
         <a className="cta" href="/contact" aria-haspopup="dialog" aria-expanded={chat} onClick={e => { e.preventDefault(); setChat(c => !c); }}>Grow with us...</a>
       </aside>
+      <Intro />
       <GrowChat open={chat} onClose={() => setChat(false)} />
 
       <section className="hero2" id="hero2">
