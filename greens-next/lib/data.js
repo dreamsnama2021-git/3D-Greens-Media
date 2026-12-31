@@ -36,7 +36,8 @@ export const TEAM = [['Sudarshan Saha', 'CEO, Director', 3], ['Pritam Sarkar', '
     ['Shivani Yadav', 'Administration Executive', 10], ['Aashay Singh', 'Senior Video Editor', '/team/aashay-singh.webp'],
     ['Rishabh Yadav', 'Graphic Designer', '/team/rishabh-yadav.webp'],
     ['Uday Rajbhar', 'Social Media Executive', '/team/uday-rajbhar.webp'],
-    ['Ruchika Uttarkar', 'Social Media Executive', '/team/ruchika-uttarkar.webp']];
+    ['Ruchika Uttarkar', 'Social Media Executive', '/team/ruchika-uttarkar.webp'],
+    ['Lalita Naik', 'Graphic & Video Editor', '/team/lalita-naik.webp']];
 export const cxv = k => { const c = CARDS[k % CARDS.length]; return `--ca:${c.a};--cb:${c.b};--rim:${c.rim};--cg:${c.glow};--cs:${c.streaks[0]}`; };
 export const WORK = [
     ['Ideal Group of Companies', 'idealgroupofcompanies.in', 'https://www.idealgroupofcompanies.in/', 'static', 'Real estate developer', 'idealgroupofcompanies'],
