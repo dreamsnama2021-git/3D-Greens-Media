@@ -34,7 +34,8 @@ export const CONTACT = { email: 'info@greensmedia.co.in', phone: '+91 9324844215
   // team from greensmedia.co.in/about: [name, role, photo number in the site's team/ storage, or the path of a photo in public/]; first three = "Our experts"
 export const TEAM = [['Sudarshan Saha', 'CEO, Director', 3], ['Pritam Sarkar', 'CHRO, Director', 5], ['Siddhi Mehta', 'Senior Manager', 4],
     ['Shivani Yadav', 'Administration Executive', 10], ['Aashay Singh', 'Senior Video Editor', '/team/aashay-singh.webp'],
-    ['Rishabh Yadav', 'Graphic Designer', '/team/rishabh-yadav.webp']];
+    ['Rishabh Yadav', 'Graphic Designer', '/team/rishabh-yadav.webp'],
+    ['Uday Rajbhar', 'Social Media Executive', '/team/uday-rajbhar.webp']];
 export const cxv = k => { const c = CARDS[k % CARDS.length]; return `--ca:${c.a};--cb:${c.b};--rim:${c.rim};--cg:${c.glow};--cs:${c.streaks[0]}`; };
 export const WORK = [
     ['Ideal Group of Companies', 'idealgroupofcompanies.in', 'https://www.idealgroupofcompanies.in/', 'static', 'Real estate developer', 'idealgroupofcompanies'],
