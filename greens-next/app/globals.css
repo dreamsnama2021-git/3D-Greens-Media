@@ -3707,13 +3707,14 @@ body.scene-off .gc { display: none; }
 .pw-item.rl-item.is-yt, .pw-item.rl-item.is-vr { aspect-ratio: 16 / 9; }
 .pw-item.rl-item.is-ig:has(iframe) { aspect-ratio: 9 / 19; }
 .rl-item iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.vr-box { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 90% at 50% 40%, #1d5c63, #0b1a22 70%); }
+.vr-box iframe { background: transparent; }
+.vr-wait { position: absolute; inset: 0; display: grid; place-items: center; font: 800 26px Manrope, sans-serif; color: rgba(255,255,255,.6); }   /* under the tour, seen only while it loads */
+.vr-hold { position: absolute; inset: 0; cursor: grab; }
 .rl-ph { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; text-align: center; color: #fff; padding-bottom: 90px; }
 .rl-ig .rl-ph { background: radial-gradient(120% 90% at 20% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 72%, #4f5bd5 100%); }
-.rl-vr .rl-ph { background: radial-gradient(90% 90% at 50% 40%, #1d5c63, #0b1a22 70%); padding-bottom: 0; }
 .rl-ph b { font: 800 clamp(22px, 2.4vw, 34px)/1 var(--font-display, inherit); letter-spacing: .02em; }
 .rl-ph small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-.rl-vr .rl-ph { padding-top: 70px; }
-.rl-vr .rl-play { font-size: 24px; padding-left: 0; }
 .rl-yt .rl-play { width: 64px; height: 46px; margin: -23px 0 0 -32px; border-radius: 14px; background: #ff0033; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 
 /* ---------- Blog article page (/blog/<slug>) ---------- */

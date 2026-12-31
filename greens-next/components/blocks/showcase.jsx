@@ -19,7 +19,7 @@ export function SvShow({ args: [tag, h, p, items] }) {
       const k = e.detail, [t, d0, , , img, work, full] = items[k], d = full || d0, list = work || (img ? [img.split('|')[0]] : []);
       if (!list.length) return;
       const plays = list.some(s => /^(yt|ig|vr):|\.mp4$/i.test(s));
-      openWork({ kind: 'photos', cls: 'pw sw', color: SV_PAL[k % SV_PAL.length][4], title: t, text: `${d} ${plays ? 'Tap one to play it.' : 'A few pieces we made for our clients.'}`,
+      openWork({ kind: 'photos', cls: 'pw sw', color: SV_PAL[k % SV_PAL.length][4], title: t, text: `${d} ${list.every(s => s.startsWith('vr:')) ? 'Drag a view to look around.' : plays ? 'Tap one to play it.' : 'A few pieces we made for our clients.'}`,
         items: list, foot: 'Want work like this for your brand?', cta: 'Start a project' });
     };
     sec.addEventListener('svwork', onWork);
