@@ -15,7 +15,7 @@ const pauseOthers = el => el.closest('.wk-grid')?.querySelectorAll('video').forE
 
 // one item that plays: a cover with a play button; tapping swaps in the player
 function Playable({ src, type, label }) {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(false), [noCover, setNoCover] = useState(false);
   const id = src.slice(3);
   if (on) {
     if (type === 'mp4') return <video src={src} poster={src.replace(/\.mp4$/i, '.jpg')} controls controlsList="nodownload" onContextMenu={e => e.preventDefault()} autoPlay playsInline preload="auto" aria-label={label} onPlay={e => pauseOthers(e.currentTarget)} />;
@@ -23,10 +23,11 @@ function Playable({ src, type, label }) {
       : type === 'ig' ? `https://www.instagram.com/reel/${id}/embed/` : id;
     return <iframe src={url} title={label} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer" allowFullScreen loading="lazy" />;
   }
-  const cover = type === 'mp4' ? src.replace(/\.mp4$/i, '.jpg') : type === 'yt' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+  const cover = type === 'mp4' ? src.replace(/\.mp4$/i, '.jpg') : type === 'yt' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+    : type === 'ig' && !noCover ? `/reels/${id}.jpg` : null;   // the reel's own cover, saved in public/reels (Instagram's image links expire); none saved: the coloured placeholder
   return (
     <button type="button" className={`rl-btn rl-${type}`} aria-label={`${type === 'vr' ? 'Open' : 'Play'} ${label}`} onClick={() => setOn(true)}>
-      {cover ? <img src={cover} alt="" loading="lazy" onError={retryImg} />
+      {cover ? <img src={cover} alt="" loading="lazy" onError={type === 'ig' ? () => setNoCover(true) : retryImg} />
         : <span className="rl-ph" aria-hidden="true"><b>{type === 'vr' ? '360°' : 'Reel'}</b><small>{type === 'vr' ? 'Virtual tour' : 'Instagram'}</small></span>}
       <span className="rl-play" aria-hidden="true">{type === 'vr' ? '⟳' : '▶'}</span>
     </button>
