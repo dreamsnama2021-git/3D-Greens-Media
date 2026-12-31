@@ -18,7 +18,7 @@ function Playable({ src, type, label }) {
   const [on, setOn] = useState(false);
   const id = src.slice(3);
   if (on) {
-    if (type === 'mp4') return <video src={src} poster={src.replace(/\.mp4$/i, '.jpg')} controls autoPlay playsInline preload="auto" aria-label={label} onPlay={e => pauseOthers(e.currentTarget)} />;
+    if (type === 'mp4') return <video src={src} poster={src.replace(/\.mp4$/i, '.jpg')} controls controlsList="nodownload" onContextMenu={e => e.preventDefault()} autoPlay playsInline preload="auto" aria-label={label} onPlay={e => pauseOthers(e.currentTarget)} />;
     const url = type === 'yt' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
       : type === 'ig' ? `https://www.instagram.com/reel/${id}/embed/` : id;
     return <iframe src={url} title={label} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer" allowFullScreen loading="lazy" />;

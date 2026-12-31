@@ -191,7 +191,7 @@ export function Stories({ args: [key] }) {
       <div className={`st-modal${s ? ' show' : ''}`} aria-hidden={!s} onClick={e => { if (e.target === e.currentTarget) setOpen(null); }}>
         <button className="st-close" type="button" aria-label="Close" onClick={() => setOpen(null)}>&times;</button>
         <div className="st-modal-box">{s ? (s.video
-          ? <video src={s.video} poster={s.poster} controls autoPlay playsInline />
+          ? <video src={s.video} poster={s.poster} controls controlsList="nodownload" onContextMenu={e => e.preventDefault()} autoPlay playsInline />
           : <blockquote>&ldquo;{s.quote}&rdquo;<footer>{s.t1} {s.t2} · {s.sub}</footer></blockquote>) : null}</div>
       </div>
     </section>
