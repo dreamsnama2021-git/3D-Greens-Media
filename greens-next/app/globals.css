@@ -1359,6 +1359,7 @@
   .o2-roster { grid-column: 1 / -1; overflow: hidden; padding: 6px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   .o2-rtrack { display: flex; gap: 14px; width: max-content; animation: o2Roll 38s linear infinite; }
   .o2-roster:hover .o2-rtrack { animation-play-state: paused; }
+  .o2-roster.still .o2-rtrack { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }   /* too few people to fill a rolling strip */
   @keyframes o2Roll { to { transform: translateX(calc(-50% - 7px)); } }
   .o2-mem { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 18px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
     transition: border-color .4s, background .4s, transform .5s cubic-bezier(.22,1,.36,1); }

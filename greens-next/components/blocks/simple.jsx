@@ -154,6 +154,7 @@ export function WebProcess() {
 // About: dark / cream scenes joined by soft waves, stacked so each one slides over the last —
 // hero (laptop + growth panels), who we are, vision & mission, services arc, experts & team
 export function AboutO2() {
+  const roll = TEAM.length - 2 >= 6;   // the roster rolls only when there are enough people to fill it; fewer stand still, centred
   const wave = dark => <svg className="o2-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 300 0, 620 0, 900 50 S 1300 120, 1440 40 L1440 110 L0 110Z" fill={dark ? '#0d0b09' : '#f4eee5'} /></svg>;
   const dim = <span className="o2-dim" aria-hidden="true" />;
   const arc = [['Social Media', 'Marketing', 'Instagram, Facebook &amp; LinkedIn growth.', '&#128227;', 'social-media'],
@@ -246,8 +247,8 @@ export function AboutO2() {
           {TEAM.slice(0, 2).map(([n, r, ph], k) => (
             <figure key={n} className="o2-lead xt o2r" style={{ '--d': k + 1, ...cxs(k ? 1 : 0) }} data-cx=""><span className="o2-lph"><img src={`${R2}team/${ph}.png`} alt={n} loading="lazy" /></span>
               <span className="o2-ltag">Leadership</span><figcaption><b>{n}</b>{r}</figcaption></figure>))}
-          <div className="o2-roster o2r" style={{ '--d': 5 }}><div className="o2-rtrack">
-            {[...TEAM.slice(2), ...TEAM.slice(2)].map(([n, r, ph], k) => {
+          <div className={`o2-roster o2r${roll ? '' : ' still'}`} style={{ '--d': 5 }}><div className="o2-rtrack">
+            {(roll ? [...TEAM.slice(2), ...TEAM.slice(2)] : TEAM.slice(2)).map(([n, r, ph], k) => {
               const dup = k >= TEAM.length - 2;   // the second copy keeps the loop seamless; screen readers skip it
               return <figure key={k} className="o2-mem xt" style={cxs(k)} aria-hidden={dup || undefined}>
                 <span><img src={`${R2}team/${ph}.png`} alt={dup ? '' : n} loading="lazy" /></span><figcaption><b>{n}</b>{r}</figcaption></figure>;

@@ -33,8 +33,7 @@ export const CONTACT = { email: 'info@greensmedia.co.in', phone: '+91 9324844215
     address: '415, Diamond Industrial Estate, Ketki Pada, Dahisar East, Mumbai - 400068, Maharashtra' };
   // team from greensmedia.co.in/about: [name, role, photo number in the site's team/ storage]; first three = "Our experts"
 export const TEAM = [['Sudarshan Saha', 'CEO, Director', 3], ['Pritam Sarkar', 'CHRO, Director', 5], ['Siddhi Mehta', 'Senior Manager', 4],
-    ['Rikita Vora', 'Manager', 6], ['Abdul Samad', 'Team Leader', 7], ['Khalil Shaikh', 'Video Editor', 8], ['Shivani Yadav', 'Administration Executive', 10],
-    ['Krish Rathod', 'Video Editor', 12], ['Atharva Khadpe', 'Graphic Designer', 9], ['Shraddha Pandey', 'Social Media Executive', 11]];
+    ['Shivani Yadav', 'Administration Executive', 10]];
 export const cxv = k => { const c = CARDS[k % CARDS.length]; return `--ca:${c.a};--cb:${c.b};--rim:${c.rim};--cg:${c.glow};--cs:${c.streaks[0]}`; };
 export const WORK = [
     ['Ideal Group of Companies', 'idealgroupofcompanies.in', 'https://www.idealgroupofcompanies.in/', 'static', 'Real estate developer', 'idealgroupofcompanies'],
