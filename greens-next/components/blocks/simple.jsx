@@ -251,7 +251,7 @@ export function AboutO2() {
             {(roll ? [...TEAM.slice(2), ...TEAM.slice(2)] : TEAM.slice(2)).map(([n, r, ph], k) => {
               const dup = k >= TEAM.length - 2;   // the second copy keeps the loop seamless; screen readers skip it
               return <figure key={k} className="o2-mem xt" style={cxs(k)} aria-hidden={dup || undefined}>
-                <span><img src={`${R2}team/${ph}.png`} alt={dup ? '' : n} loading="lazy" /></span><figcaption><b>{n}</b>{r}</figcaption></figure>;
+                <span><img src={typeof ph === 'string' ? ph : `${R2}team/${ph}.png`} alt={dup ? '' : n} loading="lazy" /></span><figcaption><b>{n}</b>{r}</figcaption></figure>;
             })}
           </div></div>
         </div>
